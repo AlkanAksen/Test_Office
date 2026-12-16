@@ -1,0 +1,67 @@
+{
+ "name": "Jade",
+ "role": "Developer",
+ "palette": "b",
+ "body": "F",
+ "head": "slim",
+ "expression": "neutral",
+ "parts": {
+  "accessory": [
+   "Acc_Headphones"
+  ],
+  "hair": "Hair_Long",
+  "top": "Top_Hoodie",
+  "bottom": "Bottom_Jeans",
+  "shoes": "Shoes_Sneakers",
+  "eyes": "Eyes_Open",
+  "brows": "Brows_Neutral",
+  "mouth": "Mouth_Neutral",
+  "cheeks": "Cheeks_Blush",
+  "body": "Body",
+  "head": "Head"
+ },
+ "frame": {
+  "w": 84,
+  "h": 124
+ },
+ "scales": [
+  1,
+  2
+ ],
+ "rows": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true
+  },
+  "drinking": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true
+  },
+  "waving": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true
+  }
+ },
+ "default_clips": {
+  "idle": "idle",
+  "walk": "walk"
+ }
+}
