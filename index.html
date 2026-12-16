@@ -3,32 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test Veznesi — İlk Gün</title>
+  <title>Test Veznesi — TMMi Süreç İnceleme</title>
   <link rel="stylesheet" href="style.css">
   <script src="game.js" defer></script>
 </head>
 <body>
+  <div id="scoreToastLayer" class="score-toast-layer" aria-live="polite"></div>
+
+  <!-- Özel Başlangıç Ekranı -->
+  <section id="startScreen" class="start-screen" aria-label="Başlangıç ekranı">
+    <div class="start-backdrop" aria-hidden="true"></div>
+    <div class="start-card">
+      <div class="start-top">
+        <img class="start-medallion" src="assets/paper/day-full-dawn.png" alt="">
+        <div>
+          <span class="eyebrow">KIYIPAY FİNANSAL TEKNOLOJİLER A.Ş. · SÜREÇ VEZNESİ</span>
+          <h1>TEST VEZNESİ</h1>
+          <p class="start-sub">TMMi v2.0 (K4 · K5) ve TAMAR (K6) Etkileşimli Öğrenme Simülasyonu</p>
+        </div>
+        <img class="start-scroll-badge" src="assets/map/v11/scroll-closed.png" alt="">
+      </div>
+
+      <p class="start-desc">
+        Test süreç inceleme masasının başındasın. Üç iş günü boyunca farklı ekiplerden gelen çalışanların iddialarını
+        <strong>Toplantı Kaydı</strong>, <strong>Sorun Takip Listesi</strong> ve <strong>Test Kanıtı</strong> kartlarıyla
+        karşılaştır; eksik bilgi varsa tarayıcı kredini kullan ve kanıta dayalı kararlar ver.
+      </p>
+
+      <div class="start-mechanics">
+        <div class="mech-item">
+          <img src="assets/office/clipboard.png" alt="">
+          <div>
+            <strong>3 Kart Türü</strong>
+            <small>2 veya 3 karttaki kanıtları karşılaştır, eksik bilgiyi fark et.</small>
+          </div>
+        </div>
+        <div class="mech-item">
+          <img src="assets/office/document_scanner.png" alt="">
+          <div>
+            <strong>Kaynak Yönetimi</strong>
+            <small>Her gün 100 mesai süresi ve 3 tarama kredisiyle dengeli karar ver.</small>
+          </div>
+        </div>
+        <div class="mech-item">
+          <img src="assets/office/ring_binder.png" alt="">
+          <div>
+            <strong>Arşiv · Tarayıcı · İade</strong>
+            <small>Uygun dosyaları Arşiv'e, eksik kanıtları Tarayıcı'ya, sorunluları İade'ye yolla.</small>
+          </div>
+        </div>
+        <div class="mech-item">
+          <img src="assets/office/rubber_stamp.png" alt="">
+          <div>
+            <strong>Kanıt Temelli Puan</strong>
+            <small>Doğru karar ve yerinde tarama puan kazandırır; gereksiz tarama puan düşürür.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-footer">
+        <div class="start-meta">Kaynak tüketimi <b>Oyuna Başla</b> dedikten sonra başlar.</div>
+        <button id="beginGameButton" class="primary-button start-cta" type="button">
+          <span>Oyuna Başla</span><span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <div class="shell">
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark">T</span>
         <div>
           <strong>TEST VEZNESİ</strong>
-          <small>Süreç inceleme birimi</small>
+          <small>TMMi v2.0 &amp; TAMAR İnceleme Masası</small>
         </div>
       </div>
-      <div class="top-right">
-        <span class="status-dot"></span>
-        <img id="dayCycleIcon" class="day-cycle-icon" src="assets/paper/day-dawn.png" alt="Günün saati göstergesi">
-        <span id="dayLabel">GÜN 01</span>
-        <span class="divider"></span>
-        <div id="clock" class="pixel-clock" aria-label="Saat 08:00">
-          <span id="clockText" class="sr-only">08:00</span>
-          <img class="clock-digit" data-pos="0" src="assets/map/digits/0.png" alt="">
-          <img class="clock-digit" data-pos="1" src="assets/map/digits/8.png" alt="">
-          <span class="clock-colon" aria-hidden="true">:</span>
-          <img class="clock-digit" data-pos="2" src="assets/map/digits/0.png" alt="">
-          <img class="clock-digit" data-pos="3" src="assets/map/digits/0.png" alt="">
+
+      <div class="hud-cluster" aria-label="Kaynak, zaman ve puan göstergeleri">
+        <div class="hud-time-group">
+          <img id="dayCycleIcon" class="day-cycle-icon" src="assets/paper/day-full-dawn.png" alt="Günün saati">
+          <div class="hud-day-copy">
+            <div class="hud-day-top">
+              <span id="dayLabel" class="hud-day-badge">GÜN 01 / 03</span>
+              <span id="clockReadable" class="hud-clock-text">12 KASIM · 08:00</span>
+            </div>
+            <div class="time-bar-row">
+              <span class="hud-mini-label">Mesai</span>
+              <div class="time-bar-track" aria-hidden="true">
+                <div id="timeBarFill" class="time-bar-fill"></div>
+              </div>
+              <strong id="timeValue" class="hud-stat-val">100 / 100</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-stat-pill" title="Ek kanıt tarama kredisi">
+          <img src="assets/office/document_scanner.png" alt="">
+          <div>
+            <small>Tarama Kredisi</small>
+            <div class="credit-row">
+              <div id="creditPips" class="credit-pips" aria-hidden="true"></div>
+              <strong id="scanCreditsValue">3 / 3</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-stat-pill score-pill" id="scorePill">
+          <img src="assets/map/v11/wax-seal.png" alt="">
+          <div>
+            <small>Toplam Puan</small>
+            <strong id="scoreValue">0 Puan</strong>
+          </div>
         </div>
       </div>
     </header>
@@ -37,13 +123,13 @@
       <section class="window-panel" aria-label="Vezne penceresi">
         <div class="window-heading">
           <span>GELEN KİŞİ</span>
-          <span id="queueLabel">SIRA 1 / 2</span>
+          <span id="queueLabel">DOSYA 1 / 3</span>
         </div>
         <div class="glass">
           <div class="glass-noise"></div>
           <div class="office-backdrop" aria-hidden="true">
-            <img class="shelf" src="assets/office/bookshelf.png" alt="">
             <img class="cork-board" src="assets/office/cork_board.png" alt="">
+            <img class="shelf" src="assets/office/bookshelf.png" alt="">
             <img class="cabinet" src="assets/office/filing_cabinet.png" alt="">
           </div>
           <div class="window-number">VEZNE <b>04</b></div>
@@ -58,12 +144,12 @@
           <span class="speaker-icon" aria-hidden="true">◈</span>
           <div>
             <small id="speakerRole">EĞİTİM SORUMLUSU</small>
-            <p id="dialogue">“Eğitim programımız tamamlandı. Dosyayı onaylatmak istiyorum.”</p>
+            <p id="dialogue">“Katılım listesini ve sınav sonuçlarını getirdim.”</p>
           </div>
         </div>
         <div class="person-name">
           <span id="personName">MAYA</span>
-          <span class="person-badge">ŞİRKET ÇALIŞANI</span>
+          <span id="caseUnitBadge" class="person-badge">K4 · 3.2 TEST EĞİTİMİ</span>
         </div>
       </section>
 
@@ -84,8 +170,8 @@
         </div>
 
         <div class="section-row">
-          <h2>Getirilen belgeler</h2>
-          <small>İncelemek için aç</small>
+          <h2>Getirilen bilgi kartları</h2>
+          <small id="cardCountHint">İncelemek için kartları aç</small>
         </div>
 
         <div id="documentList" class="document-list"></div>
@@ -94,7 +180,7 @@
           <div id="documentViewer" class="document-viewer" aria-live="polite">
             <div class="empty-view">
               <img class="empty-icon" src="assets/office/paper_ream.png" alt="">
-              <p>Bir belge seçerek incelemeye başla.</p>
+              <p>Bir kart seçerek incelemeye başla.</p>
             </div>
           </div>
           <img id="stampAnim" class="stamp-anim hidden" src="assets/paper/stamped/1.png" alt="">
@@ -105,14 +191,20 @@
         </div>
 
         <div class="desk-tools">
-          <button id="phoneButton" class="tool-button" type="button" title="Koordinatörden ipucu al">
+          <button id="phoneButton" class="tool-button" type="button" title="Koordinatörden ipucu al (-4 süre)">
             <img src="assets/office/desk_phone.png" alt="Masa telefonu">
-            <span>Koordinatörü ara</span>
+            <div>
+              <span>Koordinatörü ara</span>
+              <small id="phoneCostHint">-4 mesai · İpucu</small>
+            </div>
           </button>
 
           <button id="noteButton" class="tool-button" type="button" aria-expanded="false" title="Dosya için inceleme notu al">
             <img src="assets/office/sticky_notes.png" alt="Yapışkan notlar">
-            <span>İnceleme notu</span>
+            <div>
+              <span>İnceleme notu</span>
+              <small>Kendi gerekçeni yaz</small>
+            </div>
           </button>
         </div>
 
@@ -123,59 +215,79 @@
 
         <div id="noteDrawer" class="note-drawer hidden">
           <label for="caseNoteInput">İddia / kanıt notun (isteğe bağlı — geri bildirimde görünür)</label>
-          <textarea id="caseNoteInput" rows="2" placeholder="Örn: Katılım var ama iş başında gözlem yok..."></textarea>
+          <textarea id="caseNoteInput" rows="2" placeholder="Örn: Toplantı yapılmış ama gerçek görev performansı kanıtı yok..."></textarea>
         </div>
 
         <div class="decision-area">
           <div class="decision-copy">
             <strong>Kararın nedir?</strong>
-            <small>Belgeleri karşılaştır, sonra damgayı seç.</small>
+            <small>Tüm kartları incele. Kanıt eksikse Tarayıcı'yı kullan veya karar damgasını bas.</small>
           </div>
           <div class="stamps">
-            <button class="stamp approve" data-verdict="approve" type="button">
-              <img src="assets/office/rubber_stamp.png" alt=""> UYGUN
+            <button id="approveButton" class="stamp approve" data-verdict="approve" type="button">
+              <img src="assets/office/rubber_stamp.png" alt="">
+              <span>UYGUN</span>
+              <small>Arşiv'e gönder</small>
             </button>
-            <button class="stamp request" data-verdict="request" type="button">
-              <img src="assets/office/rubber_stamp.png" alt=""> EK KANIT
+            <button id="scanButton" class="stamp request" type="button">
+              <img src="assets/office/document_scanner.png" alt="">
+              <span>EK KANIT TARA</span>
+              <small>1 Kredi · -14 Süre</small>
             </button>
-            <button class="stamp return" data-verdict="return" type="button">
-              <img src="assets/office/rubber_stamp.png" alt=""> İADE ET
+            <button id="returnButton" class="stamp return" data-verdict="return" type="button">
+              <img src="assets/office/rubber_stamp.png" alt="">
+              <span>İADE ET</span>
+              <small>İade Tepsisi'ne</small>
             </button>
           </div>
         </div>
 
-        <div class="out-tray" aria-hidden="true">
-          <div class="tray-slot" id="trayScanner">
+        <div class="work-stations" aria-label="Dosya istasyonları">
+          <button id="trayArchive" class="station-card station-archive" type="button">
+            <img src="assets/office/ring_binder.png" alt="">
+            <div>
+              <strong>Arşiv</strong>
+              <small>Onaylananlar: <b id="archiveCount">0</b></small>
+            </div>
+          </button>
+
+          <button id="trayScanner" class="station-card station-scanner" type="button">
             <img src="assets/office/document_scanner.png" alt="">
-            <span>Arşiv / Tarayıcı</span>
-          </div>
-          <div id="dispatchStatus" class="dispatch-status"></div>
-          <div class="tray-slot" id="trayReturn">
+            <div>
+              <strong>Tarayıcı</strong>
+              <small id="scannerStatusText">Hazır · 3 kredi</small>
+            </div>
+          </button>
+
+          <button id="trayReturn" class="station-card station-return" type="button">
             <img src="assets/office/paper_shredder.png" alt="">
-            <img src="assets/office/waste_bin.png" alt="">
-            <span>İade tepsisi</span>
-          </div>
+            <div>
+              <strong>İade Tepsisi</strong>
+              <small>İade edilenler: <b id="returnCount">0</b></small>
+            </div>
+          </button>
         </div>
+        <p id="dispatchStatus" class="dispatch-status" aria-live="polite"></p>
       </section>
 
       <aside class="sidebar">
         <button id="routeButton" class="route-button" type="button">
-          <img src="assets/map/route-map.png" alt="Piksel dosya rotası">
+          <img src="assets/map/v11/scroll-open/7.png" alt="Dosya rotası parşömen haritası">
           <span>DOSYA ROTASI ↗</span>
-          <small>K4 · K5 · K6</small>
+          <small id="routeSubLabel">Gün 1 · K4 / K5</small>
         </button>
 
         <div class="sidebar-card">
           <span class="eyebrow">GÖREV</span>
           <h2>İddia ≠ kanıt</h2>
-          <p>Çalışanın söylediğini, dosyadaki kayıtlarla karşılaştır. Bir belgenin varlığı uygulamanın etkili olduğunu tek başına göstermez.</p>
+          <p>Çalışanın iddiasını Toplantı Kaydı, Sorun Takip Listesi ve Test Kanıtı kartlarıyla karşılaştır. Gereksiz tarama kredi ve puan kaybettirir.</p>
         </div>
 
         <div class="sidebar-card progress-card">
-          <span class="eyebrow">VARDİYA</span>
+          <span class="eyebrow">GÜN İLERLEMESİ</span>
           <div class="progress-line">
-            <span>İncelenen dosya</span>
-            <strong id="completedCount">0 / 2</strong>
+            <span>Bugünkü dosya</span>
+            <strong id="completedCount">0 / 3</strong>
           </div>
           <div class="pixel-progress" aria-hidden="true">
             <img class="pixel-progress-bg" src="assets/map/progress-empty.png" alt="">
@@ -184,33 +296,20 @@
             </div>
           </div>
           <div class="mini-rule"></div>
-          <p>Her dosyada iki belge bulunur. Karardan sonra gerekçeyi oku.</p>
+          <p id="dayScopeHint">Gün 1 odak: Test Eğitimi (K4), Akran İncelemesi (K5) ve Test Organizasyonu (K4).</p>
         </div>
 
-        <div class="source-note">Bu ilk gün prototipidir. İçerik, TMMi Framework v2.0 s. 86 ve 105’teki uygulamalara dayanır.</div>
+        <div class="source-note">TMMi Framework v2.0 (Seviye 3: K4, K5) ve TAMAR (K6) eğitim materyali. Kurulum gerektirmez.</div>
       </aside>
     </main>
 
     <footer>
-      <span>İLK GÜN PROTOTİPİ</span>
+      <span>TEST VEZNESİ · KIYIPAY VAKASI</span>
       <span>MERU STACK · OFFICE DESK KIT · HUMBLEPIXEL</span>
     </footer>
   </div>
 
-  <div id="intro" class="overlay">
-    <div class="modal intro-modal">
-      <span class="eyebrow">08:00 · VARDİYA BAŞLIYOR</span>
-      <h2>Test Veznesi’ne hoş geldin.</h2>
-      <p>Bugün iki çalışan dosya getirecek. Her dosyadaki iddiayı belgelerle karşılaştır ve uygun kararı ver. Yanlış karar verirsen nedenini göreceksin; öğrenmek için dosyayı yeniden inceleyebilirsin.</p>
-      <div class="intro-steps">
-        <span>01 <b>Belgeleri aç</b></span>
-        <span>02 <b>Karşılaştır</b></span>
-        <span>03 <b>Damgala</b></span>
-      </div>
-      <button id="startButton" class="primary-button" type="button">Vezneyi aç <span>→</span></button>
-    </div>
-  </div>
-
+  <!-- Geri Bildirim Modalı -->
   <div id="feedbackOverlay" class="overlay hidden" aria-live="assertive">
     <div class="modal feedback-modal">
       <div class="feedback-banner">
@@ -223,7 +322,7 @@
       </div>
       <p id="feedbackText"></p>
       <div class="basis">
-        <strong>TMMi dayanağı</strong>
+        <strong>TMMi / TAMAR dayanağı</strong>
         <span id="feedbackBasis"></span>
       </div>
       <div class="feedback-actions">
@@ -233,6 +332,34 @@
     </div>
   </div>
 
+  <!-- Gün Sonu / Vardiya Özeti Modalı -->
+  <div id="dayEndOverlay" class="overlay hidden" aria-live="polite">
+    <div class="modal day-end-modal">
+      <span id="dayEndEyebrow" class="eyebrow">GÜN SONU</span>
+      <h2 id="dayEndTitle">Gün tamamlandı.</h2>
+      <p id="dayEndText"></p>
+      <div id="dayEndStats" class="day-end-stats"></div>
+      <div class="feedback-actions">
+        <button id="dayEndActionButton" class="primary-button" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arşiv / İade Tepsisi İnceleme Modalı -->
+  <div id="trayOverlay" class="overlay hidden">
+    <div class="modal tray-modal">
+      <div class="tray-modal-head">
+        <div>
+          <span id="trayModalEyebrow" class="eyebrow">İSTASYON KAYITLARI</span>
+          <h2 id="trayModalTitle">Arşiv</h2>
+        </div>
+        <button id="closeTrayModal" class="secondary-button" type="button">Kapat ×</button>
+      </div>
+      <div id="trayModalList" class="tray-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Kural Defteri Modalı -->
   <div id="rulesOverlay" class="overlay hidden">
     <div class="modal rules-modal">
       <div class="rules-spread">
@@ -241,58 +368,44 @@
             <img class="rules-book-icon" src="assets/paper/book-icon.png" alt="">
             <div>
               <span class="eyebrow">VEZNE KURAL DEFTERİ</span>
-              <h2>Karar rehberi</h2>
+              <h2>Karar &amp; Kaynak Rehberi</h2>
             </div>
           </div>
           <div class="rule-list">
-            <p><b>Uygun</b> — İddia, getirilen kayıtlarla destekleniyor.</p>
-            <p><b>Ek kanıt</b> — Kayıtlar bir kısmını gösteriyor; karar için önemli bilgi eksik.</p>
+            <p><b>Uygun (+10 / -15)</b> — Mevcut kartlar iddiayı eksiksiz destekliyorsa Arşiv'e yolla.</p>
+            <p><b>Ek Kanıt Tara (+5 / -3)</b> — Karar için kritik bilgi eksikse 1 kredi + 14 süre ile Tarayıcı'dan yeni kart iste.</p>
+            <p><b>İade Et (+10 / -10)</b> — Kayıtlar iddiayla çelişiyor veya açık sorun gösteriyorsa İade Tepsisi'ne gönder.</p>
           </div>
         </div>
         <div class="rules-spine" aria-hidden="true"></div>
         <div class="rules-page rules-right">
           <div class="rule-list">
-            <p><b>İade et</b> — Kayıtlar iddiayla çelişiyor veya açık bir sorun gösteriyor.</p>
+            <p><b>3 Kart Türü</b> — Toplantı Kaydı, Sorun Takip Listesi ve Test Kanıtı ve Sonuç Kaydı.</p>
+            <p><b>Kaynak Dengesi</b> — Her gün 100 mesai süresi ve 3 tarama kredisi yenilenir. Gereksiz tarama hem kredi hem -3 puan kaybettirir.</p>
           </div>
-          <p class="rules-small">Bu damgalar oyunun kararlarıdır; resmi TAMAR derecelendirme ölçeği değildir.</p>
-          <button id="closeRules" class="primary-button" type="button">Masaya dön <span>→</span></button>
+          <p class="rules-small">Bu damgalar oyunun öğrenme kararlarıdır; resmi TAMAR derecelendirme ölçeği değildir.</p>
+          <button id="closeRules" class="primary-button" type="button"><span>Masaya dön</span><span>→</span></button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Yeniden Tasarlanmış Dosya Rotası (Pixel Map v1.1 Parşömen) -->
   <div id="routeOverlay" class="overlay hidden">
     <div class="route-modal">
       <button id="closeRoute" class="route-close" type="button" aria-label="Rotayı kapat">
         <img src="assets/map/close-btn.png" alt="">
       </button>
-      <img class="route-compass" src="assets/map/compass.png" alt="" aria-hidden="true">
-      <div class="route-markers" aria-hidden="true">
-        <button class="map-pin active" data-route="0" tabindex="-1"><img src="assets/map/icon-day1.png" alt=""></button>
-        <button class="map-pin" data-route="1" tabindex="-1"><img src="assets/map/icon-day2.png" alt=""></button>
-        <button class="map-pin" data-route="2" tabindex="-1"><img src="assets/map/icon-day3.png" alt=""></button>
-      </div>
+      <img id="routeScrollBg" class="route-scroll-bg" src="assets/map/v11/scroll-open/7.png" alt="" aria-hidden="true">
       <div class="route-content">
-        <div class="route-calendar-head">
-          <div>
-            <span class="eyebrow">DOSYA ROTASI</span>
-            <h2>Üç günlük mesai</h2>
-          </div>
+        <div class="route-header">
+          <span class="eyebrow">KIYIPAY · 3 GÜNLÜK DOSYA ROTASI</span>
+          <h2>K4 · K5 · K6 Süreç Haritası</h2>
         </div>
-        <button class="route-stop selected" data-route="0" type="button">
-          <img src="assets/map/icon-day1.png" alt="">
-          <span>01 · K4 / K5 <small>İlk gün · oynanabilir</small></span>
-        </button>
-        <button class="route-stop" data-route="1" type="button">
-          <img src="assets/map/icon-day2.png" alt="">
-          <span>02 · K4 / K5 <small>Ek süreç dosyaları</small></span>
-        </button>
-        <button class="route-stop" data-route="2" type="button">
-          <img src="assets/map/icon-day3.png" alt="">
-          <span>03 · K6 <small>Değerlendirme ve iyileştirme</small></span>
-        </button>
-        <p id="routeDescription">Bugün eğitim ve akran incelemesi kayıtlarını karşılaştırıyorsun.</p>
-        <img id="routePageFlip" class="route-flip hidden" src="assets/map/page-flip/1.png" alt="" aria-hidden="true">
+
+        <div id="routeMapGraph" class="route-map-graph"></div>
+
+        <div id="routeDayDetail" class="route-day-detail"></div>
       </div>
     </div>
   </div>
