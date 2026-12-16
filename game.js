@@ -19,411 +19,6 @@ const GAME_CONFIG = {
   }
 };
 
-const CARD_TYPES = {
-  meeting: {
-    label: 'İNCELEME TOPLANTI KAYDI',
-    shortLabel: 'Toplantı Kaydı',
-    icon: 'assets/office/clipboard.png',
-    className: 'card-meeting'
-  },
-  tracking: {
-    label: 'SORUN TAKİP LİSTESİ',
-    shortLabel: 'Sorun Takip',
-    icon: 'assets/office/sticky_notes.png',
-    className: 'card-tracking'
-  },
-  evidence: {
-    label: 'TEST KANITI VE SONUÇ KAYDI',
-    shortLabel: 'Test Kanıtı',
-    icon: 'assets/office/ring_binder.png',
-    className: 'card-evidence'
-  }
-};
-
-const DAYS = [
-  {
-    dayNum: 1,
-    dateLabel: '12 KASIM',
-    shortScope: 'Gün 1 · K4 / K5',
-    scopeHint: 'Gün 1 odak: Test Eğitimi (K4), Akran İncelemesi (K5) ve Test Organizasyonu (K4).',
-    summary: 'Gün 1’de K4 Eğitim Programı, K5 Akran İncelemesi ve K4 Test Organizasyonu dosyaları incelendi.',
-    cases: [
-      {
-        id: 'd1-c1',
-        person: 'Maya',
-        role: 'EĞİTİM SORUMLUSU',
-        unitBadge: 'K4 · 3.2 TEST EĞİTİMİ',
-        title: 'Eğitim dosyası',
-        claim: '“Yeni test tasarım eğitimimiz etkili oldu; ekip tüm projelerde yeni tekniği uygulayabilir.”',
-        dialogue: '“Katılım listesini ve eğitim kapanış notlarını getirdim. Dosyayı onaylar mısınız?”',
-        hint: 'Koordinatör Clara: “Katılım ve teorik sınav notu tek başına sahada uygulama kanıtı mı? Tarayıcıdan gerçek görev/hata raporu çıktısını kontrol etmeyi düşün.”',
-        documents: [
-          {
-            type: 'meeting',
-            title: 'Eğitim katılım ve oturum kaydı',
-            kind: 'İK & EĞİTİM · 12 KASIM',
-            body: '12 test uzmanından 12’si 3 saatlik test tasarım ve hata raporlama eğitimine katıldı. Eğitim sonu teorik bilgi sınavı ortalaması 78/100 olarak kaydedildi.',
-            foot: 'İmza: Eğitim Koordinatörü'
-          },
-          {
-            type: 'tracking',
-            title: 'Eğitim aksiyon takip listesi',
-            kind: 'TAKİP LİSTESİ · 15 KASIM',
-            body: 'Madde 1: Sunum materyali paylaşıldı (Kapalı). Madde 2: Eğitim sonrası ilk sprint çıktılarının sahada incelenmesi (Beklemede — çıktı kaydı eklenmedi).',
-            foot: 'Durum: Sahadaki etkililik doğrulaması henüz dosyada yok'
-          }
-        ],
-        needsScan: true,
-        scanDocument: {
-          type: 'evidence',
-          title: 'Sprint 14 hata raporu & tasarım gözlemi',
-          kind: 'TARAMA KANITI · TEST KANITI',
-          body: 'Eğitim sonrası açılan 12 hata kaydının 7’sinde yeniden üretme adımları eksik; test senaryolarında sınır değer analizi henüz uygulanmamış. Ekip koçluk almadan yeni tekniği kullanamıyor.',
-          foot: 'Kaynak: Kalite İzleme Deposu · Sprint 14'
-        },
-        finalCorrect: 'return',
-        explanation: 'İlk iki kart yalnızca eğitimin verildiğini gösteriyor; sahadaki etkililik için Tarayıcı ile Test Kanıtı çekildiğinde yeni tekniğin henüz uygulanmadığı ortaya çıkıyor. Eksik kanıtı tarayıp dosyayı iade etmek gerekir.',
-        basis: 'TMMi v2.0, 3.2 Test Training Program, G2 / P2.2–P2.3, s. 86: eğitim kayıtları tutulur ve eğitimin iş üzerindeki etkililiği değerlendirilir.'
-      },
-      {
-        id: 'd1-c2',
-        person: 'Victor',
-        role: 'İNCELEME KOORDİNATÖRÜ',
-        unitBadge: 'K5 · 3.5 AKRAN İNCELEMESİ',
-        title: 'Gereksinim incelemesi',
-        claim: '“Ödeme akışı gereksinim incelemesini kapattık; tespit edilen bütün sorunlar çözüldü.”',
-        dialogue: '“Toplantı yapıldı ve üç sorun listelendi. İnceleme dosyasının kapanmasını istiyorum.”',
-        hint: 'Koordinatör Clara: “Mevcut kartlarda zaten açık ve doğrulanmamış maddeler görünüyor. Yeni taramaya gerek var mı, eldeki kanıt zaten çelişiyor mu?”',
-        documents: [
-          {
-            type: 'meeting',
-            title: 'Akran inceleme toplantı kaydı',
-            kind: 'TOPLANTI TUTANAĞI · 18 KASIM',
-            body: 'Ödeme akışı gereksinimleri testçi, analist ve ürün sahibi tarafından incelendi. Üç belirsiz kabul kriteri tespit edilip sorun listesine işlendi.',
-            foot: 'Katılımcılar: Testçi · İş Analisti · Ürün Sahibi'
-          },
-          {
-            type: 'tracking',
-            title: 'İnceleme sorun takip listesi',
-            kind: 'TAKİP LİSTESİ · 21 KASIM',
-            body: 'Sorun #1: Çözüldü ve doğrulandı. Sorun #2: AÇIK — ürün sahibinden yanıt bekleniyor. Sorun #3: “Çözüldü” işaretli ancak doğrulama kanıtı ve revizyon numarası yok.',
-            foot: 'Liste özeti: 1 açık · 1 doğrulanmamış bulgu'
-          }
-        ],
-        needsScan: false,
-        scanDocument: {
-          type: 'evidence',
-          title: 'Depo revizyon karşılaştırması',
-          kind: 'TARAMA KANITI · TEST KANITI',
-          body: 'Gereksinim belgesinin son sürümünde Sorun #2 ve #3’e karşılık gelen paragrafların hâlâ değiştirilmediği görülüyor. İlk iki kart bu çelişkiyi zaten kanıtlıyordu.',
-          foot: 'Not: Mevcut kayıtlar karar için zaten yeterliydi'
-        },
-        finalCorrect: 'return',
-        explanation: 'İnceleme yapılmış olsa da Sorun Takip Listesi “bütün sorunlar çözüldü” iddiasıyla doğrudan çelişiyor (1 açık, 1 doğrulanmamış madde var). Gereksiz tarama yapmadan dosyayı iade etmek gerekir.',
-        basis: 'TMMi v2.0, 3.5 Peer Reviews, G2 / P2.1–P2.3, s. 105–106: inceleme sonuçları kaydedilir ve bulunan sorunların çözümleri doğrulanarak kapatılır.'
-      },
-      {
-        id: 'd1-c3',
-        person: 'Rosa',
-        role: 'TEST YÖNETİMİ LİDERİ',
-        unitBadge: 'K4 · 3.1 TEST ORGANİZASYONU',
-        title: 'Test organizasyonu dosyası',
-        claim: '“Test ekibinin bağımsız raporlama hattı ve rol sorumlulukları tüm birimlerde uygulanıyor.”',
-        dialogue: '“Üç belgeyi de getirdim. Test organizasyon yapımızı onay için sunuyorum.”',
-        hint: 'Koordinatör Clara: “Üç kart da masada mevcut. Yetki devri, rol ayrımı ve gerçek sürüm onay kayıtları tutarlıysa kararını doğrudan verebilirsin.”',
-        documents: [
-          {
-            type: 'meeting',
-            title: 'Organizasyon & rol uyum toplantısı',
-            kind: 'YÖNETİŞİM KAYDI · 10 KASIM',
-            body: 'KıyıPay Test Grubu’nun doğrudan Kalite Direktörlüğü’ne bağlı bağımsız raporlama hattı onaylandı. Test Mimarı, Test Uzmanı ve Otomasyon Mühendisi rolleri tanımlandı.',
-            foot: 'Onay: Mühendislik ve Kalite Direktörleri'
-          },
-          {
-            type: 'tracking',
-            title: 'Rol çakışması & görev takip listesi',
-            kind: 'TAKİP LİSTESİ · 14 KASIM',
-            body: 'Eski çakışma #1 (Geliştiricinin kendi koduna tek başına onay vermesi): Kapatıldı ve doğrulandı. Rol matrisi tüm ekip portallarında yayınlandı.',
-            foot: 'Açık organizasyon bulgusu: 0'
-          },
-          {
-            type: 'evidence',
-            title: 'Sürüm bağımsız test onay kanıtı',
-            kind: 'TEST KANITI · 19 KASIM',
-            body: 'Son iki ana sürümde (v3.8 ve v3.9) çıkış kararı bağımsız test lideri imzasıyla verildi. Test uzmanlarının kariyer yolu ve performans değerlendirme kriterleri uygulanıyor.',
-            foot: 'Doğrulama: Sürüm Denetim Logu v3.8–v3.9'
-          }
-        ],
-        needsScan: false,
-        scanDocument: {
-          type: 'evidence',
-          title: 'Ek organizasyon şeması kopyası',
-          kind: 'TARAMA KANITI · TEST KANITI',
-          body: 'Organizasyon şemasının ikinci kopyası mevcut kanıtlarla birebir aynı bağımsız raporlama yapısını gösteriyor; ek bir bulgu yok.',
-          foot: 'Not: Mevcut üç kart zaten tam kanıt sunuyordu'
-        },
-        finalCorrect: 'approve',
-        explanation: 'Üç kart da bağımsız test organizasyonunu, net rol/sorumluluk tanımlarını ve bunun son iki sürümde fiilen uygulandığını tutarlı biçimde kanıtlıyor. Dosya ek tarama gerektirmeden onaylanmalıdır.',
-        basis: 'TMMi v2.0, 3.1 Test Organization (G1–G2): bağımsız test fonksiyonu, tanımlı test rolleri/kariyer yapısı ve projelerde fiili uygulama kanıtı.'
-      }
-    ]
-  },
-  {
-    dayNum: 2,
-    dateLabel: '13 KASIM',
-    shortScope: 'Gün 2 · K4 / K5',
-    scopeHint: 'Gün 2 odak: Test Yaşam Döngüsü Entegrasyonu (K4), İşlevsel Olmayan Test (K5) ve İnceleme Kalitesi (K5).',
-    summary: 'Gün 2’de K4 Yaşam Döngüsü Entegrasyonu, K5 İşlevsel Olmayan Testler ve İnceleme Etkililiği incelendi.',
-    cases: [
-      {
-        id: 'd2-c1',
-        person: 'Jade',
-        role: 'SÜREÇ MÜHENDİSİ',
-        unitBadge: 'K4 · 3.3 YAŞAM DÖNGÜSÜ',
-        title: 'SDLC test entegrasyonu',
-        claim: '“Standart test yaşam döngümüz tüm ekiplerde geliştirme aşamalarına tam entegre çalışıyor.”',
-        dialogue: '“Üç kartı da hazırladım. Sürecin kurum genelinde oturduğunu düşünüyoruz.”',
-        hint: 'Koordinatör Clara: “Politika belgesi ile ekiplerin gerçek sprint kayıtları ve hata kaçış oranları birbirini doğruluyor mu?”',
-        documents: [
-          {
-            type: 'meeting',
-            title: 'SDLC süreç uyum toplantı kaydı',
-            kind: 'TOPLANTI TUTANAĞI · 11 KASIM',
-            body: 'Kurumsal ana yaşam döngüsü dokümanı her sprintte analizle paralel test tasarımı ve erken statik doğrulama öngörüyor.',
-            foot: 'Kapsam: Mobil Bankacılık · POS · Çekirdek Ödeme'
-          },
-          {
-            type: 'tracking',
-            title: 'Ekip entegrasyon takip listesi',
-            kind: 'TAKİP LİSTESİ · 16 KASIM',
-            body: 'Mobil Bankacılık: Uyumlu. POS ve Çekirdek Ödeme ekipleri: AÇIK — Test faaliyetleri hâlâ kodlama bittikten sonraki son 2 güne sıkıştırılıyor.',
-            foot: 'Durum: 3 ekipten 2’sinde süreç tutarsız'
-          },
-          {
-            type: 'evidence',
-            title: 'Geç faz hata yakalama raporu',
-            kind: 'TEST KANITI · 18 KASIM',
-            body: 'POS ve Çekirdek Ödeme ekiplerinde tasarım/mimari kaynaklı hataların %68’i ancak geç sistem testi fazında yakalanıyor; erken test kapıları atlanıyor.',
-            foot: 'Kaynak: Çeyrek Dönem Hata Kaçış Analizi'
-          }
-        ],
-        needsScan: false,
-        scanDocument: {
-          type: 'tracking',
-          title: 'Ekip sprint takvim özeti',
-          kind: 'TARAMA KANITI · SORUN TAKİP',
-          body: 'POS ve Çekirdek Ödeme sprint takvimleri, takip listesinde belirtildiği gibi testin son 2 güne bırakıldığını tekrar doğruluyor.',
-          foot: 'Not: Çelişki mevcut 3 kartta zaten açıktı'
-        },
-        finalCorrect: 'return',
-        explanation: 'Yazılı SDLC politikası tüm ekiplerde erken test entegrasyonunu zorunlu kılsa da, takip listesi ve hata kaçış kanıtı 2 ekibin testi sona sıkıştırdığını gösteriyor. Süreç tutarlılığı sağlanmadığından dosya iade edilmelidir.',
-        basis: 'TMMi v2.0, 3.3 Test Lifecycle and Integration: standart test yaşam döngüsü yalnızca dokümante edilmemeli, tüm ekiplerde SDLC ile tutarlı biçimde bütünleştirilmelidir.'
-      },
-      {
-        id: 'd2-c2',
-        person: 'Sam',
-        role: 'PERFORMANS TEST MÜHENDİSİ',
-        unitBadge: 'K5 · 3.4 İŞLEVSEL OLMAYAN TEST',
-        title: 'Yük & dayanıklılık dosyası',
-        claim: '“Ödeme geçidi performans ve dayanıklılık hedeflerini sağladı; canlı geçişe hazır.”',
-        dialogue: '“Risk planı ile iyileştirme takip kaydını getirdim. Onay bekliyoruz.”',
-        hint: 'Koordinatör Clara: “Hedef SLA’lar belirlenmiş ve düzeltme kapanmış görünüyor ama gerçek yük testi ölçüm raporu masada yok. Tarayıcıdan test kanıtını iste!”',
-        documents: [
-          {
-            type: 'meeting',
-            title: 'İşlevsel olmayan risk toplantı kaydı',
-            kind: 'TOPLANTI TUTANAĞI · 13 KASIM',
-            body: 'Ödeme geçidi için hedef SLA belirlendi: 500 istek/sn altında p95 yanıt süresi <= 250 ms, hata oranı < %0.1 ve 60 dk boyunca bellek sızıntısı olmaması.',
-            foot: 'Katılımcılar: Performans Testçisi · Mimari Lideri'
-          },
-          {
-            type: 'tracking',
-            title: 'Darboğaz sorun takip listesi',
-            kind: 'TAKİP LİSTESİ · 17 KASIM',
-            body: 'Sorun #1 (Veritabanı bağlantı havuzu tıkanması): Geliştirici tarafından düzeltildi ve test ortamına alındı. Doğrulama koşumu sonuç dosyası henüz eklenmedi.',
-            foot: 'Not: Güncel yük koşumu kanıtı bekleniyor'
-          }
-        ],
-        needsScan: true,
-        scanDocument: {
-          type: 'evidence',
-          title: '60 dk 500 RPS yük & dayanıklılık raporu',
-          kind: 'TARAMA KANITI · TEST KANITI',
-          body: 'Düzeltme sonrası 60 dakikalık 500 RPS koşumunda p95 yanıt süresi 180 ms (hedef <= 250 ms), hata oranı %0.02 (hedef < %0.1) ölçüldü; bellek grafiği 60 dk sabit kaldı.',
-          foot: 'Araç: Yük Testi Koşum Logu #LT-402'
-        },
-        finalCorrect: 'approve',
-        explanation: 'İlk kartlar yalnızca hedefleri ve kod düzeltmesini içeriyordu; SLA’nın sağlandığını doğrulamak için Tarayıcı ile gerçek yük testi koşum kanıtı çekilmeliydi. Tarama sonucu tüm metriklerin hedefi karşıladığını kanıtladığı için onay doğru karardır.',
-        basis: 'TMMi v2.0, 3.4 Non-functional Testing: işlevsel olmayan kalite riskleri tanımlanır, testler tasarlanır ve ölçülebilir SLA kriterlerine göre koşularak doğrulanır.'
-      },
-      {
-        id: 'd2-c3',
-        person: 'Otto',
-        role: 'GÜVENLİK & İNCELEME LİDERİ',
-        unitBadge: 'K5 · 3.5 & 3.4 GÜVENLİK İNCELEMESİ',
-        title: 'Güvenlik test spesifikasyonu',
-        claim: '“45 sayfalık güvenlik test spesifikasyonunu inceledik; ek incelemeye gerek yok.”',
-        dialogue: '“Toplantı kaydını ve sonraki güvenlik testi çıktısını bırakıyorum.”',
-        hint: 'Koordinatör Clara: “12 dakikalık bir toplantıda 45 sayfa kontrol listesi olmadan taranmış. Güvenlik test kanıtı kaç kritik açık bulmuş, dikkatle bak.”',
-        documents: [
-          {
-            type: 'meeting',
-            title: 'Spesifikasyon inceleme kaydı',
-            kind: 'TOPLANTI TUTANAĞI · 15 KASIM',
-            body: '45 sayfalık API güvenlik test spesifikasyonu ön hazırlık yapılmadan ve kontrol listesi kullanılmadan 12 dakikalık tek toplantıda “uygun” denilerek geçildi.',
-            foot: 'Hazırlık süresi: 0 dk · Kontrol listesi: Yok'
-          },
-          {
-            type: 'evidence',
-            title: 'Ön sürüm güvenlik test bulguları',
-            kind: 'TEST KANITI · 20 KASIM',
-            body: 'Sürüm öncesi dinamik güvenlik taramasında spesifikasyonda tamamen unutulmuş 4 kritik açık bulundu: token yenileme sınırı, hız kısıtlama (rate-limit) ve yetki kontrolü eksik.',
-            foot: 'Kaynak: Güvenlik Test Laboratuvarı #SEC-19'
-          }
-        ],
-        needsScan: false,
-        scanDocument: {
-          type: 'tracking',
-          title: 'İnceleme metrik takip kaydı',
-          kind: 'TARAMA KANITI · SORUN TAKİP',
-          body: 'İnceleme kaydında hiçbir okuma hızı veya bulgu yoğunluğu metriği tutulmadığı doğrulandı; toplantının yüzeysel olduğu zaten önceki iki kartta açıktı.',
-          foot: 'Not: Mevcut kartlar iade için yeterliydi'
-        },
-        finalCorrect: 'return',
-        explanation: 'Hazırlık süresi ve kontrol listesi olmadan 45 sayfanın 12 dakikada geçilmesi etkili bir akran incelemesi değildir; güvenlik test kanıtı da bu yüzden 4 kritik boşluğun gözden kaçtığını doğruluyor. Dosya iade edilmelidir.',
-        basis: 'TMMi v2.0, 3.5 Peer Reviews & 3.4 Non-functional Testing: etkili inceleme ön hazırlık, rol dağılımı ve kontrol listesi gerektirir; işlevsel olmayan güvenlik açıkları sistematik kapsanmalıdır.'
-      }
-    ]
-  },
-  {
-    dayNum: 3,
-    dateLabel: '14 KASIM',
-    shortScope: 'Gün 3 · K6 TAMAR',
-    scopeHint: 'Gün 3 odak: TAMAR Değerlendirme Planlama, Kanıt Doğrulama, Derecelendirme, Seviye Kararı ve İyileştirme (K6).',
-    summary: 'Gün 3’te K6 TAMAR planlama, kanıt çapraz doğrulama, olgunluk seviyesi kararı ve iyileştirme önerileri tamamlandı.',
-    cases: [
-      {
-        id: 'd3-c1',
-        person: 'Nina',
-        role: 'TAMAR BAŞ DEĞERLENDİRİCİ',
-        unitBadge: 'K6 · TAMAR PLANLAMA & KANIT',
-        title: 'TAMAR kanıt paketi',
-        claim: '“Seviye 3 değerlendirme kapsamındaki proje kanıtlarımız TAMAR kurallarına göre doğrulandı.”',
-        dialogue: '“Değerlendirme planı ile belge listesini getirdim. Paketi onaylar mısınız?”',
-        hint: 'Koordinatör Clara: “TAMAR’da yalnızca yazılı belge toplamak yetmez; kanıtların ilgili rollerle yapılan görüşmelerle desteklenmesi gerekir. Tarayıcıda görüşme matrisi var mı bak!”',
-        documents: [
-          {
-            type: 'meeting',
-            title: 'TAMAR değerlendirme planı',
-            kind: 'TOPLANTI & PLAN · 14 KASIM',
-            body: 'Kapsam: TMMi Seviye 3 süreç alanları (3.1–3.5). Örneklem: 3 kritik ödeme projesi. Değerlendirme ekibi bağımsız 2 sertifikalı değerlendiriciden oluşuyor.',
-            foot: 'TAMAR Plan Referansı: PLN-2026-03'
-          },
-          {
-            type: 'tracking',
-            title: 'Belge kanıtı kontrol listesi',
-            kind: 'TAKİP LİSTESİ · 18 KASIM',
-            body: '3 örneklem proje için politika, eğitim ve inceleme belgeleri toplandı. Sözlü görüşme doğrulama kayıtları ana dosyaya henüz eklenmedi.',
-            foot: 'Durum: Belge tam · Görüşme çapraz kanıtı eksik'
-          }
-        ],
-        needsScan: true,
-        scanDocument: {
-          type: 'evidence',
-          title: 'TAMAR görüşme & çapraz doğrulama matrisi',
-          kind: 'TARAMA KANITI · TEST KANITI',
-          body: '3 projeden 9 çalışanla (testçi, geliştirici, test lideri) yapılan gizli görüşmelerde belge kanıtları bağımsız ifadelerle doğrulandı; tüm süreç alanları için ikili kanıt (belge + görüşme) sağlandı.',
-          foot: 'TAMAR Kanıt Matrisi: COR-301'
-        },
-        finalCorrect: 'approve',
-        explanation: 'TAMAR değerlendirmesinde yalnız yazılı belge kanıtı yeterli değildir; görüşmelerle çapraz doğrulama aranır. Tarayıcıdan görüşme doğrulama matrisi çıkarıldığında ikili kanıt şartı sağlandığı için onay doğru karardır.',
-        basis: 'TAMAR Değerlendirme Yöntemi (Planlama & Kanıt): geçerli kanıt hem doküman hem de bağımsız görüşmelerle desteklenerek örneklem projeler arasında doğrulanmalıdır.'
-      },
-      {
-        id: 'd3-c2',
-        person: 'Victor',
-        role: 'DEĞERLENDİRME SPONSORU',
-        unitBadge: 'K6 · TAMAR DERECE & SEVİYE',
-        title: 'Seviye 3 olgunluk kararı',
-        claim: '“Beş süreç alanından dördü güçlü; kuruma TMMi Seviye 3 olgunluk sertifikası verebiliriz.”',
-        dialogue: '“Yönetim özeti ve hedef derecelendirme tablosu burada. Seviye 3 kararını onaylayın.”',
-        hint: 'Koordinatör Clara: “TAMAR’da Seviye 3 kararı ortalama puanla mı verilir, yoksa kapsamdaki bütün hedeflerin belirli bir dereceyi sağlaması mı şarttır?”',
-        documents: [
-          {
-            type: 'meeting',
-            title: 'Yönetim kurulu seviye önerisi',
-            kind: 'TOPLANTI TUTANAĞI · 19 KASIM',
-            body: 'Yönetim özeti, 3.1, 3.2, 3.4 ve 3.5 alanlarının güçlü olduğunu belirterek “genel ortalama yüksek” gerekçesiyle TMMi Seviye 3 ilanı talep ediyor.',
-            foot: 'Talep: Seviye 3 Onayı'
-          },
-          {
-            type: 'tracking',
-            title: 'TAMAR hedef derecelendirme tablosu',
-            kind: 'TAKİP LİSTESİ · 20 KASIM',
-            body: '3.1 Test Organization: Fully Achieved (F). 3.2 Test Training: Largely Achieved (L). 3.4 Non-functional: Largely Achieved (L). 3.5 Peer Reviews: Fully Achieved (F). 3.3 Test Lifecycle & Integration Hedef 2: PARTIALLY ACHIEVED (P).',
-            foot: 'Kritik bulgu: 3.3 alanında Partially Achieved (P) hedef var'
-          },
-          {
-            type: 'evidence',
-            title: 'Derecelendirme denetim notu',
-            kind: 'TEST KANITI · 21 KASIM',
-            body: '3.3 Hedef 2 için 3 projenin 2’sinde yaşam döngüsü entegrasyon kanıtı zayıf kaldığından TAMAR kuralı gereği derece P (Partially Achieved) olarak kesinleşti.',
-            foot: 'Denetçi: Baş Değerlendirici Notu'
-          }
-        ],
-        needsScan: false,
-        scanDocument: {
-          type: 'evidence',
-          title: 'TAMAR seviye eşiği kural özeti',
-          kind: 'TARAMA KANITI · TEST KANITI',
-          body: 'TAMAR kuralı bir hedef P (Partially Achieved) iken üst olgunluk seviyesinin verilemeyeceğini teyit ediyor; tablo bunu zaten gösteriyordu.',
-          foot: 'Not: Mevcut 3 kart iade kararı için yeterliydi'
-        },
-        finalCorrect: 'return',
-        explanation: 'TAMAR’da olgunluk seviyesi ortalama ile verilmez; seviyedeki tüm süreç alanlarının tüm hedefleri en az Largely Achieved (L) veya Fully Achieved (F) olmalıdır. 3.3 alanında Partially Achieved (P) hedef varken Seviye 3 verilemez.',
-        basis: 'TAMAR Derecelendirme & Olgunluk Seviyesi Kararı: bir olgunluk seviyesine ulaşmak için kapsamdaki bütün süreç alanları ve hedefler L veya F olarak derecelendirilmelidir.'
-      },
-      {
-        id: 'd3-c3',
-        person: 'Theo',
-        role: 'SÜREÇ İYİLEŞTİRME LİDERİ',
-        unitBadge: 'K6 · TAMAR İYİLEŞTİRME PLANI',
-        title: 'İyileştirme yol haritası',
-        claim: '“Zayıf bulunan 3.3 ve 3.2 alanları için uygulanabilir iyileştirme planımız hazır.”',
-        dialogue: '“İyileştirme çalıştayı kaydı ile aksiyon listesini getirdim. Onay bekliyoruz.”',
-        hint: 'Koordinatör Clara: “Aksiyonlar listelenmiş ama bütçe, önceliklendirme ve pilot çıkış kriterleri bu kartlarda yok. Tarayıcıdan fizibilite ve pilot kanıtını kontrol et!”',
-        documents: [
-          {
-            type: 'meeting',
-            title: 'TAMAR bulgu değerlendirme çalıştayı',
-            kind: 'TOPLANTI TUTANAĞI · 22 KASIM',
-            body: '3.3 yaşam döngüsü entegrasyonu ve 3.2 eğitim etkililiği zayıf alanlar olarak seçildi. Kök nedenler ekiplerle analiz edildi.',
-            foot: 'Katılımcılar: Süreç Ekibi · Proje Liderleri'
-          },
-          {
-            type: 'tracking',
-            title: 'İyileştirme aksiyon tablosu',
-            kind: 'TAKİP LİSTESİ · 24 KASIM',
-            body: 'Aksiyon A: Erken test kapısı kontrol listesi (Sorumlu: Jade). Aksiyon B: Uygulamalı test tasarım koçluğu (Sorumlu: Maya). Bütçe onayı ve pilot başarı ölçütü henüz dosyada yok.',
-            foot: 'Durum: Kaynak ve pilot ölçütü kanıtı eksik'
-          }
-        ],
-        needsScan: true,
-        scanDocument: {
-          type: 'evidence',
-          title: 'Önceliklendirme, bütçe & pilot doğrulama kaydı',
-          kind: 'TARAMA KANITI · TEST KANITI',
-          body: 'Risk etkisine göre 1. öncelik POS/Çekirdek Ödeme olarak belirlendi; çeyrek dönemlik 160 adam-saat efor bütçesi onaylandı ve pilot çıkış ölçütü (geç hata kaçışının <%30’a inmesi) tanımlandı.',
-          foot: 'Onay: PMO & Kalite Direktörlüğü · IMP-09'
-        },
-        finalCorrect: 'approve',
-        explanation: 'İyileştirme planının onaylanabilmesi için zayıf TAMAR bulgularına bağlanması yanında öncelik, kaynak/bütçe ve ölçülebilir pilot doğrulama kriterinin kanıtlanması gerekir. Tarayıcıdan bu kanıt sağlandığı için onay doğru karardır.',
-        basis: 'TAMAR İyileştirme Önerileri: iyileştirme planı değerlendirme bulgularına dayanmalı, risk/etkiye göre önceliklendirilmeli, kaynaklandırılmalı ve ölçülebilir başarı ölçütü içermelidir.'
-      }
-    ]
-  }
-];
-
 const ANIM = {
   idle: { frames: 4, fps: 6 },
   walk: { frames: 8, fps: 10 },
@@ -445,14 +40,18 @@ const CROP = {
   Theo: { x: 35, y: 71, w: 88, h: 142 }
 };
 
-const labels = { approve: 'UYGUN', return: 'İADE ET' };
 const $ = id => document.getElementById(id);
 const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let gameStarted = false;
+let hasActiveSession = false;
+let isPaused = false;
+let pausedAt = 0;
+
 let dayIdx = 0;
 let caseIdx = 0;
 let opened = new Set();
+let activeDocIdx = -1;
 let isAnimatingAction = false;
 let lastVerdictRight = false;
 let remainingTime = GAME_CONFIG.resources.dailyWorkTime;
@@ -461,9 +60,14 @@ let totalScore = 0;
 let dayStartScore = 0;
 let selectedRouteDay = 0;
 
+let activeTrayModalType = null;
+let lastDispatchState = null;
+let lastFeedbackState = null;
+let lastDayEndReason = null;
+
 // Runtime durum haritası: her senaryo için kalıcı durum
 const caseState = {};
-DAYS.forEach((d, di) => {
+getDays('tr').forEach((d, di) => {
   d.cases.forEach((c, ci) => {
     caseState[c.id] = {
       dayIdx: di,
@@ -483,6 +87,21 @@ DAYS.forEach((d, di) => {
 
 let archiveRecords = [];
 let returnRecords = [];
+
+// Lokalizasyon yardımcıları
+function currentDays() { return getDays(); }
+function currentCardTypes() { return getCardTypes(); }
+function verdictLabel(verdict) {
+  return verdict === 'approve' ? t('verdictApprove') : t('verdictReturn');
+}
+function findLocalizedCase(id) {
+  const days = currentDays();
+  for (let di = 0; di < days.length; di++) {
+    const found = days[di].cases.find(c => c.id === id);
+    if (found) return { day: days[di], item: found };
+  }
+  return null;
+}
 
 // Sprite önbelleği
 const sprites = {};
@@ -512,8 +131,8 @@ const personState = {
   onDone: null
 };
 
-function currentDay() { return DAYS[dayIdx]; }
-function currentCase() { return DAYS[dayIdx].cases[caseIdx]; }
+function currentDay() { return currentDays()[dayIdx]; }
+function currentCase() { return currentDay().cases[caseIdx]; }
 function currentState() { return caseState[currentCase().id]; }
 function currentCards() {
   const c = currentCase();
@@ -581,32 +200,217 @@ function setPersonAnim(person, phase, onDone) {
 }
 
 function animationLoop(now) {
-  const elapsed = now - personState.phaseStart;
-  if (personState.phase === 'walkIn') {
-    const t = Math.min(1, elapsed / 950);
-    personState.offsetX = Math.round(145 * (1 - t));
-    if (t >= 1) setPersonAnim(personState.person, 'idle');
-  } else if (personState.phase === 'walkOut') {
-    const t = Math.min(1, elapsed / 620);
-    personState.offsetX = Math.round(-145 * t);
-    if (t >= 1) {
-      const cb = personState.onDone;
-      personState.onDone = null;
-      if (cb) cb();
+  if (!isPaused) {
+    const elapsed = now - personState.phaseStart;
+    if (personState.phase === 'walkIn') {
+      const ratio = Math.min(1, elapsed / 950);
+      personState.offsetX = Math.round(145 * (1 - ratio));
+      if (ratio >= 1) setPersonAnim(personState.person, 'idle');
+    } else if (personState.phase === 'walkOut') {
+      const ratio = Math.min(1, elapsed / 620);
+      personState.offsetX = Math.round(-145 * ratio);
+      if (ratio >= 1) {
+        const cb = personState.onDone;
+        personState.onDone = null;
+        if (cb) cb();
+      }
+    } else if (personState.phase === 'waving' && elapsed >= 1100) {
+      setPersonAnim(personState.person, 'idle');
     }
-  } else if (personState.phase === 'waving' && elapsed >= 1100) {
-    setPersonAnim(personState.person, 'idle');
+
+    const meta = ANIM[personState.anim];
+    const fIdx = reducedMotion ? 0 : Math.floor((now / 1000) * meta.fps) % meta.frames;
+    drawFrameToCanvas($('personCanvas'), personState.person, personState.anim, personState.row, fIdx, personState.offsetX, 0.72);
+  }
+  requestAnimationFrame(animationLoop);
+}
+
+// =========================================================
+// Oyun Ici Menu & Dil Yonetimi
+// =========================================================
+function updateStartScreenButtons() {
+  const contBtn = $('continueGameButton');
+  const beginLabel = $('beginGameLabel');
+  const metaText = $('startMetaText');
+  if (hasActiveSession) {
+    contBtn.classList.remove('hidden');
+    beginLabel.textContent = t('startNewBtn');
+    metaText.innerHTML = t('startMetaContinueHtml');
+  } else {
+    contBtn.classList.add('hidden');
+    beginLabel.textContent = t('startBeginBtn');
+    metaText.innerHTML = t('startMetaHtml');
+  }
+}
+
+function applyStaticTranslations() {
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  document.title = t('pageTitle');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    el.innerHTML = t(key);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    const active = btn.getAttribute('data-lang') === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  $('phoneButton').setAttribute('title', t('phoneButtonTitle', { cost: GAME_CONFIG.resources.coordinatorHintTimeCost }));
+  $('scanButton').querySelector('small').textContent = t('scanCostSub', { cost: GAME_CONFIG.resources.scanTimeCost });
+  updateStartScreenButtons();
+}
+
+function refreshRenderedViewOnLangSwitch() {
+  const d = currentDay();
+  const item = currentCase();
+  const st = currentState();
+  const cards = currentCards();
+
+  const globalNum = dayIdx * 3 + caseIdx + 1;
+  $('deskEyebrow').innerHTML = t('deskEyebrowHtml', { no: String(globalNum).padStart(2, '0') });
+  $('queueLabel').textContent = t('queueLabel', { idx: caseIdx + 1, total: d.cases.length });
+  $('personName').textContent = item.person.toUpperCase();
+  $('caseUnitBadge').textContent = item.unitBadge;
+  $('speakerRole').textContent = item.role;
+  $('dialogue').textContent = item.dialogue;
+  $('caseTitle').textContent = item.title;
+  $('claimText').textContent = item.claim;
+  $('phoneCostHint').textContent = st.hintUsed
+    ? t('phoneCostOpened')
+    : t('phoneCostHint', { cost: GAME_CONFIG.resources.coordinatorHintTimeCost });
+
+  if (st.hintUsed) {
+    $('deskHint').textContent = item.hint;
   }
 
-  const meta = ANIM[personState.anim];
-  const fIdx = reducedMotion ? 0 : Math.floor((now / 1000) * meta.fps) % meta.frames;
-  drawFrameToCanvas($('personCanvas'), personState.person, personState.anim, personState.row, fIdx, personState.offsetX, 0.72);
-  requestAnimationFrame(animationLoop);
+  renderCardTabs(cards);
+  if (activeDocIdx >= 0 && cards[activeDocIdx]) {
+    renderOpenedCardContent(cards[activeDocIdx], activeDocIdx);
+  } else {
+    $('documentViewer').innerHTML = `<div class="empty-view"><img class="empty-icon" src="assets/office/paper_ream.png" alt=""><p>${t('emptyViewerText')}</p></div>`;
+  }
+
+  if (st.completed && st.verdict) {
+    $('stampResultLabel').textContent = verdictLabel(st.verdict);
+  }
+
+  if (lastDispatchState) {
+    $('dispatchStatus').textContent = t(lastDispatchState.key, lastDispatchState.vars);
+  } else {
+    $('dispatchStatus').textContent = '';
+  }
+
+  updateHUD();
+  updateActionButtons();
+
+  if (!$('feedbackOverlay').classList.contains('hidden') && lastFeedbackState) {
+    renderFeedbackModal();
+  }
+  if (!$('dayEndOverlay').classList.contains('hidden') && lastDayEndReason) {
+    showDayEndScreen(lastDayEndReason);
+  }
+  if (!$('trayOverlay').classList.contains('hidden') && activeTrayModalType) {
+    openTrayModal(activeTrayModalType);
+  }
+  if (!$('routeOverlay').classList.contains('hidden')) {
+    renderRouteMap();
+  }
+}
+
+function changeLanguage(lang) {
+  setLang(lang);
+  applyStaticTranslations();
+  refreshRenderedViewOnLangSwitch();
+}
+
+function resetReturnConfirmation() {
+  $('confirmReturnBox').classList.add('hidden');
+  $('pauseMainActions').classList.remove('hidden');
+}
+
+function openPauseMenu() {
+  if (!gameStarted || isPaused) return;
+  isPaused = true;
+  pausedAt = performance.now();
+  resetReturnConfirmation();
+  $('pauseMenuOverlay').classList.remove('hidden');
+}
+
+function closePauseMenu() {
+  if (!isPaused) return;
+  const pauseDuration = performance.now() - pausedAt;
+  personState.phaseStart += pauseDuration;
+  isPaused = false;
+  resetReturnConfirmation();
+  $('pauseMenuOverlay').classList.add('hidden');
+}
+
+function resetAllGameState() {
+  dayIdx = 0;
+  caseIdx = 0;
+  opened = new Set();
+  activeDocIdx = -1;
+  isAnimatingAction = false;
+  lastVerdictRight = false;
+  remainingTime = GAME_CONFIG.resources.dailyWorkTime;
+  scanCredits = GAME_CONFIG.resources.dailyScanCredits;
+  totalScore = 0;
+  dayStartScore = 0;
+  selectedRouteDay = 0;
+  archiveRecords = [];
+  returnRecords = [];
+  lastDispatchState = null;
+  lastFeedbackState = null;
+  lastDayEndReason = null;
+  activeTrayModalType = null;
+
+  Object.keys(caseState).forEach(id => {
+    Object.assign(caseState[id], {
+      note: '',
+      scanned: false,
+      scanScored: false,
+      hintUsed: false,
+      decisionScored: false,
+      timeChargedForDecision: false,
+      completed: false,
+      verdict: null,
+      pointsEarned: 0
+    });
+  });
 }
 
 // =========================================================
 // Kaynak, Zaman, Puan ve Bildirim (Toast) Yonetimi
 // =========================================================
+function setDispatchStatus(key, vars = {}) {
+  if (!key) {
+    lastDispatchState = null;
+    $('dispatchStatus').textContent = '';
+    return;
+  }
+  lastDispatchState = { key, vars };
+  $('dispatchStatus').textContent = t(key, vars);
+}
+
 function formatClockFromRemaining() {
   const total = GAME_CONFIG.resources.dailyWorkTime;
   const ratioUsed = Math.max(0, Math.min(1, (total - remainingTime) / total));
@@ -621,11 +425,18 @@ function formatClockFromRemaining() {
 
 function updateHUD() {
   const d = currentDay();
+  const totalDays = currentDays().length;
   const totalTime = GAME_CONFIG.resources.dailyWorkTime;
   const pct = Math.max(0, Math.min(100, Math.round((remainingTime / totalTime) * 100)));
 
-  $('dayLabel').textContent = `GÜN ${String(d.dayNum).padStart(2, '0')} / ${String(DAYS.length).padStart(2, '0')}`;
-  $('clockReadable').textContent = `${d.dateLabel} · ${formatClockFromRemaining()}`;
+  $('dayLabel').textContent = t('hudDayFormat', {
+    day: String(d.dayNum).padStart(2, '0'),
+    total: String(totalDays).padStart(2, '0')
+  });
+  $('clockReadable').textContent = t('hudClockFormat', {
+    date: d.dateLabel,
+    time: formatClockFromRemaining()
+  });
   $('timeValue').textContent = `${remainingTime} / ${totalTime}`;
 
   const bar = $('timeBarFill');
@@ -648,39 +459,46 @@ function updateHUD() {
   }
   $('creditPips').replaceChildren(...pips);
 
-  $('scoreValue').textContent = `${totalScore} Puan`;
-  $('archiveCount').textContent = String(archiveRecords.length);
-  $('returnCount').textContent = String(returnRecords.length);
-  $('scannerStatusText').textContent = scanCredits > 0 ? `Hazır · ${scanCredits} kredi` : 'Kredi tükendi';
+  $('scoreValue').textContent = `${totalScore} ${t('pointsUnit')}`;
+  $('archiveSubLabel').innerHTML = t('archiveSubHtml', { count: archiveRecords.length });
+  $('returnSubLabel').innerHTML = t('returnSubHtml', { count: returnRecords.length });
+  $('scannerStatusText').textContent = scanCredits > 0
+    ? t('scannerReady', { count: scanCredits })
+    : t('scannerOut');
 
-  // Gün ilerleme çubuğu
   const dayCases = d.cases;
   const doneCount = dayCases.filter(c => caseState[c.id].completed).length;
   $('completedCount').textContent = `${doneCount} / ${dayCases.length}`;
   $('progressFill').style.width = `${(doneCount / dayCases.length) * 100}%`;
   $('dayScopeHint').textContent = d.scopeHint;
-  $('routeSubLabel').textContent = `${d.shortScope} (${doneCount}/${dayCases.length})`;
+  $('routeSubLabel').textContent = t('routeSubFormat', {
+    scope: d.shortScope,
+    done: doneCount,
+    total: dayCases.length
+  });
 }
 
-function showScoreToast(delta, detailText) {
+function showScoreToast(delta, detailKey) {
   const layer = $('scoreToastLayer');
   const el = document.createElement('div');
   const sign = delta >= 0 ? '+' : '';
   el.className = `score-toast ${delta >= 0 ? 'pos' : 'neg'}`;
-  el.textContent = detailText ? `${sign}${delta} Puan · ${detailText}` : `${sign}${delta} Puan`;
+  el.textContent = detailKey
+    ? t('scoreToastWithDetail', { sign, delta, detail: t(detailKey) })
+    : t('scoreToastSuffix', { sign, delta });
   layer.appendChild(el);
   setTimeout(() => el.remove(), 1750);
 }
 
-function addScore(delta, detailText) {
+function addScore(delta, detailKey) {
   totalScore += delta;
   currentState().pointsEarned += delta;
   updateHUD();
-  showScoreToast(delta, detailText);
+  showScoreToast(delta, detailKey);
 }
 
 function consumeTime(amount) {
-  if (!gameStarted || amount <= 0) return false;
+  if (!gameStarted || isPaused || amount <= 0) return false;
   remainingTime = Math.max(0, remainingTime - amount);
   updateHUD();
   return remainingTime === 0;
@@ -699,13 +517,13 @@ function updateActionButtons() {
   const canScan = !locked && allRead && !st.scanned && scanCredits > 0 && remainingTime >= GAME_CONFIG.resources.scanTimeCost;
   $('scanButton').disabled = !canScan;
   if (st.scanned) {
-    $('scanButton').querySelector('small').textContent = 'Bu dosya tarandı';
+    $('scanButton').querySelector('small').textContent = t('scanDoneSub');
   } else if (scanCredits <= 0) {
-    $('scanButton').querySelector('small').textContent = 'Kredi kalmadı';
+    $('scanButton').querySelector('small').textContent = t('scanNoCreditsSub');
   } else if (remainingTime < GAME_CONFIG.resources.scanTimeCost) {
-    $('scanButton').querySelector('small').textContent = 'Süre yetersiz';
+    $('scanButton').querySelector('small').textContent = t('scanNoTimeSub');
   } else {
-    $('scanButton').querySelector('small').textContent = `1 Kredi · -${GAME_CONFIG.resources.scanTimeCost} Süre`;
+    $('scanButton').querySelector('small').textContent = t('scanCostSub', { cost: GAME_CONFIG.resources.scanTimeCost });
   }
 }
 
@@ -751,8 +569,11 @@ function renderCase(skipWalk = false) {
   const cards = currentCards();
 
   opened = new Set();
+  activeDocIdx = -1;
   isAnimatingAction = false;
   lastVerdictRight = false;
+  lastFeedbackState = null;
+  setDispatchStatus(null);
 
   $('deskHint').textContent = '';
   $('deskHintBox').classList.add('hidden');
@@ -763,12 +584,11 @@ function renderCase(skipWalk = false) {
   $('trayArchive').classList.remove('active');
   $('trayScanner').classList.remove('active');
   $('trayReturn').classList.remove('active');
-  $('dispatchStatus').textContent = '';
   $('documentViewer').classList.remove('has-doc');
 
   const globalNum = dayIdx * 3 + caseIdx + 1;
-  $('queueLabel').textContent = `DOSYA ${caseIdx + 1} / ${d.cases.length}`;
-  $('fileNo').textContent = String(globalNum).padStart(2, '0');
+  $('deskEyebrow').innerHTML = t('deskEyebrowHtml', { no: String(globalNum).padStart(2, '0') });
+  $('queueLabel').textContent = t('queueLabel', { idx: caseIdx + 1, total: d.cases.length });
   $('personName').textContent = item.person.toUpperCase();
   $('caseUnitBadge').textContent = item.unitBadge;
   $('speakerRole').textContent = item.role;
@@ -776,7 +596,9 @@ function renderCase(skipWalk = false) {
   $('caseTitle').textContent = item.title;
   $('claimText').textContent = item.claim;
   $('caseNoteInput').value = st.note || '';
-  $('phoneCostHint').textContent = st.hintUsed ? 'Ücretsiz (açıldı)' : `-${GAME_CONFIG.resources.coordinatorHintTimeCost} mesai · İpucu`;
+  $('phoneCostHint').textContent = st.hintUsed
+    ? t('phoneCostOpened')
+    : t('phoneCostHint', { cost: GAME_CONFIG.resources.coordinatorHintTimeCost });
 
   if (st.hintUsed) {
     $('deskHint').textContent = item.hint;
@@ -785,7 +607,7 @@ function renderCase(skipWalk = false) {
   }
 
   renderCardTabs(cards);
-  $('documentViewer').innerHTML = '<div class="empty-view"><img class="empty-icon" src="assets/office/paper_ream.png" alt=""><p>Bir kart seçerek incelemeye başla.</p></div>';
+  $('documentViewer').innerHTML = `<div class="empty-view"><img class="empty-icon" src="assets/office/paper_ream.png" alt=""><p>${t('emptyViewerText')}</p></div>`;
 
   updateHUD();
   updateActionButtons();
@@ -793,9 +615,10 @@ function renderCase(skipWalk = false) {
 }
 
 function renderCardTabs(cards) {
-  $('cardCountHint').textContent = `${cards.length} kart · İncelemek için aç`;
+  const types = currentCardTypes();
+  $('cardCountHint').textContent = t('cardCountHintDynamic', { count: cards.length });
   $('documentList').replaceChildren(...cards.map((doc, n) => {
-    const typeInfo = CARD_TYPES[doc.type];
+    const typeInfo = types[doc.type];
     const b = document.createElement('button');
     b.type = 'button';
     b.className = `doc-tab ${typeInfo.className}`;
@@ -811,7 +634,7 @@ function renderCardTabs(cards) {
     if (doc.isNewScan) {
       const nb = document.createElement('span');
       nb.className = 'doc-new-badge';
-      nb.textContent = 'YENİ KANIT';
+      nb.textContent = t('newEvidenceBadge');
       copy.appendChild(nb);
     }
 
@@ -828,12 +651,14 @@ function renderCardTabs(cards) {
 
     b.append(copy, img);
     b.classList.toggle('read', opened.has(n));
+    b.classList.toggle('active', activeDocIdx === n);
     b.addEventListener('click', () => openDocument(n));
     return b;
   }));
 }
 
 function openDocument(n) {
+  if (isPaused) return;
   const cards = currentCards();
   const doc = cards[n];
   if (!doc) return;
@@ -854,7 +679,8 @@ function openDocument(n) {
 }
 
 function renderOpenedCardContent(doc, n) {
-  const typeInfo = CARD_TYPES[doc.type];
+  activeDocIdx = n;
+  const typeInfo = currentCardTypes()[doc.type];
   document.querySelectorAll('.doc-tab').forEach((b, i) => {
     b.classList.toggle('active', i === n);
     b.classList.toggle('read', opened.has(i));
@@ -889,6 +715,7 @@ function renderOpenedCardContent(doc, n) {
 // Tarayici Akisi (Ek Kanit Talebi)
 // =========================================================
 function scanCurrentCase() {
+  if (isPaused) return;
   const item = currentCase();
   const st = currentState();
   if (!gameStarted || isAnimatingAction || st.scanned || st.completed) return;
@@ -901,28 +728,29 @@ function scanCurrentCase() {
   scanCredits -= 1;
   consumeTime(GAME_CONFIG.resources.scanTimeCost);
   $('trayScanner').classList.add('active');
-  $('dispatchStatus').textContent = 'Dosya Tarayıcı’ya gönderiliyor — ek kanıt taranıyor...';
+  setDispatchStatus('dispatchScanning');
 
-  flyCardTo($('documentViewer'), $('trayScanner'), 'TARAMA', () => {
+  flyCardTo($('documentViewer'), $('trayScanner'), t('flyScanLabel'), () => {
     setTimeout(() => {
       st.scanned = true;
       if (!st.scanScored) {
         st.scanScored = true;
         if (item.needsScan) {
-          addScore(GAME_CONFIG.scoring.justifiedScan, 'Yerinde Tarama');
+          addScore(GAME_CONFIG.scoring.justifiedScan, 'reasonJustifiedScan');
         } else {
-          addScore(GAME_CONFIG.scoring.unnecessaryScan, 'Gereksiz Tarama');
+          addScore(GAME_CONFIG.scoring.unnecessaryScan, 'reasonUnnecessaryScan');
         }
       }
 
       const cards = currentCards();
       const newIdx = cards.length - 1;
-      renderCardTabs(cards);
+      activeDocIdx = newIdx;
       opened.add(newIdx);
+      renderCardTabs(cards);
       renderOpenedCardContent(cards[newIdx], newIdx);
 
       $('trayScanner').classList.remove('active');
-      $('dispatchStatus').textContent = `Tarama tamamlandı: "${cards[newIdx].title}" masaya döndü.`;
+      setDispatchStatus('dispatchScanned', { title: cards[newIdx].title });
       isAnimatingAction = false;
       updateHUD();
       updateActionButtons();
@@ -940,7 +768,7 @@ function scanCurrentCase() {
 function playStampAnimation(verdict, done) {
   const animEl = $('stampAnim');
   const markEl = $('stampResult');
-  $('stampResultLabel').textContent = labels[verdict];
+  $('stampResultLabel').textContent = verdictLabel(verdict);
   markEl.className = `stamp-result ${verdict} hidden`;
 
   if (reducedMotion) {
@@ -966,29 +794,28 @@ function playStampAnimation(verdict, done) {
 }
 
 function evaluateVerdict(verdict, item, st) {
-  // Kritik kanıt taranmadan verilen karar kontrolü
   if (item.needsScan && !st.scanned) {
     if (verdict === 'approve') {
-      return { right: false, delta: GAME_CONFIG.scoring.incorrectApprove, reasonTag: 'Eksik Kanıtla Onay' };
+      return { right: false, delta: GAME_CONFIG.scoring.incorrectApprove, reasonKey: 'reasonMissingScanApprove' };
     }
     if (item.finalCorrect === 'approve' && scanCredits > 0) {
-      return { right: false, delta: GAME_CONFIG.scoring.incorrectReturn, reasonTag: 'Tarama Öncesi İade' };
+      return { right: false, delta: GAME_CONFIG.scoring.incorrectReturn, reasonKey: 'reasonReturnBeforeScan' };
     }
-    return { right: true, delta: GAME_CONFIG.scoring.correctReturn, reasonTag: 'Doğru İade' };
+    return { right: true, delta: GAME_CONFIG.scoring.correctReturn, reasonKey: 'reasonCorrectReturn' };
   }
 
   if (verdict === item.finalCorrect) {
     return {
       right: true,
       delta: verdict === 'approve' ? GAME_CONFIG.scoring.correctApprove : GAME_CONFIG.scoring.correctReturn,
-      reasonTag: verdict === 'approve' ? 'Doğru Onay' : 'Doğru İade'
+      reasonKey: verdict === 'approve' ? 'reasonCorrectApprove' : 'reasonCorrectReturn'
     };
   }
 
   return {
     right: false,
     delta: verdict === 'approve' ? GAME_CONFIG.scoring.incorrectApprove : GAME_CONFIG.scoring.incorrectReturn,
-    reasonTag: verdict === 'approve' ? 'Hatalı Onay' : 'Hatalı İade'
+    reasonKey: verdict === 'approve' ? 'reasonIncorrectApprove' : 'reasonIncorrectReturn'
   };
 }
 
@@ -1001,29 +828,65 @@ function finalizeToStation(verdict, item, st) {
   const record = {
     id: item.id,
     dayNum: currentDay().dayNum,
-    title: item.title,
-    person: item.person,
-    unitBadge: item.unitBadge,
     verdict,
     correct: verdict === item.finalCorrect,
-    points: st.pointsEarned,
-    basis: item.basis
+    points: st.pointsEarned
   };
 
   if (verdict === 'approve') {
     if (!archiveRecords.some(r => r.id === item.id)) archiveRecords.push(record);
-    $('dispatchStatus').textContent = 'Dosya Arşiv klasörüne kaldırıldı.';
+    setDispatchStatus('dispatchArchived');
   } else {
     if (!returnRecords.some(r => r.id === item.id)) returnRecords.push(record);
-    $('dispatchStatus').textContent = 'Dosya düzeltme için İade Tepsisi’ne bırakıldı.';
+    setDispatchStatus('dispatchReturned');
   }
 
-  flyCardTo($('documentViewer'), targetStation, labels[verdict], () => {
+  flyCardTo($('documentViewer'), targetStation, verdictLabel(verdict), () => {
     updateHUD();
   });
 }
 
+function renderFeedbackModal() {
+  if (!lastFeedbackState) return;
+  const item = currentCase();
+  const st = currentState();
+  const { right, verdict, finalCorrect, needsScanPending } = lastFeedbackState;
+
+  const modal = $('feedbackOverlay').querySelector('.feedback-modal');
+  modal.classList.toggle('is-right', right);
+  modal.classList.toggle('is-wrong', !right);
+
+  $('feedbackKicker').textContent = right ? t('feedbackKickerRight') : t('feedbackKickerWrong');
+  if (right) {
+    $('feedbackTitle').textContent = t('feedbackTitleRight', {
+      verdict: verdictLabel(verdict),
+      station: verdict === 'approve' ? t('archiveTitle') : t('returnTrayTitle')
+    });
+  } else if (needsScanPending) {
+    $('feedbackTitle').textContent = t('feedbackTitleNeedsScan');
+  } else {
+    $('feedbackTitle').textContent = t('feedbackTitleWrong', {
+      yours: verdictLabel(verdict),
+      expected: verdictLabel(finalCorrect)
+    });
+  }
+
+  const userNote = (st.note || '').trim();
+  $('feedbackNoteBox').classList.remove('hidden');
+  $('feedbackNoteText').textContent = userNote || t('feedbackNoNote');
+
+  $('feedbackText').textContent = item.explanation;
+  $('feedbackBasis').textContent = item.basis;
+  $('reviewAgainButton').classList.toggle('hidden', right || remainingTime <= 0);
+
+  const isLastOfDay = caseIdx >= currentDay().cases.length - 1;
+  $('nextButton').textContent = (remainingTime <= 0 || isLastOfDay)
+    ? t('feedbackNextDayEnd')
+    : t('feedbackNextCase');
+}
+
 function submit(verdict) {
+  if (isPaused) return;
   const item = currentCase();
   const st = currentState();
   if (!gameStarted || isAnimatingAction || st.completed) return;
@@ -1042,7 +905,7 @@ function submit(verdict) {
 
   if (!st.decisionScored) {
     st.decisionScored = true;
-    addScore(evalRes.delta, evalRes.reasonTag);
+    addScore(evalRes.delta, evalRes.reasonKey);
   }
 
   if (evalRes.right) {
@@ -1053,46 +916,30 @@ function submit(verdict) {
     if (evalRes.right) {
       finalizeToStation(verdict, item, st);
     } else {
-      $('dispatchStatus').textContent = 'Karar hatalı — dosyayı tekrar inceleyebilir veya devam edebilirsin.';
+      setDispatchStatus('dispatchWrong');
     }
 
     isAnimatingAction = false;
     updateHUD();
     updateActionButtons();
 
-    const modal = $('feedbackOverlay').querySelector('.feedback-modal');
-    modal.classList.toggle('is-right', evalRes.right);
-    modal.classList.toggle('is-wrong', !evalRes.right);
-
-    $('feedbackKicker').textContent = evalRes.right ? 'DOĞRU KARAR' : 'BU DOSYAYI YENİDEN DÜŞÜN';
-    if (evalRes.right) {
-      $('feedbackTitle').textContent = `${labels[verdict]} kararı yerinde (${verdict === 'approve' ? 'Arşiv' : 'İade Tepsisi'}).`;
-    } else if (item.needsScan && !st.scanned) {
-      $('feedbackTitle').textContent = `Eksik kanıt var! Önce Tarayıcı ile ek kanıt almalısın.`;
-    } else {
-      $('feedbackTitle').textContent = `Sen ${labels[verdict]} dedin. Uzman kararı: ${labels[item.finalCorrect]}.`;
-    }
-
-    const userNote = (st.note || '').trim();
-    $('feedbackNoteBox').classList.remove('hidden');
-    $('feedbackNoteText').textContent = userNote || 'Bu dosya için not alınmadı.';
-
-    $('feedbackText').textContent = item.explanation;
-    $('feedbackBasis').textContent = item.basis;
-    $('reviewAgainButton').classList.toggle('hidden', evalRes.right || remainingTime <= 0);
-
-    const isLastOfDay = caseIdx >= currentDay().cases.length - 1;
-    $('nextButton').textContent = (remainingTime <= 0 || isLastOfDay) ? 'Gün sonunu gör →' : 'Sıradaki çalışan →';
+    lastFeedbackState = {
+      right: evalRes.right,
+      verdict,
+      finalCorrect: item.finalCorrect,
+      needsScanPending: Boolean(item.needsScan && !st.scanned)
+    };
+    renderFeedbackModal();
     $('feedbackOverlay').classList.remove('hidden');
   });
 }
 
 function advanceAfterFeedback() {
   $('feedbackOverlay').classList.add('hidden');
+  lastFeedbackState = null;
   const st = currentState();
   const item = currentCase();
 
-  // Yanlış kararda "Sıradaki çalışan" seçildiyse dosyayı mevcut uzman/oyuncu durumuna göre kaydet
   if (!st.completed) {
     const fallbackVerdict = lastVerdictRight ? item.finalCorrect : (item.finalCorrect === 'approve' ? 'return' : 'approve');
     finalizeToStation(fallbackVerdict, item, st);
@@ -1123,38 +970,46 @@ function advanceAfterFeedback() {
 // Gun Sonu & Yeniden Baslatma
 // =========================================================
 function showDayEndScreen(reason) {
+  lastDayEndReason = reason;
   const d = currentDay();
+  const days = currentDays();
   const dayDelta = totalScore - dayStartScore;
   const doneCount = d.cases.filter(c => caseState[c.id].completed).length;
-  const isFinalDay = dayIdx >= DAYS.length - 1;
+  const isFinalDay = dayIdx >= days.length - 1;
 
   $('dayEndEyebrow').textContent = reason === 'timeOut'
-    ? `${d.dateLabel} · MESAİ SÜRESİ DOLDU`
-    : `${d.dateLabel} · GÜN ${String(d.dayNum).padStart(2, '0')} TAMAMLANDI`;
+    ? t('dayEndTimeOutEyebrow', { date: d.dateLabel })
+    : t('dayEndDoneEyebrow', { date: d.dateLabel, day: String(d.dayNum).padStart(2, '0') });
 
   if (isFinalDay) {
-    $('dayEndTitle').textContent = '3 Günlük TMMi & TAMAR Veznesi Tamamlandı!';
-    $('dayEndText').textContent = `${d.summary} Tüm K4, K5 ve K6 dosyalarını tamamladın. Toplam skorun: ${totalScore} Puan.`;
-    $('dayEndActionButton').innerHTML = '<span>Simülasyonu Yeniden Oyna</span><span>↺</span>';
+    $('dayEndTitle').textContent = t('dayEndFinalTitle');
+    $('dayEndText').textContent = t('dayEndFinalText', { summary: d.summary, score: totalScore });
+    $('dayEndActionButton').innerHTML = `<span>${t('dayEndReplayBtn')}</span><span>↺</span>`;
   } else {
     $('dayEndTitle').textContent = reason === 'timeOut'
-      ? `Gün ${d.dayNum} mesaisi sona erdi.`
-      : `Gün ${d.dayNum} başarıyla tamamlandı.`;
-    $('dayEndText').textContent = `${d.summary} Sıradaki günde mesai süresi (${GAME_CONFIG.resources.dailyWorkTime}) ve tarama kredisi (${GAME_CONFIG.resources.dailyScanCredits}) yenilenecek.`;
-    $('dayEndActionButton').innerHTML = `<span>Gün ${String(d.dayNum + 1).padStart(2, '0')}’e Geç</span><span>→</span>`;
+      ? t('dayEndTimeOutTitle', { day: d.dayNum })
+      : t('dayEndCompletedTitle', { day: d.dayNum });
+    $('dayEndText').textContent = t('dayEndNextDayText', {
+      summary: d.summary,
+      time: GAME_CONFIG.resources.dailyWorkTime,
+      credits: GAME_CONFIG.resources.dailyScanCredits
+    });
+    $('dayEndActionButton').innerHTML = `<span>${t('dayEndNextDayBtn', { nextDay: String(d.dayNum + 1).padStart(2, '0') })}</span><span>→</span>`;
   }
 
+  const pts = t('pointsUnit');
   $('dayEndStats').innerHTML = `
-    <div class="day-stat-box"><small>BUGÜN TAMAMLANAN</small><strong>${doneCount} / ${d.cases.length} Dosya</strong></div>
-    <div class="day-stat-box"><small>GÜN PUAN DEĞİŞİMİ</small><strong>${dayDelta >= 0 ? '+' : ''}${dayDelta} Puan</strong></div>
-    <div class="day-stat-box"><small>TOPLAM PUAN</small><strong>${totalScore} Puan</strong></div>
+    <div class="day-stat-box"><small>${t('statTodayDoneLabel')}</small><strong>${t('statTodayDoneVal', { done: doneCount, total: d.cases.length })}</strong></div>
+    <div class="day-stat-box"><small>${t('statDayDeltaLabel')}</small><strong>${dayDelta >= 0 ? '+' : ''}${dayDelta} ${pts}</strong></div>
+    <div class="day-stat-box"><small>${t('statTotalScoreLabel')}</small><strong>${totalScore} ${pts}</strong></div>
   `;
   $('dayEndOverlay').classList.remove('hidden');
 }
 
 function handleDayEndAction() {
   $('dayEndOverlay').classList.add('hidden');
-  if (dayIdx < DAYS.length - 1) {
+  lastDayEndReason = null;
+  if (dayIdx < currentDays().length - 1) {
     dayIdx++;
     caseIdx = 0;
     remainingTime = GAME_CONFIG.resources.dailyWorkTime;
@@ -1164,28 +1019,8 @@ function handleDayEndAction() {
     return;
   }
 
-  // Tüm oyunu sıfırla
-  dayIdx = 0;
-  caseIdx = 0;
-  remainingTime = GAME_CONFIG.resources.dailyWorkTime;
-  scanCredits = GAME_CONFIG.resources.dailyScanCredits;
-  totalScore = 0;
-  dayStartScore = 0;
-  archiveRecords = [];
-  returnRecords = [];
-  Object.keys(caseState).forEach(id => {
-    Object.assign(caseState[id], {
-      note: '',
-      scanned: false,
-      scanScored: false,
-      hintUsed: false,
-      decisionScored: false,
-      timeChargedForDecision: false,
-      completed: false,
-      verdict: null,
-      pointsEarned: 0
-    });
-  });
+  resetAllGameState();
+  hasActiveSession = true;
   renderCase(false);
 }
 
@@ -1193,27 +1028,38 @@ function handleDayEndAction() {
 // Arsiv & Iade Tepsisi Inceleme Modali
 // =========================================================
 function openTrayModal(type) {
+  activeTrayModalType = type;
   const isArchive = type === 'archive';
   const records = isArchive ? archiveRecords : returnRecords;
-  $('trayModalEyebrow').textContent = isArchive ? 'ONAYLANAN DOSYALAR' : 'DÜZELTME / İADE DOSYALARI';
+  $('trayModalEyebrow').textContent = isArchive ? t('trayArchiveEyebrow') : t('trayReturnEyebrow');
   $('trayModalTitle').textContent = isArchive
-    ? `Arşiv (${records.length})`
-    : `İade Tepsisi (${records.length})`;
+    ? t('trayArchiveTitle', { count: records.length })
+    : t('trayReturnTitle', { count: records.length });
 
   const list = $('trayModalList');
   if (records.length === 0) {
-    list.innerHTML = `<p style="margin:0;font-size:14px;color:#b8c4bc;">Henüz bu istasyonda dosya bulunmuyor.</p>`;
+    list.innerHTML = `<p style="margin:0;font-size:14px;color:#b8c4bc;">${t('trayEmpty')}</p>`;
   } else {
     list.replaceChildren(...records.map(r => {
+      const loc = findLocalizedCase(r.id);
+      const cTitle = loc ? loc.item.title : '';
+      const cPerson = loc ? loc.item.person : '';
+      const cUnit = loc ? loc.item.unitBadge : '';
+      const cBasis = loc ? loc.item.basis : '';
+
       const card = document.createElement('div');
       card.className = 'tray-record';
       const top = document.createElement('div');
       top.className = 'tray-record-top';
-      top.innerHTML = `<strong>Gün ${r.dayNum} · ${r.title} (${r.person})</strong><span>${r.points >= 0 ? '+' : ''}${r.points} Puan</span>`;
+      top.innerHTML = `<strong>${t('trayRecordHead', { day: r.dayNum, title: cTitle, person: cPerson })}</strong><span>${r.points >= 0 ? '+' : ''}${r.points} ${t('pointsUnit')}</span>`;
       const unit = document.createElement('p');
-      unit.textContent = `${r.unitBadge} · Karar: ${labels[r.verdict]} (${r.correct ? 'Uzmanla Uyumlu' : 'Farklı Karar'})`;
+      unit.textContent = t('trayRecordVerdict', {
+        unit: cUnit,
+        verdict: verdictLabel(r.verdict),
+        match: r.correct ? t('trayMatchYes') : t('trayMatchNo')
+      });
       const basis = document.createElement('small');
-      basis.textContent = r.basis;
+      basis.textContent = cBasis;
       card.append(top, unit, basis);
       return card;
     }));
@@ -1247,17 +1093,23 @@ function playScrollUnroll() {
 
 function getPinIconForCase(c) {
   const st = caseState[c.id];
-  if (st.completed && st.verdict === 'approve') return { src: 'assets/map/v11/sign-done.png', text: 'Arşivlendi' };
-  if (st.completed && st.verdict === 'return') return { src: 'assets/map/v11/sign-return.png', text: 'İade Edildi' };
-  if (c.id === currentCase().id) return { src: 'assets/map/v11/sign-active.png', text: st.scanned ? 'Tarandı · İnceleniyor' : 'Aktif Dosya' };
-  return { src: null, text: 'Bekliyor' };
+  if (st.completed && st.verdict === 'approve') return { src: 'assets/map/v11/sign-done.png', text: t('statusArchived') };
+  if (st.completed && st.verdict === 'return') return { src: 'assets/map/v11/sign-return.png', text: t('statusReturned') };
+  if (c.id === currentCase().id) {
+    return {
+      src: 'assets/map/v11/sign-active.png',
+      text: st.scanned ? t('statusScanning') : t('statusActive')
+    };
+  }
+  return { src: null, text: t('statusPending') };
 }
 
 function renderRouteMap() {
+  const days = currentDays();
   const graph = $('routeMapGraph');
   graph.replaceChildren();
 
-  DAYS.forEach((d, di) => {
+  days.forEach((d, di) => {
     const node = document.createElement('button');
     node.type = 'button';
     node.className = `route-day-node${di === selectedRouteDay ? ' selected' : ''}`;
@@ -1265,11 +1117,12 @@ function renderRouteMap() {
     const top = document.createElement('div');
     top.className = 'route-node-top';
     const done = d.cases.filter(c => caseState[c.id].completed).length;
-    top.innerHTML = `<span>GÜN 0${d.dayNum}</span><span>${done}/${d.cases.length}</span>`;
+    top.innerHTML = `<span>${t('routeNodeDay', { day: d.dayNum })}</span><span>${done}/${d.cases.length}</span>`;
 
     const scope = document.createElement('span');
     scope.className = 'route-node-scope';
-    scope.textContent = `${d.dateLabel} · ${d.shortScope.replace(/^Gün \d+ · /, '')}`;
+    const topicPart = d.shortScope.includes('·') ? d.shortScope.split('·').slice(1).join('·').trim() : d.shortScope;
+    scope.textContent = `${d.dateLabel} · ${topicPart}`;
 
     const pins = document.createElement('div');
     pins.className = 'route-node-pins';
@@ -1298,7 +1151,7 @@ function renderRouteMap() {
     });
     graph.appendChild(node);
 
-    if (di < DAYS.length - 1) {
+    if (di < days.length - 1) {
       const conn = document.createElement('img');
       conn.className = 'route-connector';
       conn.src = 'assets/map/v11/dash-line.png';
@@ -1307,13 +1160,12 @@ function renderRouteMap() {
     }
   });
 
-  // Seçili gün ayrıntısı
-  const selDay = DAYS[selectedRouteDay];
+  const selDay = days[selectedRouteDay] || days[0];
   const detail = $('routeDayDetail');
   detail.replaceChildren();
 
   const heading = document.createElement('h3');
-  heading.textContent = `Gün 0${selDay.dayNum} (${selDay.dateLabel}) — ${selDay.scopeHint}`;
+  heading.textContent = t('routeDetailTitle', { day: selDay.dayNum, date: selDay.dateLabel, hint: selDay.scopeHint });
   const list = document.createElement('div');
   list.className = 'route-case-list';
 
@@ -1343,10 +1195,45 @@ function renderRouteMap() {
 // =========================================================
 // Olay Baglantilari
 // =========================================================
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    changeLanguage(btn.getAttribute('data-lang'));
+  });
+});
+
 $('beginGameButton').addEventListener('click', () => {
   $('startScreen').classList.add('hidden');
+  resetAllGameState();
   gameStarted = true;
+  hasActiveSession = true;
+  isPaused = false;
+  updateStartScreenButtons();
   renderCase(false);
+});
+
+$('continueGameButton').addEventListener('click', () => {
+  if (!hasActiveSession) return;
+  $('startScreen').classList.add('hidden');
+  gameStarted = true;
+  isPaused = false;
+  personState.phaseStart = performance.now();
+  updateHUD();
+  updateActionButtons();
+});
+
+$('inGameMenuButton').addEventListener('click', openPauseMenu);
+$('resumeGameButton').addEventListener('click', closePauseMenu);
+$('returnMainMenuButton').addEventListener('click', () => {
+  $('pauseMainActions').classList.add('hidden');
+  $('confirmReturnBox').classList.remove('hidden');
+});
+$('confirmReturnCancel').addEventListener('click', resetReturnConfirmation);
+$('confirmReturnYes').addEventListener('click', () => {
+  closePauseMenu();
+  gameStarted = false;
+  hasActiveSession = true;
+  updateStartScreenButtons();
+  $('startScreen').classList.remove('hidden');
 });
 
 $('approveButton').addEventListener('click', () => submit('approve'));
@@ -1356,20 +1243,27 @@ $('trayScanner').addEventListener('click', scanCurrentCase);
 
 $('trayArchive').addEventListener('click', () => openTrayModal('archive'));
 $('trayReturn').addEventListener('click', () => openTrayModal('return'));
-$('closeTrayModal').addEventListener('click', () => $('trayOverlay').classList.add('hidden'));
+$('closeTrayModal').addEventListener('click', () => {
+  activeTrayModalType = null;
+  $('trayOverlay').classList.add('hidden');
+});
 
 $('nextButton').addEventListener('click', advanceAfterFeedback);
-$('reviewAgainButton').addEventListener('click', () => $('feedbackOverlay').classList.add('hidden'));
+$('reviewAgainButton').addEventListener('click', () => {
+  lastFeedbackState = null;
+  $('feedbackOverlay').classList.add('hidden');
+});
 $('dayEndActionButton').addEventListener('click', handleDayEndAction);
 
 $('rulesButton').addEventListener('click', () => $('rulesOverlay').classList.remove('hidden'));
 $('closeRules').addEventListener('click', () => $('rulesOverlay').classList.add('hidden'));
 
 $('phoneButton').addEventListener('click', () => {
+  if (isPaused) return;
   const st = currentState();
   if (!st.hintUsed && gameStarted) {
     st.hintUsed = true;
-    $('phoneCostHint').textContent = 'Ücretsiz (açıldı)';
+    $('phoneCostHint').textContent = t('phoneCostOpened');
     const out = consumeTime(GAME_CONFIG.resources.coordinatorHintTimeCost);
     $('deskHint').textContent = currentCase().hint;
     $('deskHintBox').classList.remove('hidden');
@@ -1383,6 +1277,7 @@ $('phoneButton').addEventListener('click', () => {
 });
 
 $('noteButton').addEventListener('click', () => {
+  if (isPaused) return;
   const drawer = $('noteDrawer');
   const open = drawer.classList.toggle('hidden') === false;
   $('noteButton').setAttribute('aria-expanded', String(open));
@@ -1403,15 +1298,32 @@ $('closeRoute').addEventListener('click', () => $('routeOverlay').classList.add(
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    if (!$('pauseMenuOverlay').classList.contains('hidden')) {
+      closePauseMenu();
+      return;
+    }
+    const hadSubOverlay =
+      !$('routeOverlay').classList.contains('hidden') ||
+      !$('rulesOverlay').classList.contains('hidden') ||
+      !$('trayOverlay').classList.contains('hidden') ||
+      !$('feedbackOverlay').classList.contains('hidden');
+
     $('routeOverlay').classList.add('hidden');
     $('rulesOverlay').classList.add('hidden');
+    activeTrayModalType = null;
     $('trayOverlay').classList.add('hidden');
     if (!$('feedbackOverlay').classList.contains('hidden')) {
+      lastFeedbackState = null;
       $('feedbackOverlay').classList.add('hidden');
+    }
+
+    if (!hadSubOverlay && gameStarted && $('startScreen').classList.contains('hidden') && $('dayEndOverlay').classList.contains('hidden')) {
+      openPauseMenu();
     }
   }
 });
 
-// Baslangic ekrani altinda kaynak tuketmeden ilk sahneyi hazirla
+// Baslangic ekrani altinda secili dili uygula ve kaynak tuketmeden ilk sahneyi hazirla
+applyStaticTranslations();
 renderCase(true);
 requestAnimationFrame(animationLoop);

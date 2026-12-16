@@ -350,3 +350,1075 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
 - **Prompt (aynen):**
   > devam et
 - **AI Özeti:** Planlama sonrası uygulamaya geçildi; Kayıt #N+3'teki tüm değişiklikler uygulandı, tarayıcıda masaüstü (`1440×900`) ve mobil (`390×844`) olarak doğrulandı, `README.md`, `prototype-screenshot.png` ve `PROMPTS.md` güncellendi.
+
+---
+
+## Kayıt #N+5
+- **Tarih:** 16.12.2026 23:58
+- **Araç / Model:** Antigravity · Gemini 4 Carbon
+- **Prompt (aynen):**
+  > # Major Game Update – Learning Mechanics, Resource Management, Case Cards, UI Improvements and New Scenarios
+  >
+  > I want to extend and improve the existing game while preserving its educational purpose, current mechanics, and visual identity.
+  >
+  > The project is an interactive learning material focused on software testing, test organization, reviews, non-functional testing, assessment, and process improvement.
+  >
+  > The game should follow this general design philosophy:
+  >
+  > **Builds situations with cards, manages resources and points.**
+  >
+  > The objective is to make the player analyze educational materials, compare evidence, identify problems, make decisions, and understand software testing processes through interactive scenarios.
+  >
+  > IMPORTANT:
+  > - Do not introduce unrelated subjects such as passport control, immigration, identity verification, or general security inspection.
+  > - All scenarios and mechanics must remain related to the educational subjects described below.
+  > - Inspect the existing implementation before making changes.
+  > - Reuse the existing architecture and newly added assets.
+  > - Implement the features, do not just provide suggestions.
+  >
+  > ---
+  >
+  > # 1. Educational Case Card System
+  >
+  > The current game already uses educational information cards, including:
+  >
+  > 1. İnceleme Toplantı Kaydı (Review Meeting Record)
+  > 2. Sorun Takip Listesi (Issue Tracking List)
+  >
+  > I want to introduce a third information card type:
+  >
+  > 3. Test Kanıtı ve Sonuç Kaydı (Test Evidence & Results)
+  >
+  > This third card should contain relevant testing evidence, test execution results, observations, findings, and assessment information depending on the scenario.
+  >
+  > ### Card generation rules
+  >
+  > Each scenario should contain either TWO or THREE information cards.
+  >
+  > - Some scenarios should contain only two of the three card types.
+  > - Other scenarios should contain all three.
+  > - The available cards must be determined by the scenario's educational objective.
+  > - Do not randomly remove essential information from a scenario.
+  > - Missing cards can sometimes be intentional and should be part of the decision-making process.
+  > - The player should have to determine whether the available evidence is sufficient to make a decision.
+  >
+  > Each card should contain meaningful educational information, not generic placeholder text.
+  >
+  > ### Card visual design
+  >
+  > - Preserve the existing document/card visual style.
+  > - Make all three document types visually distinguishable.
+  > - Use appropriate existing assets.
+  > - Keep text readable and contained within the document backgrounds.
+  > - Preserve the current document interaction and inspection mechanisms.
+  >
+  > The cards should feel like actual working documents belonging to a software testing organization.
+  >
+  > ---
+  >
+  > # 2. Resource Management System
+  >
+  > Introduce two main resources.
+  >
+  > These resources must be visible throughout gameplay in the HUD.
+  >
+  > ## A. Remaining Work Time
+  >
+  > The player has a limited amount of working time during each day.
+  >
+  > Requirements:
+  >
+  > - Display the current day and time.
+  > - Introduce a remaining-time progress bar.
+  > - Time should decrease as the player performs actions.
+  > - Different actions can consume different amounts of time.
+  > - Requesting additional evidence through the scanner should consume time.
+  > - When time runs out, the working day ends.
+  > - Show the remaining time clearly and visually.
+  >
+  > Use an appropriate asset or visual element for the time display.
+  >
+  > Do not make the time system unnecessarily complicated.
+  >
+  > ## B. Scan Credits
+  >
+  > The player starts each day with a limited number of scan credits.
+  >
+  > These credits are used when the player requests additional evidence for a case.
+  >
+  > Requirements:
+  >
+  > - Display the remaining scan credits in the HUD.
+  > - Each additional evidence request consumes one credit.
+  > - If the player has no credits remaining, the scanner cannot be used.
+  > - The player should consider whether additional evidence is worth spending resources on.
+  >
+  > The initial resource values and costs should be configurable in a central configuration object.
+  >
+  > Suggested starting values:
+  >
+  > - Work time: 100 units.
+  > - Scan credits: 3.
+  > - Additional evidence scan: 1 credit + a configurable time cost.
+  >
+  > These values should be easy to balance later.
+  >
+  > ---
+  >
+  > # 3. Points and Feedback System
+  >
+  > Introduce a scoring system based on the correctness and quality of the player's decisions.
+  >
+  > The total score must remain visible throughout gameplay.
+  >
+  > ### Suggested scoring rules
+  >
+  > | Action | Points |
+  > |---|---:|
+  > | Correct approval decision | +10 |
+  > | Correct return/rejection decision | +10 |
+  > | Justified additional evidence request | +5 |
+  > | Unnecessary evidence request | -3 |
+  > | Incorrect approval | -15 |
+  > | Incorrect rejection | -10 |
+  >
+  > The scoring system must evaluate decisions against the scenario's predefined educational answer and evidence.
+  >
+  > Important rules:
+  >
+  > - A decision should be evaluated according to the actual scenario.
+  > - Do not automatically reward approval or rejection.
+  > - The correct answer must depend on the available evidence.
+  > - Avoid giving points twice for the same completed decision.
+  > - Additional evidence requests should only be rewarded when justified.
+  >
+  > ### Subtle point feedback
+  >
+  > When the player earns or loses points, show a small notification.
+  >
+  > Examples:
+  >
+  > - `+10 Puan`
+  > - `+5 Puan`
+  > - `-3 Puan`
+  >
+  > Use the following visual principle:
+  >
+  > **Subtle, understated, non-intrusive UI feedback.**
+  >
+  > Requirements:
+  >
+  > - Small notification near the score area or relevant interface element.
+  > - Brief fade-in and fade-out.
+  > - No large modal windows.
+  > - No blocking animations.
+  > - No unnecessary sound or screen effects.
+  > - Do not interrupt gameplay.
+  >
+  > ### HUD integration
+  >
+  > Display the following information together in a compact, readable HUD:
+  >
+  > - Total score.
+  > - Remaining work time.
+  > - Remaining scan credits.
+  > - Current day.
+  > - Current time of day.
+  >
+  > The total score must update immediately after each decision.
+  >
+  > ---
+  >
+  > # 4. Archive, Scanner and Return Tray Mechanics
+  >
+  > The existing Archive, Scanner, and Return Tray elements should become actual functional parts of the game.
+  >
+  > They must not remain decorative elements.
+  >
+  > ## A. Archive – Approved Cases
+  >
+  > When the player correctly approves a case:
+  >
+  > - Move the completed case/document to the Archive.
+  > - Display a visual movement or placement animation.
+  > - Mark the case as completed.
+  > - Keep the archived case accessible for review if appropriate.
+  >
+  > The archive represents successfully evaluated and accepted testing records.
+  >
+  > ## B. Scanner – Additional Evidence
+  >
+  > The scanner is used when the player needs additional information before making a decision.
+  >
+  > Workflow:
+  >
+  > 1. Player selects a case requiring further evidence.
+  > 2. Player sends the case to the Scanner.
+  > 3. One scan credit is consumed.
+  > 4. A configurable amount of working time is consumed.
+  > 5. The scanner processes the case.
+  > 6. Additional relevant evidence becomes available.
+  > 7. The case returns to the player's desk for further evaluation.
+  >
+  > The additional evidence must be scenario-specific.
+  >
+  > For example:
+  > - Missing test execution results.
+  > - Additional peer review findings.
+  > - More detailed assessment evidence.
+  > - Missing information about test organization or integration.
+  >
+  > Do not simply display random information.
+  >
+  > The additional evidence should help the player make a more informed decision.
+  >
+  > Prevent unnecessary repeated scanning of the same case.
+  >
+  > ## C. Return Tray – Returned Cases
+  >
+  > When the player determines that a case should be returned:
+  >
+  > - Move the case to the Return Tray.
+  > - Show an appropriate visual movement animation.
+  > - Mark the case as completed.
+  > - Preserve the case's decision and score information.
+  >
+  > The Return Tray represents cases that cannot be accepted in their current state or require corrective action.
+  >
+  > ### Physical card movement
+  >
+  > The three destinations must have distinct visual identities:
+  >
+  > - Archive: Approved cases.
+  > - Scanner: Cases awaiting additional evidence.
+  > - Return Tray: Returned cases.
+  >
+  > Use the existing asset structure and animation style wherever possible.
+  >
+  > The cards should visually move between these areas instead of simply changing their labels.
+  >
+  > ---
+  >
+  > # 5. New Educational Scenarios – K4, K5 and K6
+  >
+  > The game currently contains a limited number of scenarios.
+  >
+  > I want to expand the scenario library while keeping it strictly aligned with the educational material.
+  >
+  > Use the PDF included in the project as the primary reference for the educational content.
+  >
+  > Pay particular attention to the following topics:
+  >
+  > ## K4 – Organization and Test Process Infrastructure
+  >
+  > Level 3 topics:
+  > - Test Organization
+  > - Test Training Program
+  > - Test Lifecycle and Integration
+  >
+  > Create scenarios involving situations such as:
+  >
+  > - Problems with the organization of testing responsibilities.
+  > - Missing or insufficient test training programs.
+  > - Problems integrating testing activities into the software development lifecycle.
+  > - Unclear responsibilities between testing participants.
+  > - Inconsistent test processes across teams.
+  >
+  > ## K5 – Reviews and Non-functional Testing
+  >
+  > Level 3 topics:
+  > - Peer Reviews
+  > - Non-functional Testing
+  >
+  > Create scenarios involving:
+  >
+  > - Peer review processes.
+  > - Review meeting effectiveness.
+  > - Missing review records.
+  > - Incomplete issue tracking.
+  > - Unresolved review findings.
+  > - Non-functional testing activities.
+  > - Missing or insufficient evidence of non-functional testing.
+  >
+  > ## K6 – Assessment and Improvement
+  >
+  > TAMAR topics:
+  > - Planning
+  > - Evidence
+  > - Rating
+  > - Maturity Level Decision
+  > - Improvement Recommendation
+  >
+  > Create scenarios involving:
+  >
+  > - Planning an assessment.
+  > - Collecting and evaluating evidence.
+  > - Determining appropriate ratings.
+  > - Making maturity-level decisions based on evidence.
+  > - Identifying weaknesses in a testing process.
+  > - Preparing improvement recommendations.
+  >
+  > ### Scenario design requirements
+  >
+  > Create several additional playable scenarios covering K4, K5, and K6.
+  >
+  > Requirements:
+  >
+  > - Cover all listed educational topics.
+  > - Do not restrict the scenarios to only one type of situation.
+  > - Use realistic software testing organization examples.
+  > - Maintain the existing game's narrative and document-based gameplay.
+  > - Use the three information card types defined in Section 1.
+  > - Some cases should contain two cards and others three.
+  > - The player must compare information between documents.
+  > - Include situations where the available evidence supports a decision.
+  > - Include situations where additional evidence is needed.
+  > - Include situations where documents contradict each other.
+  > - Provide a predefined expected decision and scoring rubric for each case.
+  > - Make the educational objective clear through the scenario and its documents, not by revealing the answer immediately.
+  >
+  > ### Educational accuracy
+  >
+  > The PDF must be the primary source for terminology and educational concepts.
+  >
+  > Do not invent technical requirements or maturity criteria that are not supported by the material.
+  >
+  > You may create fictional organizations, teams, meeting records, and test results to construct realistic scenarios, but the educational principles must remain accurate.
+  >
+  > Avoid introducing unrelated software engineering topics.
+  >
+  > ---
+  >
+  > # 6. Start Screen
+  >
+  > Introduce a proper application start screen.
+  >
+  > Currently, the game starts directly in the gameplay interface. I want a dedicated initial screen.
+  >
+  > The start screen should include:
+  >
+  > - Game title / logo.
+  > - A short description of the educational experience.
+  > - A prominent "Oyuna Başla" button.
+  > - A brief explanation of the basic mechanics.
+  > - A visually appropriate background using the newly added assets.
+  >
+  > The design should match the existing pixel-art and bureaucratic office aesthetic.
+  >
+  > Requirements:
+  >
+  > - Do not make the start screen look like a generic web application landing page.
+  > - Use the existing visual identity.
+  > - Make the transition into gameplay smooth.
+  > - Preserve the existing game progression.
+  > - Do not start consuming resources before the player begins the game.
+  >
+  > ---
+  >
+  > # 7. Fix and Redesign the File Route Feature
+  >
+  > The current File Route feature has significant visual problems.
+  >
+  > Some icons appear in unrelated positions, the layout is inconsistent, and the assets do not form a coherent visual representation.
+  >
+  > I have added new assets to the project.
+  >
+  > Inspect the newly added assets and specifically consider using:
+  >
+  > **Pocket Inventory Series #2 – Pixel Map v1.1**
+  >
+  > Use this asset as the primary visual reference or base for redesigning the File Route feature.
+  >
+  > Requirements:
+  >
+  > - Fix incorrectly positioned icons.
+  > - Remove unrelated or floating icons.
+  > - Ensure that all icons belong to the correct positions on the map.
+  > - Establish a coherent route/map layout.
+  > - Make the route visually understandable.
+  > - Use consistent pixel-art proportions.
+  > - Ensure that icons do not overlap unnecessarily.
+  > - Preserve the existing file route functionality and progression.
+  > - Make the visual representation match the actual game state.
+  >
+  > If the icons from Pocket Inventory Series #2 – Pixel Map v1.1 are incompatible with the existing design, use icons from another suitable asset collection.
+  >
+  > Do not force incompatible assets into the interface.
+  >
+  > The final result should look like a properly designed pixel-art file progression map, not a collection of randomly placed icons.
+  >
+  > ---
+  >
+  > # 8. Redesign the Time and Date HUD
+  >
+  > The current time section is difficult to read.
+  >
+  > I want this area to be redesigned using appropriate existing assets.
+  >
+  > Requirements:
+  >
+  > - Replace the current unclear time representation.
+  > - Make the time-of-day icon significantly larger.
+  > - Use an icon that clearly communicates the current time of day.
+  > - Improve the visual presentation of the date and time.
+  > - Display the current day prominently.
+  > - Add a remaining-time progress bar.
+  > - Make the remaining time visually understandable at a glance.
+  > - Ensure that the progress bar updates as time is consumed.
+  > - Use appropriate assets from the newly added asset collections.
+  >
+  > The time display must be readable without distracting from the main gameplay area.
+  >
+  > ---
+  >
+  > # 9. NPC Office Scene – Papers, Please Inspired Inspection Booth
+  >
+  > Redesign the NPC environment to resemble a front-facing inspection booth inspired by the composition of Papers, Please.
+  >
+  > The intended composition:
+  >
+  > 1. Background furniture.
+  > 2. NPC standing behind the counter.
+  > 3. Large inspection counter in the foreground.
+  >
+  > ### Background furniture
+  >
+  > Inspect the `office_furniture` asset directory.
+  >
+  > Use:
+  > - Bookshelf.
+  > - Cork board.
+  > - Cabinet.
+  >
+  > Requirements:
+  >
+  > - Remove the current randomly positioned furniture.
+  > - Arrange the furniture naturally against the rear wall.
+  > - Position the cork board on the wall behind the bookshelf, so it reads as a wall-mounted background object.
+  > - Make the furniture face the player directly.
+  > - Avoid the current 3/4 diagonal perspective.
+  > - Increase furniture scale to match the NPC.
+  > - Keep the arrangement coherent and visually balanced.
+  > - Remove unnecessary decorative objects such as the plant if they do not contribute to the composition.
+  >
+  > ### NPC
+  >
+  > - Keep the NPC centered.
+  > - Position the NPC behind the desk.
+  > - Keep the NPC facing the player.
+  > - Keep the head, shoulders, and upper torso visible.
+  > - Let the desk naturally conceal the NPC's lower body.
+  >
+  > ### Desk
+  >
+  > The current desk does not sufficiently resemble an inspection counter.
+  >
+  > - Use the existing office desk asset if suitable.
+  > - Make it considerably larger.
+  > - Position it in the foreground.
+  > - Make its front side face the player.
+  > - Give it a clearly visible countertop and front-facing structure.
+  > - Make it span most of the available horizontal space.
+  > - Avoid diagonal or 3/4 perspective.
+  >
+  > ### Layering
+  >
+  > The correct visual order must be:
+  >
+  > - Background furniture: behind the NPC.
+  > - NPC: behind the desk.
+  > - Desk: foreground, overlapping the NPC's lower body.
+  >
+  > All elements must remain inside the existing NPC scene frame (`.glass`).
+  >
+  > Do not simply enlarge unsuitable assets. Inspect their actual perspective and proportions before using them.
+  >
+  > ---
+  >
+  > # 10. Remove Reading Light and Clean Up Desk Tools
+  >
+  > In the desk tools section, there are unnecessary decorative objects between "İnceleme Notu" and "Okuma Işığı".
+  >
+  > Requirements:
+  >
+  > - Remove unnecessary decorative objects.
+  > - Completely remove the Reading Light feature.
+  > - Remove its associated button, interactions, event listeners, CSS effects, brightness changes, and glow effects.
+  > - Clean up unused code related to this feature.
+  >
+  > IMPORTANT: Preserve these existing functionalities:
+  >
+  > - Koordinatörü Ara (Call the Coordinator).
+  > - İnceleme Notu (Review Note).
+  >
+  > Do not modify their content or break their interactions.
+  >
+  > After removing the Reading Light, rearrange the remaining tools with consistent spacing and alignment.
+  >
+  > ---
+  >
+  > # 11. Fix Text Overflow Across the Interface
+  >
+  > Inspect the entire interface for text extending outside its background assets, cards, or frames.
+  >
+  > Pay attention to:
+  >
+  > - Dialogue boxes.
+  > - Document cards.
+  > - Review Meeting Records.
+  > - Issue Tracking Lists.
+  > - Test Evidence and Results cards.
+  > - Tool labels and descriptions.
+  > - Buttons.
+  > - NPC information panels.
+  > - Other image-based backgrounds.
+  >
+  > Requirements:
+  >
+  > - Keep all text inside its corresponding container.
+  > - Fix horizontal and vertical overflow.
+  > - Implement appropriate text wrapping.
+  > - Adjust padding and line-height.
+  > - Preserve readability.
+  > - Do not globally reduce font sizes to hide the problem.
+  > - Fix each component according to its own dimensions.
+  >
+  > ---
+  >
+  > # 12. Technical Constraints
+  >
+  > Before implementing:
+  >
+  > 1. Inspect the existing project architecture.
+  > 2. Inspect all relevant JavaScript and CSS.
+  > 3. Identify existing scenario and card structures.
+  > 4. Identify how decisions and scoring currently work.
+  > 5. Inspect the existing Archive, Scanner, and Return Tray elements.
+  > 6. Inspect all newly added assets.
+  > 7. Read the educational PDF and use it as the primary reference for new scenarios.
+  > 8. Identify the existing File Route implementation.
+  >
+  > Implementation rules:
+  >
+  > - Reuse existing architecture wherever possible.
+  > - Do not introduce unnecessary dependencies.
+  > - Avoid unrelated refactoring.
+  > - Preserve existing functionality.
+  > - Keep UI labels and educational content in Turkish.
+  > - Keep code readable and modular.
+  > - Put resource values and scoring rules in configurable structures.
+  > - Avoid hardcoding scenario-specific behavior into generic UI components.
+  > - Ensure that the scoring and resource systems work for every scenario.
+  > - Do not remove existing game content unless explicitly requested.
+  >
+  > ---
+  >
+  > # 13. Testing and Verification
+  >
+  > After implementing the changes, run the actual game in the browser.
+  >
+  > Verify:
+  >
+  > ### Educational Content
+  > - [ ] All three card types work.
+  > - [ ] Cases can contain two or three cards.
+  > - [ ] New K4 scenarios work.
+  > - [ ] New K5 scenarios work.
+  > - [ ] New K6 scenarios work.
+  > - [ ] Scenarios are educationally accurate.
+  > - [ ] Additional evidence is relevant to the current case.
+  >
+  > ### Resources and Points
+  > - [ ] Remaining work time is displayed.
+  > - [ ] Time decreases correctly.
+  > - [ ] Scan credits are displayed.
+  > - [ ] Scanning consumes the correct resources.
+  > - [ ] Total points update correctly.
+  > - [ ] Positive and negative score notifications work.
+  > - [ ] No decision awards points twice.
+  >
+  > ### Case Management
+  > - [ ] Approved cases move to the Archive.
+  > - [ ] Additional evidence requests move cases to the Scanner.
+  > - [ ] Scanned cases return to the desk.
+  > - [ ] Returned cases move to the Return Tray.
+  > - [ ] Case states remain consistent.
+  >
+  > ### UI
+  > - [ ] Start screen works.
+  > - [ ] File Route layout is fixed.
+  > - [ ] Time/date HUD is readable.
+  > - [ ] Remaining-time bar works.
+  > - [ ] NPC scene has correct proportions and layering.
+  > - [ ] Reading Light is removed.
+  > - [ ] Call the Coordinator works.
+  > - [ ] Review Note works.
+  > - [ ] Text overflow issues are fixed.
+  > - [ ] Desktop and mobile layouts remain functional.
+  >
+  > Do not consider the task complete merely because the code compiles. Inspect the actual rendered game and test the interactions.
+  >
+  > If a visual implementation does not achieve the intended result, refine it before finishing.
+  >
+  > ---
+  >
+  > # 14. Final Implementation Report
+  >
+  > When finished, provide:
+  >
+  > 1. Files modified.
+  > 2. New assets used.
+  > 3. New card types and scenario structures.
+  > 4. New K4, K5, and K6 scenarios.
+  > 5. Resource management implementation.
+  > 6. Scoring implementation.
+  > 7. Archive, Scanner, and Return Tray functionality.
+  > 8. Start screen implementation.
+  > 9. File Route and time HUD improvements.
+  > 10. NPC scene improvements.
+  > 11. Tests performed.
+  > 12. Any remaining issues.
+  >
+  > **Overall design priority:**
+  >
+  > The game must remain an educational experience about software testing processes.
+  >
+  > The card system should be the central gameplay mechanic. Resources should force the player to make meaningful decisions, and points should reward evidence-based decisions.
+  >
+  > The visual design should support this learning experience without distracting from it.
+- **AI Özeti:** Oyun 3 iş günlük ve 9 senaryolu K4/K5/K6 (TMMi v2.0 & TAMAR) yapısına genişletildi; 3 bilgi kartı türü, yapılandırılabilir mesai/kredi kaynak yönetimi, kanıt temelli puanlama ve ince toast bildirimleri, fiziksel kart animasyonlu Arşiv/Tarayıcı/İade Tepsisi akışı, özel başlangıç ekranı, büyük zaman madalyonlu HUD, arka duvarda kitaplık arkasında mantar panolu vezne kabini ve `Pixel Map v1.1` parşömen dosya rotası eklenip masaüstü ve mobilde doğrulandı.
+
+
+---
+
+## Kayıt #N+6
+- **Tarih:** 17.12.2026 01:10
+- **Araç / Model:** Antigravity · Gemini 4 Carbon
+- **Prompt (aynen):**
+  > # UI Improvements – In-Game Menu, Full Turkish/English Localization and File Route Layout Fix
+  >
+  > I want to implement three improvements in the existing game.
+  >
+  > Before making changes, inspect the current project structure, especially the game initialization, UI rendering, CSS, scenario data, and File Route components.
+  >
+  > This is an existing functional educational game. Preserve all existing gameplay mechanics, scenario data, resources, scoring, and visual identity.
+  >
+  > ## 1. Add an In-Game Menu
+  >
+  > Currently, the player needs a way to leave the current gameplay screen and return to the main menu.
+  >
+  > Add an accessible in-game menu.
+  >
+  > ### Requirements
+  >
+  > - Add a menu button to the gameplay HUD.
+  > - Clicking it should open a small in-game menu.
+  > - The menu should visually match the existing pixel-art and bureaucratic office aesthetic.
+  > - Do not interrupt gameplay immediately when the menu button is clicked.
+  > - The menu should offer:
+  >   - Resume Game (Oyuna Devam Et)
+  >   - Return to Main Menu (Ana Menüye Dön)
+  >   - Language Selection (Dil Seçimi), if appropriate for the existing UI.
+  >
+  > ### Return to Main Menu behavior
+  >
+  > When the player selects Return to Main Menu:
+  >
+  > - Show a confirmation dialog before leaving the current game.
+  > - Clearly warn the player that current session progress may be lost.
+  > - Provide Confirm and Cancel options.
+  > - If confirmed, return to the main menu.
+  > - If cancelled, return to the paused gameplay.
+  >
+  > ### Important state handling
+  >
+  > - Opening the menu must pause the game timer.
+  > - The timer must not continue decreasing while the menu is open.
+  > - Closing the menu must resume the game without resetting resources.
+  > - Returning to the main menu must not accidentally preserve an incomplete gameplay session as a completed one.
+  > - Do not reset or modify existing progression unless the player explicitly starts a new game.
+  >
+  > The menu should be lightweight and should not cover unnecessary parts of the screen.
+  >
+  > ## 2. Add Full English Language Support
+  >
+  > The game currently uses Turkish.
+  >
+  > I want to add English as a second language while preserving Turkish exactly as it currently works.
+  >
+  > The player should be able to switch between:
+  >
+  > - Türkçe
+  > - English
+  >
+  > Add a language selector to the main menu and make the selected language available throughout the entire game.
+  >
+  > ### Localization requirements
+  >
+  > Implement a proper centralized localization system instead of manually changing text in individual components.
+  >
+  > For example, use a translation dictionary or localization module with Turkish and English entries.
+  >
+  > All visible text must be translated.
+  >
+  > This includes:
+  >
+  > **Main menu**
+  > - Game title and descriptions where applicable.
+  > - Start Game.
+  > - Continue.
+  > - Settings.
+  > - Language selection.
+  >
+  > **In-game interface**
+  > - HUD labels.
+  > - Time and date.
+  > - Resource names.
+  > - Score labels.
+  > - Menu buttons.
+  > - Dialogues.
+  > - Notifications.
+  > - Tooltips.
+  > - Buttons and instructions.
+  >
+  > **Educational content**
+  > - Review Meeting Records.
+  > - Issue Tracking Lists.
+  > - Test Evidence and Results.
+  > - Scenario titles.
+  > - Scenario descriptions.
+  > - Test documents.
+  > - Additional evidence obtained through the scanner.
+  > - Educational explanations.
+  > - Case decisions and feedback.
+  > - K4, K5, K6 topic names and descriptions.
+  > - Assessment and improvement terminology.
+  >
+  > **Game mechanics**
+  > - Archive.
+  > - Scanner.
+  > - Return Tray.
+  > - Resource consumption notifications.
+  > - Score notifications.
+  > - Success and failure messages.
+  > - Day completion screens.
+  > - Progression and evaluation messages.
+  >
+  > Do not leave any Turkish text visible when English is selected, except for proper names or technical terms that should intentionally remain unchanged.
+  >
+  > ### Educational translation accuracy
+  >
+  > The English translations must preserve the original educational meaning.
+  >
+  > Pay particular attention to software testing terminology.
+  >
+  > Use consistent English terminology throughout the game, especially for:
+  >
+  > - Test Organization
+  > - Test Training Program
+  > - Test Lifecycle and Integration
+  > - Peer Reviews
+  > - Non-functional Testing
+  > - Assessment
+  > - Evidence
+  > - Rating
+  > - Maturity Level
+  > - Improvement Recommendation
+  >
+  > Do not translate technical terms inconsistently between scenario documents and UI labels.
+  >
+  > ### Preserve Turkish completely
+  >
+  > This is extremely important.
+  >
+  > - Do not rewrite existing Turkish scenario content unnecessarily.
+  > - Do not replace Turkish content with shortened or simplified alternatives.
+  > - Do not introduce spelling errors into existing Turkish text.
+  > - Keep the current Turkish experience intact.
+  > - English must be an additional language, not a replacement for Turkish.
+  >
+  > ### Technical implementation
+  >
+  > - Use a centralized translation system.
+  > - Avoid hardcoded visible strings inside UI components.
+  > - Keep scenario content and translations organized.
+  > - Ensure dynamically generated notifications use the selected language.
+  > - Ensure dynamically displayed documents use the selected language.
+  > - Changing the language must update the interface consistently.
+  > - Persist the language preference between page reloads using an appropriate existing storage mechanism.
+  > - Default to Turkish for existing users who do not have a saved language preference.
+  >
+  > ### Language switching behavior
+  >
+  > - Language selection should be available from the main menu.
+  > - It should also be accessible from the in-game menu.
+  > - Switching languages must not reset the current scenario.
+  > - Do not reset the score, remaining time, scan credits, or current case.
+  > - The selected language should apply immediately without requiring a page reload.
+  >
+  > ## 3. Fix File Route Text and Image Overlap
+  >
+  > The current File Route screen has a visual alignment problem.
+  >
+  > In the provided screenshot, some text elements overlap or come too close to decorative background images and frame elements.
+  >
+  > The title and content layout need better vertical spacing.
+  >
+  > ### Required changes
+  >
+  > - Inspect the existing File Route component and its background assets.
+  > - Identify the elements responsible for the text/image collision.
+  > - Move the content area slightly downward.
+  > - Increase the vertical spacing between the decorative header and the actual content.
+  > - Ensure the title does not overlap the decorative frame.
+  > - Keep all text inside the intended content area.
+  > - Adjust the positions of the day cards and scenario cards if necessary.
+  > - Preserve the existing route progression and interactions.
+  > - Do not remove decorative assets merely to hide the problem.
+  >
+  > ### Visual requirements
+  >
+  > - Maintain the existing pixel-art aesthetic.
+  > - Keep the decorative frame intact.
+  > - Maintain consistent spacing between the three day sections.
+  > - Ensure text is readable and properly aligned.
+  > - Avoid unnecessary changes to the overall dimensions of the File Route window.
+  > - Check the layout at different screen sizes.
+  >
+  > The content should sit comfortably below the decorative header without overlapping any visual elements.
+  >
+  > ### Important localization consideration
+  >
+  > The File Route screen must work correctly in both Turkish and English.
+  >
+  > English text may have different lengths from Turkish text, so:
+  >
+  > - Allow flexible text containers.
+  > - Avoid fixed widths that cause English text to overflow.
+  > - Ensure both languages fit within the available layout.
+  > - Test longer English titles and descriptions.
+  > - Do not solve localization overflow by globally reducing font sizes.
+  >
+  > ---
+  >
+  > ## 4. Implementation Constraints
+  >
+  > Before editing:
+  >
+  > 1. Inspect the current menu and game initialization flow.
+  > 2. Identify the current timer and pause behavior.
+  > 3. Inspect how scenario and document content is stored.
+  > 4. Identify all visible hardcoded Turkish strings.
+  > 5. Inspect the File Route layout and relevant CSS.
+  > 6. Identify the existing language persistence mechanism, if any.
+  >
+  > During implementation:
+  >
+  > - Preserve all existing Turkish content.
+  > - Do not change educational scenario logic.
+  > - Do not modify scoring or resource calculations.
+  > - Do not remove existing functionality.
+  > - Avoid unnecessary dependencies.
+  > - Reuse existing assets and styles.
+  > - Keep the code modular and maintainable.
+  > - Avoid unrelated refactoring.
+  >
+  > ## 5. Verification and Testing
+  >
+  > After implementing all changes, run the game in the browser and test the following.
+  >
+  > ### In-Game Menu
+  > - [ ] Menu button opens correctly.
+  > - [ ] Game timer pauses while the menu is open.
+  > - [ ] Resume returns to the same gameplay state.
+  > - [ ] Return to Main Menu asks for confirmation.
+  > - [ ] Cancel returns to the current game.
+  > - [ ] Confirm returns to the main menu.
+  > - [ ] No accidental resource or score reset occurs.
+  >
+  > ### Turkish Language
+  > - [ ] Turkish remains the default language.
+  > - [ ] Existing Turkish scenario content remains unchanged.
+  > - [ ] All interface labels display correctly.
+  > - [ ] No Turkish text has been accidentally corrupted.
+  >
+  > ### English Language
+  > - [ ] English can be selected from the main menu.
+  > - [ ] English can be selected during gameplay.
+  > - [ ] All interface labels are translated.
+  > - [ ] All scenario cards are translated.
+  > - [ ] All educational documents are translated.
+  > - [ ] Notifications and dynamic messages are translated.
+  > - [ ] No unintended Turkish text remains in English mode.
+  > - [ ] Longer English text does not overflow containers.
+  >
+  > ### File Route
+  > - [ ] Header and decorative assets no longer overlap text.
+  > - [ ] Main content is positioned correctly.
+  > - [ ] Day cards remain aligned.
+  > - [ ] Both Turkish and English layouts work.
+  > - [ ] Existing route progression remains functional.
+  >
+  > Do not consider the task complete merely because the code compiles. Inspect the actual rendered result in both languages.
+  >
+  > ## 6. Final Report
+  >
+  > After finishing, provide:
+  >
+  > 1. Files modified.
+  > 2. In-game menu implementation.
+  > 3. Localization architecture.
+  > 4. Translation coverage.
+  > 5. Confirmation that Turkish content was preserved.
+  > 6. File Route layout improvements.
+  > 7. Tests performed.
+  > 8. Any remaining untranslated strings or visual issues.
+  >
+  > **Priority: Preserve the existing Turkish game completely while adding a fully functional English version and improving navigation and layout.**
+- **AI Özeti:** Üst HUD'a oyun içi menü (`#inGameMenuButton` / `#pauseMenuOverlay`) eklendi; menü açıldığında mesai ve sprite animasyonları duraklatıldı ve `Ana Menüye Dön` için onay kutusu ile ana ekranda `Devam Et` oturum koruması sağlandı. Tüm arayüz ve 3 günlük 9 K4/K5/K6 senaryosu özgün Türkçe metinler birebir korunarak merkezi [i18n.js](i18n.js) modülüne taşındı, tam TMMi v2.0 & TAMAR İngilizce çevirisi eklendi ve `Pixel Map v1.1` Dosya Rotası (`#routeOverlay`) üst ayraç kurdelesi ile alt pusuladan çakışmasız ayrıldı.
+
+
+---
+
+## Kayıt #N+7
+- **Tarih:** 17.12.2026 01:15
+- **Araç / Model:** Antigravity · Gemini 4 Carbon
+- **Prompt (aynen):**
+  > ## 7. Update README.md – Technical Documentation and Setup Guide
+  >
+  > I want you to review and comprehensively update the project's existing `README.md`.
+  >
+  > The README should serve as both:
+  > - A project introduction for new users and developers.
+  > - A technical setup and installation guide for developers who want to run, inspect, or contribute to the project.
+  >
+  > Do not simply add a short description. Inspect the actual project structure and implementation before writing the documentation.
+  >
+  > ### A. Project Overview
+  > Include:
+  > - Project name and purpose.
+  > - Educational objectives.
+  > - Main gameplay concept.
+  > - Explanation of the card-based learning system.
+  > - K4, K5, and K6 educational topics covered.
+  > - Main game mechanics, including resources, points, and case management.
+  >
+  > ### B. Technologies and Architecture
+  > Document the actual technologies used in the project.
+  >
+  > Include:
+  > - Programming languages.
+  > - Frameworks and libraries.
+  > - Frontend architecture.
+  > - Main JavaScript modules and their responsibilities.
+  > - CSS structure.
+  > - Asset organization.
+  > - Scenario and educational content structure.
+  > - Localization architecture (Turkish and English).
+  > - Resource and scoring system architecture.
+  >
+  > Only document technologies and dependencies that actually exist in the repository. Do not invent a backend, database, framework, or service that the project does not use.
+  >
+  > ### C. Installation and Running the Project
+  >
+  > Provide step-by-step instructions for running the project locally.
+  >
+  > Include:
+  >
+  > 1. Prerequisites and required software.
+  > 2. How to clone the repository.
+  > 3. How to install dependencies, if applicable.
+  > 4. How to start the development server.
+  > 5. Which local URL to open in the browser.
+  > 6. How to build the project for production, if supported.
+  >
+  > Include actual commands based on the project's configuration files, such as `package.json`, rather than guessing commands.
+  >
+  > If the project can run without installing dependencies, explain that as well.
+  >
+  > ### D. Project Structure
+  >
+  > Add a readable directory tree explaining the important folders and files.
+  >
+  > For each important file or directory, briefly explain its responsibility.
+  >
+  > Pay particular attention to:
+  > - Main entry points.
+  > - Game logic.
+  > - UI components.
+  > - Stylesheets.
+  > - Scenario data.
+  > - Localization files.
+  > - Image and sprite assets.
+  > - Configuration files.
+  >
+  > Do not list every generated or irrelevant file.
+  >
+  > ### E. Gameplay and Mechanics
+  >
+  > Explain how the main gameplay loop works:
+  >
+  > - Scenario initialization.
+  > - Displaying case cards.
+  > - Reviewing educational documents.
+  > - Requesting additional evidence.
+  > - Archive, Scanner, and Return Tray behavior.
+  > - Resource consumption.
+  > - Scoring and feedback.
+  > - Day progression.
+  > - Returning to the main menu.
+  >
+  > Also explain how to switch between Turkish and English.
+  >
+  > ### F. Development and Customization Guide
+  >
+  > Explain how future developers can:
+  >
+  > - Add a new educational scenario.
+  > - Add or modify case cards.
+  > - Add Turkish and English translations.
+  > - Modify resource values.
+  > - Modify scoring rules.
+  > - Add new visual assets.
+  > - Modify the File Route.
+  > - Change the game UI.
+  >
+  > Provide actual examples using the project's existing data structures and implementation.
+  >
+  > ### G. Troubleshooting
+  >
+  > Include common setup and runtime issues where relevant.
+  >
+  > For example:
+  > - Dependency installation problems.
+  > - Development server startup failures.
+  > - Missing assets.
+  > - Incorrect asset paths.
+  > - Localization issues.
+  > - Browser console errors.
+  >
+  > Only include issues relevant to the actual project.
+  >
+  > ### H. Documentation Requirements
+  >
+  > - Write the README in English.
+  > - Keep the in-game interface and educational content in Turkish and English as already implemented.
+  > - Use clear headings and code blocks.
+  > - Include working commands.
+  > - Keep the documentation consistent with the actual source code.
+  > - Do not document planned or unimplemented features as if they already exist.
+  > - Do not remove useful information from the existing README.
+  > - Update outdated instructions where necessary.
+  >
+  > ### I. Final Verification
+  >
+  > After updating README.md:
+  >
+  > 1. Verify every installation command against the actual project configuration.
+  > 2. Verify the directory structure.
+  > 3. Verify that documented scripts exist.
+  > 4. Verify that the described features are actually implemented.
+  > 5. Ensure that a new developer can follow the README to run the project without needing undocumented steps.
+  >
+  > The README must reflect the final implementation, not the planned implementation.
+- **AI Özeti:** [README.md](README.md) mevcut depo gerçekliğine (kurulum/paket yöneticisi/arka uç gerektirmeyen `index.html`, `i18n.js`, `game.js`, `style.css` ve `assets/` mimarisine) uygun biçimde kapsamlı İngilizce teknik dokümantasyon, kurulum/çalıştırma rehberi, K4–K6 senaryo matrisi, geliştirici özelleştirme örnekleri ve sorun giderme kılavuzuyla yenilendi; belgelenen tüm yollar ve komutlar doğrulandı.
