@@ -70,3 +70,283 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
   > ara promtlarda var bundan sonrası için promt içeriklerini de kayıt tut
 - **Eklenen Dosya:** SENG 440 – TMMi Learning Material Project yönerge PDF'i (13 sayfa).
 - **AI Özeti:** `PROMPTS.md`, `AGENTS.md` ve `docs/YONERGE_OZET.md` oluşturuldu. 4 asset paketi `assets/` altına (`characters`, `office`, `paper`, `map`) düzenlendi; karakter yürüyüş/bekleme/el sallama animasyonları, 20 kare damga animasyonu, kitap görünümlü kural defteri, piksel saat, lamba ampul/titreşimi, sayfa çevirmeli dosya rotası, ilerleme çubuğu ve inceleme notu aracı eklendi. Tarayıcıda (`http://` ve `file://`, masaüstü ve mobil) doğrulandı.
+
+---
+
+## Kayıt #N+3
+- **Tarih:** 16.12.2026 22:59
+- **Araç / Model:** Antigravity · Gemini 4 Carbon
+- **Prompt (aynen):**
+  > # UI Improvements – Papers, Please Inspired Office Scene and Interface Cleanup
+  >
+  > I want to improve the existing game's visual design and UI. The main objective is to transform the NPC interaction area into a front-facing inspection booth inspired by the visual composition of *Papers, Please*, clean up unnecessary desk tools, and fix text overflow issues.
+  >
+  > Before making any changes, inspect the existing project structure, especially `game.js`, `style.css`, and the relevant asset directories.
+  >
+  > Use the current rendered game scene as a reference for identifying problems. Do not treat its current furniture arrangement or composition as the desired final design.
+  >
+  > **IMPORTANT:** This is an existing functional game. Do not rebuild the interface, introduce unrelated changes, or modify the underlying game mechanics. Preserve all existing functionality except for the explicitly requested removal of the Reading Light.
+  >
+  > ---
+  >
+  > ## 1. Redesign the NPC Scene – Papers, Please Inspired Inspection Booth
+  >
+  > The current NPC scene looks like a character standing among randomly positioned office objects. I want to transform it into a coherent inspection counter environment.
+  >
+  > The intended composition is a visitor standing behind an inspection counter, facing the player, similar to the bureaucratic inspection booths in *Papers, Please*.
+  >
+  > The scene must have three distinct visual depth layers:
+  >
+  > 1. Background: Office furniture and wall decorations.
+  > 2. Middle layer: NPC standing behind the counter.
+  > 3. Foreground: A large inspection counter positioned between the player and the NPC.
+  >
+  > ### A. Background Furniture
+  >
+  > Inspect the existing `office_furniture` asset directory and identify the available furniture assets.
+  >
+  > Use the following objects as the primary background elements:
+  >
+  > - Bookshelf
+  > - Cork board / notice board
+  > - Cabinet
+  >
+  > Requirements:
+  >
+  > - Remove the current randomly scattered furniture arrangement.
+  > - Position the furniture naturally against the rear wall, behind the NPC.
+  > - Make the objects face the player/camera directly.
+  > - Avoid 3/4 perspective, diagonal rotations, and angled placement. The current diagonal appearance is not desired.
+  > - Increase the scale of the furniture. Currently, the objects look too small compared to the NPC.
+  > - Ensure that the furniture proportions are visually consistent with the NPC.
+  > - Arrange the objects as part of one coherent office environment instead of placing them independently.
+  > - Keep the background furniture visually secondary to the NPC and inspection counter.
+  >
+  > Remove the plant and other decorative objects if they do not contribute to the intended inspection-booth composition.
+  >
+  > Do not create new furniture assets if suitable existing assets are available.
+  >
+  > ### B. NPC Positioning
+  >
+  > The NPC must appear to be standing behind an inspection counter.
+  >
+  > Requirements:
+  >
+  > - Keep the NPC horizontally centered within the existing scene.
+  > - Position the NPC behind the desk.
+  > - The NPC should face directly toward the player.
+  > - The NPC's head, shoulders, and upper torso must remain visible above the desk.
+  > - The desk must naturally conceal the lower part of the NPC's body.
+  > - The character must not look like it is standing in front of or floating above the desk.
+  >
+  > The final composition should make it immediately clear that the NPC is standing on the opposite side of an inspection counter.
+  >
+  > Do not change the NPC's existing appearance, sprite, animations, or proportions unnecessarily.
+  >
+  > ### C. Inspection Desk – Highest Priority
+  >
+  > The current desk does not create the impression of an actual inspection counter. The thin horizontal element at the bottom of the scene is insufficient.
+  >
+  > Use the existing office desk asset and evaluate whether it can achieve the desired appearance.
+  >
+  > Requirements:
+  >
+  > - Position the desk in the foreground, between the player and the NPC.
+  > - Make it considerably larger than its current appearance.
+  > - It should occupy most of the available horizontal space within the NPC scene.
+  > - The front side of the desk must face the player directly.
+  > - Avoid diagonal placement and 3/4 perspective.
+  > - The desk must have a clearly visible countertop and front-facing structure.
+  > - It should resemble a bureaucratic inspection counter rather than a small office table.
+  >
+  > **Correct visual layering is essential:**
+  >
+  > - Background furniture must be behind the NPC.
+  > - NPC must be behind the desk.
+  > - Desk must overlap the NPC's lower body.
+  > - Desk must not cover the NPC's head or upper torso.
+  >
+  > Use appropriate `z-index` values or the existing rendering-layer mechanism.
+  >
+  > If the existing office desk asset does not have a suitable front-facing perspective, inspect other available assets before deciding how to achieve the result. Do not simply enlarge an unsuitable asset and assume the problem is solved.
+  >
+  > ### D. Scene Boundaries
+  >
+  > All scene elements must remain inside the existing NPC frame (`.glass`).
+  >
+  > - Furniture must not extend outside the scene.
+  > - Desk must not extend outside the scene.
+  > - NPC must remain within the scene.
+  > - Preserve the existing scene dimensions.
+  > - Use appropriate positioning, scaling, and clipping.
+  > - Do not solve overflow problems by arbitrarily shrinking all assets.
+  >
+  > The final scene must remain visually balanced and properly contained within the existing frame.
+  >
+  > ---
+  >
+  > ## 2. Remove the Reading Light and Unnecessary Objects
+  >
+  > In the desk tools section, there are currently several randomly positioned decorative objects between the "İnceleme Notu" (Review Note) and "Okuma Işığı" (Reading Light).
+  >
+  > I want to simplify this section.
+  >
+  > ### Required changes
+  >
+  > - Remove all unnecessary decorative objects positioned between these tools.
+  > - Completely remove the Reading Light tool.
+  > - Remove its associated visual assets if they are no longer used.
+  > - Remove its button, interactions, event listeners, and CSS effects.
+  > - Remove brightness changes, glow effects, and associated visual states.
+  > - Clean up unused JavaScript and CSS specifically related to the Reading Light.
+  >
+  > ### Critical functionality preservation
+  >
+  > Do NOT remove, modify, or break:
+  >
+  > - "Koordinatörü Ara" (Call the Coordinator)
+  > - "İnceleme Notu" (Review Note)
+  >
+  > Both features must remain fully functional, including their existing interactions and visual behavior.
+  >
+  > After removing the Reading Light:
+  >
+  > - Rearrange the remaining tools.
+  > - Maintain consistent spacing and alignment.
+  > - Remove awkward empty gaps.
+  > - Keep the interface visually clean and balanced.
+  >
+  > Do not modify the actual content or functionality of the Review Note or Call the Coordinator.
+  >
+  > ---
+  >
+  > ## 3. Fix Text Overflow Across the Interface
+  >
+  > There are several places in the interface where text extends beyond the background asset, card, frame, or visual container behind it.
+  >
+  > Inspect the entire interface and identify these problems.
+  >
+  > Fix all relevant text overflow issues.
+  >
+  > Pay particular attention to:
+  >
+  > - Dialogue boxes
+  > - Document cards and document backgrounds
+  > - Tool labels and descriptions
+  > - Buttons and interactive UI elements
+  > - Text placed on image-based backgrounds
+  > - NPC-related information panels
+  > - Other elements with decorative frames or backgrounds
+  >
+  > ### Requirements
+  >
+  > - Text must remain entirely inside its corresponding container.
+  > - Text must not overlap borders or extend outside decorative backgrounds.
+  > - Long text must wrap naturally.
+  > - Horizontal overflow must be prevented.
+  > - Padding and internal spacing must be appropriate for each container.
+  > - Text alignment must remain visually consistent.
+  > - Preserve readability and the existing visual hierarchy.
+  >
+  > Do not solve these problems by globally reducing font sizes.
+  >
+  > Instead, adjust the relevant container dimensions, padding, line-height, text wrapping, and overflow behavior individually.
+  >
+  > Avoid applying global CSS changes that unintentionally break other components.
+  >
+  > ---
+  >
+  > ## 4. Technical and Implementation Constraints
+  >
+  > Before editing:
+  >
+  > 1. Inspect the existing project structure.
+  > 2. Identify how the NPC scene is rendered.
+  > 3. Identify the relevant CSS classes and JavaScript elements.
+  > 4. Inspect the `office_furniture` assets and determine their actual perspective and dimensions.
+  > 5. Identify the Reading Light implementation and its dependencies.
+  > 6. Identify the containers responsible for text overflow.
+  >
+  > During implementation:
+  >
+  > - Reuse existing assets wherever possible.
+  > - Do not generate replacement assets unless absolutely necessary.
+  > - Do not introduce unnecessary dependencies.
+  > - Do not change game logic, dialogue content, document content, scoring, decision mechanics, or progression.
+  > - Do not rename existing IDs, classes, or JavaScript functions unless necessary.
+  > - Preserve existing interactions and event listeners unrelated to the Reading Light.
+  > - Maintain compatibility with existing desktop and mobile layouts.
+  > - Avoid unrelated refactoring.
+  >
+  > Make actual code changes rather than just suggesting CSS or describing what should be changed.
+  >
+  > ---
+  >
+  > ## 5. Verification and Testing
+  >
+  > After implementing all changes, run the game and inspect the actual rendered result in the browser.
+  >
+  > Verify the following:
+  >
+  > ### NPC Scene
+  > - [ ] Furniture is arranged naturally in the background.
+  > - [ ] Furniture faces the player directly.
+  > - [ ] Furniture is proportionate to the NPC.
+  > - [ ] NPC stands behind the inspection counter.
+  > - [ ] The counter is large enough and faces the player.
+  > - [ ] The counter correctly overlaps the NPC's lower body.
+  > - [ ] All objects remain within the NPC scene frame.
+  > - [ ] No visual overlap or incorrect layering exists.
+  >
+  > ### Desk Tools
+  > - [ ] Reading Light has been completely removed.
+  > - [ ] Unnecessary decorative objects have been removed.
+  > - [ ] Call the Coordinator still works.
+  > - [ ] Review Note still works.
+  > - [ ] Remaining tools are properly aligned.
+  >
+  > ### Text and Layout
+  > - [ ] No text overflows its background or container.
+  > - [ ] Long text wraps correctly.
+  > - [ ] Dialogue boxes remain readable.
+  > - [ ] Document cards remain readable.
+  > - [ ] Buttons and labels remain properly positioned.
+  > - [ ] Desktop and mobile layouts remain functional.
+  >
+  > Do not consider the task complete just because the code compiles. Inspect the actual visual result.
+  >
+  > If the first implementation does not achieve the intended Papers, Please-inspired composition, refine the positioning, scaling, and layering until it does.
+  >
+  > ---
+  >
+  > ## 6. Final Report
+  >
+  > When finished, provide a concise summary containing:
+  >
+  > 1. Files modified.
+  > 2. Assets reused or removed.
+  > 3. NPC scene and desk improvements.
+  > 4. Reading Light removal.
+  > 5. Text overflow fixes.
+  > 6. Functionality tested.
+  > 7. Any remaining visual or technical issues.
+  >
+  > **Overall priority:**
+  >
+  > 1. Achieve the correct Papers, Please-inspired inspection booth composition.
+  > 2. Correct furniture proportions, perspective, and visual layering.
+  > 3. Preserve existing game functionality.
+  > 4. Simplify the desk tools section.
+  > 5. Fix text overflow throughout the interface.
+  >
+  > Focus on the actual rendered appearance, not just the underlying code.
+- **AI Özeti:** Vezne penceresi (`.glass`) `topdown` mobilyalar (`bookshelf`, `cork_board`, `filing_cabinet`) ve ön cepheli muayene bankosu (`inspection_counter.png`) ile 3 katmanlı *Papers, Please* esinli düz ön cepheli bürokratik kabine dönüştürüldü; `Okuma ışığı` aracı, ilgili görseller/JS/CSS ve dekoratif masa kalabalığı kaldırıldı; diyalog kutusu, belge kartları, geri bildirim banner'ı ve `Dosya rotası` modalındaki tüm metin taşma/çerçeve örtüşme sorunları giderilip masaüstü/mobilde tarayıcıda doğrulandı.
+
+---
+
+## Kayıt #N+4
+- **Tarih:** 16.12.2026 22:59
+- **Araç / Model:** Antigravity · Gemini 4 Carbon
+- **Prompt (aynen):**
+  > devam et
+- **AI Özeti:** Planlama sonrası uygulamaya geçildi; Kayıt #N+3'teki tüm değişiklikler uygulandı, tarayıcıda masaüstü (`1440×900`) ve mobil (`390×844`) olarak doğrulandı, `README.md`, `prototype-screenshot.png` ve `PROMPTS.md` güncellendi.

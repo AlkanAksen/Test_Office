@@ -59,7 +59,6 @@ const ANIM = {
   idle: { frames: 4, fps: 6 },
   walk: { frames: 8, fps: 10 },
   waving: { frames: 6, fps: 10 },
-  drinking: { frames: 8, fps: 8 },
   still: { frames: 1, fps: 1 }
 };
 const ROWS = { S: 0, SW: 1, W: 2, NW: 3, N: 4, NE: 5, E: 6, SE: 7 };
@@ -68,8 +67,7 @@ const FRAME_H = 248;
 const CROP = {
   Maya: { x: 32, y: 68, w: 103, h: 141 },
   Victor: { x: 36, y: 76, w: 93, h: 135 },
-  Clara: { x: 40, y: 72, w: 85, h: 139 },
-  Hugo: { x: 36, y: 78, w: 93, h: 133 }
+  Clara: { x: 40, y: 72, w: 85, h: 139 }
 };
 
 const labels = { approve: 'UYGUN', request: 'EK KANIT', return: 'İADE ET' };
@@ -102,7 +100,6 @@ function loadSprite(person, anim) {
 
 // Preload all needed character sheets
 ['Maya', 'Victor'].forEach(p => ['idle', 'walk', 'waving'].forEach(a => loadSprite(p, a)));
-loadSprite('Hugo', 'drinking');
 const claraImg = loadSprite('Clara', 'still');
 claraImg.addEventListener('load', drawClaraPortrait);
 
@@ -195,20 +192,6 @@ function animationLoop(now) {
   const fIdx = reducedMotion ? 0 : Math.floor((now / 1000) * meta.fps) % meta.frames;
   drawFrameToCanvas($('personCanvas'), personState.person, personState.anim, personState.row, fIdx, personState.offsetX, 0.72);
 
-  // Background Hugo drinking coffee
-  const hugoFrame = reducedMotion ? 0 : Math.floor((now / 1000) * ANIM.drinking.fps) % ANIM.drinking.frames;
-  drawFrameToCanvas($('hugoCanvas'), 'Hugo', 'drinking', ROWS.S, hugoFrame, 0, 0.9);
-
-  // Queue figure (Victor waiting when Maya is at window)
-  const queueCanvas = $('queueCanvas');
-  if (index === 0) {
-    queueCanvas.classList.remove('hidden');
-    const qFrame = reducedMotion ? 0 : Math.floor((now / 1000) * ANIM.idle.fps) % ANIM.idle.frames;
-    drawFrameToCanvas(queueCanvas, 'Victor', 'idle', ROWS.S, qFrame, 0, 0.9);
-  } else {
-    queueCanvas.classList.add('hidden');
-  }
-
   requestAnimationFrame(animationLoop);
 }
 
@@ -259,15 +242,18 @@ function renderCase(skipWalk = false) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'doc-tab';
-    const img = document.createElement('img');
-    img.className = 'doc-icon-img';
-    img.src = doc.icon;
-    img.alt = '';
+    const copy = document.createElement('div');
+    copy.className = 'doc-tab-copy';
     const title = document.createElement('strong');
     title.textContent = doc.title;
     const kind = document.createElement('small');
     kind.textContent = doc.kind;
-    b.append(img, title, kind);
+    copy.append(title, kind);
+    const img = document.createElement('img');
+    img.className = 'doc-icon-img';
+    img.src = doc.icon;
+    img.alt = '';
+    b.append(copy, img);
     b.addEventListener('click', () => openDocument(n));
     return b;
   }));
@@ -451,26 +437,6 @@ $('noteButton').addEventListener('click', () => {
 
 $('caseNoteInput').addEventListener('input', e => {
   notes[index] = e.target.value;
-});
-
-$('lampButton').addEventListener('click', () => {
-  const on = document.body.classList.toggle('reading-light');
-  $('lampButton').setAttribute('aria-pressed', String(on));
-  $('bulbState').src = on ? 'assets/map/bulb-on.png' : 'assets/map/bulb-off.png';
-  if (on && !reducedMotion) {
-    const fl = $('flickerOverlay');
-    let f = 0;
-    fl.src = 'assets/map/flicker/0.png';
-    fl.classList.remove('hidden');
-    const t = setInterval(() => {
-      f++;
-      if (f <= 7) fl.src = `assets/map/flicker/${f}.png`;
-      else {
-        clearInterval(t);
-        fl.classList.add('hidden');
-      }
-    }, 35);
-  }
 });
 
 let flipTimer = null;

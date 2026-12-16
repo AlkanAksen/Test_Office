@@ -42,27 +42,17 @@
         <div class="glass">
           <div class="glass-noise"></div>
           <div class="office-backdrop" aria-hidden="true">
-            <img class="wall-board" src="assets/office/whiteboard.png" alt="">
-            <img class="cork-board" src="assets/office/cork_board.png" alt="">
-            <img class="coat-rack" src="assets/office/coat_rack.png" alt="">
             <img class="shelf" src="assets/office/bookshelf.png" alt="">
-            <img class="standing-desk" src="assets/office/standing_desk.png" alt="">
-            <img class="office-chair" src="assets/office/office_chair.png" alt="">
-            <img class="desk-fan" src="assets/office/desk_fan.png" alt="">
-            <img class="printer" src="assets/office/laser_printer.png" alt="">
+            <img class="cork-board" src="assets/office/cork_board.png" alt="">
             <img class="cabinet" src="assets/office/filing_cabinet.png" alt="">
-            <img class="vending" src="assets/office/vending_snack.png" alt="">
-            <img class="cooler" src="assets/office/water_cooler.png" alt="">
-            <img class="coffee" src="assets/office/coffee_machine.png" alt="">
-            <img class="plant" src="assets/office/potted_plant.png" alt="">
-            <canvas id="hugoCanvas" class="hugo-bg" width="90" height="120"></canvas>
-            <canvas id="queueCanvas" class="queue-bg" width="84" height="112"></canvas>
           </div>
           <div class="window-number">VEZNE <b>04</b></div>
           <div class="person-stage">
             <canvas id="personCanvas" width="320" height="280" aria-label="Gelen çalışan görseli"></canvas>
           </div>
-          <div class="counter-ledge"></div>
+          <div class="counter-ledge" aria-hidden="true">
+            <img class="counter-desk-img" src="assets/office/inspection_counter.png" alt="">
+          </div>
         </div>
         <div class="speaker">
           <span class="speaker-icon" aria-hidden="true">◈</span>
@@ -123,26 +113,6 @@
           <button id="noteButton" class="tool-button" type="button" aria-expanded="false" title="Dosya için inceleme notu al">
             <img src="assets/office/sticky_notes.png" alt="Yapışkan notlar">
             <span>İnceleme notu</span>
-          </button>
-
-          <div class="tool-decoration" aria-hidden="true">
-            <img src="assets/office/pen_cup.png" alt="">
-            <img src="assets/office/office_mug.png" alt="">
-            <img src="assets/office/stapler.png" alt="">
-            <img src="assets/office/paper_clips.png" alt="">
-            <img src="assets/office/tape_dispenser.png" alt="">
-            <img src="assets/office/scissors.png" alt="">
-            <img src="assets/office/hole_punch.png" alt="">
-            <img src="assets/office/desk_calculator.png" alt="">
-          </div>
-
-          <button id="lampButton" class="tool-button lamp-tool" type="button" title="Okuma ışığını değiştir" aria-pressed="false">
-            <div class="lamp-stack">
-              <img src="assets/office/desk_lamp.png" alt="Masa lambası">
-              <img id="bulbState" class="bulb-badge" src="assets/map/bulb-off.png" alt="">
-              <img id="flickerOverlay" class="flicker-fx hidden" src="assets/map/flicker/0.png" alt="">
-            </div>
-            <span>Okuma ışığı</span>
           </button>
         </div>
 
@@ -244,7 +214,6 @@
   <div id="feedbackOverlay" class="overlay hidden" aria-live="assertive">
     <div class="modal feedback-modal">
       <div class="feedback-banner">
-        <img src="assets/paper/banner-header.png" alt="">
         <span id="feedbackKicker" class="eyebrow"></span>
       </div>
       <h2 id="feedbackTitle"></h2>
@@ -305,7 +274,6 @@
       </div>
       <div class="route-content">
         <div class="route-calendar-head">
-          <img class="route-calendar-bg" src="assets/paper/calendar-sheet.png" alt="" aria-hidden="true">
           <div>
             <span class="eyebrow">DOSYA ROTASI</span>
             <h2>Üç günlük mesai</h2>
