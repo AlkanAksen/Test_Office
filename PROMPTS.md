@@ -69,4 +69,4 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
   >
   > ara promtlarda var bundan sonrası için promt içeriklerini de kayıt tut
 - **Eklenen Dosya:** SENG 440 – TMMi Learning Material Project yönerge PDF'i (13 sayfa).
-- **AI Özeti:** *(İşlem sürüyor — `PROMPTS.md`, `AGENTS.md`, `docs/YONERGE_OZET.md` oluşturuldu; 4 asset paketindeki görseller `assets/` altına alınıp oyuna tam entegre edilecek ve tarayıcıda doğrulanacak.)*
+- **AI Özeti:** `PROMPTS.md`, `AGENTS.md` ve `docs/YONERGE_OZET.md` oluşturuldu. 4 asset paketi `assets/` altına (`characters`, `office`, `paper`, `map`) düzenlendi; karakter yürüyüş/bekleme/el sallama animasyonları, 20 kare damga animasyonu, kitap görünümlü kural defteri, piksel saat, lamba ampul/titreşimi, sayfa çevirmeli dosya rotası, ilerleme çubuğu ve inceleme notu aracı eklendi. Tarayıcıda (`http://` ve `file://`, masaüstü ve mobil) doğrulandı.
