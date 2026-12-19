@@ -460,7 +460,7 @@ const DAYS_I18N = {
   tr: [
     {
       dayNum: 1,
-      dateLabel: '12 KASIM',
+      dateLabel: '25 KASIM',
       shortScope: 'Gün 1 · K4 / K5',
       scopeHint: 'Gün 1 odak: Test Eğitimi (K4), Akran İncelemesi (K5) ve Test Organizasyonu (K4).',
       summary: 'Gün 1’de K4 Eğitim Programı, K5 Akran İncelemesi ve K4 Test Organizasyonu dosyaları incelendi.',
@@ -581,13 +581,13 @@ const DAYS_I18N = {
           },
           finalCorrect: 'approve',
           explanation: 'Üç kart da bağımsız test organizasyonunu, net rol/sorumluluk tanımlarını ve bunun son iki sürümde fiilen uygulandığını tutarlı biçimde kanıtlıyor. Dosya ek tarama gerektirmeden onaylanmalıdır.',
-          basis: 'TMMi v2.0, 3.1 Test Organization (G1–G2): bağımsız test fonksiyonu, tanımlı test rolleri/kariyer yapısı ve projelerde fiili uygulama kanıtı.'
+          basis: 'TMMi v2.0, 3.1 Test Organization, G1/P1.1–P1.3 (s. 74–75), G2/P2.1–P2.3 (s. 74–77), G3/P3.1–P3.2 (s. 74, 77): test organizasyonu, uzman rollerinin atanması ve kariyer yolları.'
         }
       ]
     },
     {
       dayNum: 2,
-      dateLabel: '13 KASIM',
+      dateLabel: '26 KASIM',
       shortScope: 'Gün 2 · K4 / K5',
       scopeHint: 'Gün 2 odak: Test Yaşam Döngüsü Entegrasyonu (K4), İşlevsel Olmayan Test (K5) ve İnceleme Kalitesi (K5).',
       summary: 'Gün 2’de K4 Yaşam Döngüsü Entegrasyonu, K5 İşlevsel Olmayan Testler ve İnceleme Etkililiği incelendi.',
@@ -634,7 +634,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'return',
           explanation: 'Yazılı SDLC politikası tüm ekiplerde erken test entegrasyonunu zorunlu kılsa da, takip listesi ve hata kaçış kanıtı 2 ekibin testi sona sıkıştırdığını gösteriyor. Süreç tutarlılığı sağlanmadığından dosya iade edilmelidir.',
-          basis: 'TMMi v2.0, 3.3 Test Lifecycle and Integration: standart test yaşam döngüsü yalnızca dokümante edilmemeli, tüm ekiplerde SDLC ile tutarlı biçimde bütünleştirilmelidir.'
+          basis: 'TMMi v2.0, 3.3 Test Process and Integration, G2/P2.1–P2.2 (s. 88, 91): bütünleşik yaşam döngüsü modeli; G3/P3.1–P3.3 (s. 88, 91–93): standart test sürecinin yayılımı, izlenmesi ve uygulama uyumu.'
         },
         {
           id: 'd2-c2',
@@ -671,7 +671,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'approve',
           explanation: 'İlk kartlar yalnızca hedefleri ve kod düzeltmesini içeriyordu; SLA’nın sağlandığını doğrulamak için Tarayıcı ile gerçek yük testi koşum kanıtı çekilmeliydi. Tarama sonucu tüm metriklerin hedefi karşıladığını kanıtladığı için onay doğru karardır.',
-          basis: 'TMMi v2.0, 3.4 Non-functional Testing: işlevsel olmayan kalite riskleri tanımlanır, testler tasarlanır ve ölçülebilir SLA kriterlerine göre koşularak doğrulanır.'
+          basis: 'TMMi v2.0, 3.4 Non-functional Testing, G2/P2.2–P2.3 (s. 97–98): test yaklaşımı ve çıkış kriterleri; G5/P5.1 (s. 101): koşumda gerçekleşen sonuçların beklenen sonuçlarla karşılaştırılması.'
         },
         {
           id: 'd2-c3',
@@ -708,13 +708,13 @@ const DAYS_I18N = {
           },
           finalCorrect: 'return',
           explanation: 'Hazırlık süresi ve kontrol listesi olmadan 45 sayfanın 12 dakikada geçilmesi etkili bir akran incelemesi değildir; güvenlik test kanıtı da bu yüzden 4 kritik boşluğun gözden kaçtığını doğruluyor. Dosya iade edilmelidir.',
-          basis: 'TMMi v2.0, 3.5 Peer Reviews & 3.4 Non-functional Testing: etkili inceleme ön hazırlık, rol dağılımı ve kontrol listesi gerektirir; işlevsel olmayan güvenlik açıkları sistematik kapsanmalıdır.'
+          basis: 'TMMi v2.0, 3.5 Peer Reviews, G1/P1.1 (s. 103–104): inceleme prosedürü ve hazırlık; G2/P2.1–P2.3 (s. 104–106): incelemenin yürütülmesi ve sorunların ele alınması. Güvenlik test kapsamı ayrıca 3.4, G2/P2.2 (s. 97–98) ile ilişkilidir.'
         }
       ]
     },
     {
       dayNum: 3,
-      dateLabel: '14 KASIM',
+      dateLabel: '27 KASIM',
       shortScope: 'Gün 3 · K6 TAMAR',
       scopeHint: 'Gün 3 odak: TAMAR Değerlendirme Planlama, Kanıt Doğrulama, Derecelendirme, Seviye Kararı ve İyileştirme (K6).',
       summary: 'Gün 3’te K6 TAMAR planlama, kanıt çapraz doğrulama, olgunluk seviyesi kararı ve iyileştirme önerileri tamamlandı.',
@@ -754,7 +754,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'approve',
           explanation: 'TAMAR değerlendirmesinde yalnız yazılı belge kanıtı yeterli değildir; görüşmelerle çapraz doğrulama aranır. Tarayıcıdan görüşme doğrulama matrisi çıkarıldığında ikili kanıt şartı sağlandığı için onay doğru karardır.',
-          basis: 'TAMAR Değerlendirme Yöntemi (Planlama & Kanıt): geçerli kanıt hem doküman hem de bağımsız görüşmelerle desteklenerek örneklem projeler arasında doğrulanmalıdır.'
+          basis: 'TAMAR R1.3, 2.2.3.5.1 (s. 8), 3.3.1 (s. 13): formal değerlendirmede çalışan görüşmeleri ve belgeler zorunludur; kaynaklar birbirini desteklemeli ve örneklem yeterli olmalıdır.'
         },
         {
           id: 'd3-c2',
@@ -777,7 +777,7 @@ const DAYS_I18N = {
               type: 'tracking',
               title: 'TAMAR hedef derecelendirme tablosu',
               kind: 'TAKİP LİSTESİ · 20 KASIM',
-              body: '3.1 Test Organization: Fully Achieved (F). 3.2 Test Training: Largely Achieved (L). 3.4 Non-functional: Largely Achieved (L). 3.5 Peer Reviews: Fully Achieved (F). 3.3 Test Lifecycle & Integration Hedef 2: PARTIALLY ACHIEVED (P).',
+              body: '3.1 Test Organization: Fully Achieved (F). 3.2 Test Training: Largely Achieved (L). 3.4 Non-functional: Largely Achieved (L). 3.5 Peer Reviews: Fully Achieved (F). 3.3 Test Process and Integration Hedef 2: PARTIALLY ACHIEVED (P).',
               foot: 'Kritik bulgu: 3.3 alanında Partially Achieved (P) hedef var'
             },
             {
@@ -798,7 +798,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'return',
           explanation: 'TAMAR’da olgunluk seviyesi ortalama ile verilmez; seviyedeki tüm süreç alanlarının tüm hedefleri en az Largely Achieved (L) veya Fully Achieved (F) olmalıdır. 3.3 alanında Partially Achieved (P) hedef varken Seviye 3 verilemez.',
-          basis: 'TAMAR Derecelendirme & Olgunluk Seviyesi Kararı: bir olgunluk seviyesine ulaşmak için kapsamdaki bütün süreç alanları ve hedefler L veya F olarak derecelendirilmelidir.'
+          basis: 'TAMAR R1.3, 3.4.2.3–3.4.2.4 (s. 14), 3.4.3.4–3.4.3.5 (s. 15), Ek 2 (s. 28–29): bir P hedef, alan ve seviye derecesini aşağı çeker; Seviye 3 için kapsamdaki alanlar en az L olmalı ve alt seviyeler de sağlanmalıdır.'
         },
         {
           id: 'd3-c3',
@@ -835,7 +835,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'approve',
           explanation: 'İyileştirme planının onaylanabilmesi için zayıf TAMAR bulgularına bağlanması yanında öncelik, kaynak/bütçe ve ölçülebilir pilot doğrulama kriterinin kanıtlanması gerekir. Tarayıcıdan bu kanıt sağlandığı için onay doğru karardır.',
-          basis: 'TAMAR İyileştirme Önerileri: iyileştirme planı değerlendirme bulgularına dayanmalı, risk/etkiye göre önceliklendirilmeli, kaynaklandırılmalı ve ölçülebilir başarı ölçütü içermelidir.'
+          basis: 'TAMAR R1.3, 3.5.2.3–3.5.2.7 (s. 16): rapor kapsamı, nesnel kanıtı, dereceyi veya bulguları içerir. İyileştirme planında öncelik, kaynak ve ölçülebilir pilot ölçütü için ayrıca SENG 440 From Test Process Assessment to Continuous Improvement, s. 19–21, 24 kullanılır; bu koşullar TAMAR zorunluluğu değildir.'
         }
       ]
     }
@@ -844,7 +844,7 @@ const DAYS_I18N = {
   en: [
     {
       dayNum: 1,
-      dateLabel: '12 NOVEMBER',
+      dateLabel: '25 NOVEMBER',
       shortScope: 'Day 1 · K4 / K5',
       scopeHint: 'Day 1 focus: Test Training Program (K4), Peer Reviews (K5), and Test Organization (K4).',
       summary: 'On Day 1, K4 Test Training Program, K5 Peer Reviews, and K4 Test Organization files were inspected.',
@@ -965,16 +965,16 @@ const DAYS_I18N = {
           },
           finalCorrect: 'approve',
           explanation: 'All three cards consistently establish an independent test organization, clear role definitions, and actual execution across recent releases. Approve directly without an extra scan.',
-          basis: 'TMMi v2.0, 3.1 Test Organization (G1–G2): independent test function, defined test roles/career paths, and verified organizational adoption.'
+          basis: 'TMMi v2.0, 3.1 Test Organization, G1/P1.1–P1.3 (pp. 74–75), G2/P2.1–P2.3 (pp. 74–77), G3/P3.1–P3.2 (pp. 74, 77): test organization, specialist roles and career paths.'
         }
       ]
     },
     {
       dayNum: 2,
-      dateLabel: '13 NOVEMBER',
+      dateLabel: '26 NOVEMBER',
       shortScope: 'Day 2 · K4 / K5',
-      scopeHint: 'Day 2 focus: Test Lifecycle and Integration (K4), Non-functional Testing (K5), and Review Effectiveness (K5).',
-      summary: 'On Day 2, K4 Test Lifecycle and Integration, K5 Non-functional Testing, and Peer Review effectiveness were evaluated.',
+      scopeHint: 'Day 2 focus: Test Process and Integration (K4), Non-functional Testing (K5), and Review Effectiveness (K5).',
+      summary: 'On Day 2, K4 Test Process and Integration, K5 Non-functional Testing, and Peer Review effectiveness were evaluated.',
       cases: [
         {
           id: 'd2-c1',
@@ -1018,7 +1018,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'return',
           explanation: 'Although the written SDLC policy requires early test integration across all teams, the tracking list and defect leakage evidence show 2 teams still compress testing at the end. Return the file.',
-          basis: 'TMMi v2.0, 3.3 Test Lifecycle and Integration: the standard test lifecycle must not merely be documented; it must be consistently integrated with the SDLC across projects.'
+          basis: 'TMMi v2.0, 3.3 Test Process and Integration, G2/P2.1–P2.2 (pp. 88, 91): integrated lifecycle model; G3/P3.1–P3.3 (pp. 88, 91–93): deployment, monitoring and evaluation of process adherence.'
         },
         {
           id: 'd2-c2',
@@ -1055,7 +1055,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'approve',
           explanation: 'The initial cards covered only SLA goals and code patching; verifying SLA compliance required retrieving the actual load test run via Scanner. Since all metrics pass the SLA, approval is correct.',
-          basis: 'TMMi v2.0, 3.4 Non-functional Testing: non-functional quality risks are identified, tests are designed, and execution results are verified against measurable SLA criteria.'
+          basis: 'TMMi v2.0, 3.4 Non-functional Testing, G2/P2.2–P2.3 (pp. 97–98): approach and exit criteria; G5/P5.1 (p. 101): compare actual execution results with expected results.'
         },
         {
           id: 'd2-c3',
@@ -1092,13 +1092,13 @@ const DAYS_I18N = {
           },
           finalCorrect: 'return',
           explanation: 'Skimming 45 pages in 12 minutes without preparation or a checklist is not an effective peer review, and the test evidence proves 4 critical security gaps escaped. Return the dossier directly.',
-          basis: 'TMMi v2.0, 3.5 Peer Reviews & 3.4 Non-functional Testing: effective peer reviews require preparation, assigned roles, and checklists to systematically cover non-functional security risks.'
+          basis: 'TMMi v2.0, 3.5 Peer Reviews, G1/P1.1 (pp. 103–104): review procedures and preparation; G2/P2.1–P2.3 (pp. 104–106): conduct reviews and address issues. Security test coverage also relates to 3.4, G2/P2.2 (pp. 97–98).'
         }
       ]
     },
     {
       dayNum: 3,
-      dateLabel: '14 NOVEMBER',
+      dateLabel: '27 NOVEMBER',
       shortScope: 'Day 3 · K6 TAMAR',
       scopeHint: 'Day 3 focus: TAMAR Assessment Planning, Evidence Corroboration, Rating, Maturity Level Decision, and Improvement Recommendation (K6).',
       summary: 'On Day 3, K6 TAMAR planning, dual-source evidence corroboration, maturity level decision, and improvement planning were completed.',
@@ -1138,7 +1138,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'approve',
           explanation: 'In TAMAR assessments, documentary evidence alone is insufficient without corroboration through interviews. Once Scanner supplies the interview corroboration matrix, dual-source evidence rules are met and approval is correct.',
-          basis: 'TAMAR Assessment Method (Planning & Evidence): valid assessment evidence must combine work products and independent interviews corroborated across sampled projects.'
+          basis: 'TAMAR R1.3, 2.2.3.5.1 (p. 8), 3.3.1 (p. 13): formal assessments require staff interviews and documents, corroboration across sources, and sufficient sampling.'
         },
         {
           id: 'd3-c2',
@@ -1161,7 +1161,7 @@ const DAYS_I18N = {
               type: 'tracking',
               title: 'TAMAR goal rating table',
               kind: 'TRACKING LIST · 20 NOV',
-              body: '3.1 Test Organization: Fully Achieved (F). 3.2 Test Training: Largely Achieved (L). 3.4 Non-functional: Largely Achieved (L). 3.5 Peer Reviews: Fully Achieved (F). 3.3 Test Lifecycle & Integration Goal 2: PARTIALLY ACHIEVED (P).',
+              body: '3.1 Test Organization: Fully Achieved (F). 3.2 Test Training: Largely Achieved (L). 3.4 Non-functional: Largely Achieved (L). 3.5 Peer Reviews: Fully Achieved (F). 3.3 Test Process and Integration Goal 2: PARTIALLY ACHIEVED (P).',
               foot: 'Critical finding: Area 3.3 contains a Partially Achieved (P) goal'
             },
             {
@@ -1182,7 +1182,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'return',
           explanation: 'Under TAMAR, maturity level decisions never rely on averages: every goal across all process areas in scope must be rated at least Largely Achieved (L) or Fully Achieved (F). Level 3 cannot be granted with a P rating in 3.3.',
-          basis: 'TAMAR Rating & Maturity Level Decision: achieving a maturity level requires all process areas and goals in scope to be rated L (Largely Achieved) or F (Fully Achieved).'
+          basis: 'TAMAR R1.3, 3.4.2.3–3.4.2.4 (p. 14), 3.4.3.4–3.4.3.5 (p. 15), Annex 2 (pp. 28–29): a P goal lowers its process area and level rating; Level 3 needs all in-scope areas at least L, with lower levels also achieved.'
         },
         {
           id: 'd3-c3',
@@ -1198,7 +1198,7 @@ const DAYS_I18N = {
               type: 'meeting',
               title: 'TAMAR finding analysis workshop',
               kind: 'MEETING MINUTES · 22 NOV',
-              body: 'Weak areas 3.3 Test Lifecycle Integration and 3.2 Training Effectiveness were selected. Root causes were analyzed jointly with project leads.',
+              body: 'Weak areas 3.3 Test Process and Integration and 3.2 Training Effectiveness were selected. Root causes were analyzed jointly with project leads.',
               foot: 'Attendees: Process Team · Project Leads'
             },
             {
@@ -1219,7 +1219,7 @@ const DAYS_I18N = {
           },
           finalCorrect: 'approve',
           explanation: 'An improvement recommendation must link to assessment findings and be backed by prioritization, resources/budget, and measurable pilot success criteria. Scanner confirms all three, so approval is right.',
-          basis: 'TAMAR Improvement Recommendation: improvement plans must trace to assessment findings, be prioritized by risk/impact, resourced, and include measurable verification criteria.'
+          basis: 'TAMAR R1.3, 3.5.2.3–3.5.2.7 (p. 16): report scope, objective evidence, rating or findings. Priorities, resources and measurable pilot criteria in the improvement plan come additionally from SENG 440 From Test Process Assessment to Continuous Improvement, pp. 19–21, 24; these are not TAMAR requirements.'
         }
       ]
     }

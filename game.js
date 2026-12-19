@@ -777,6 +777,20 @@ function playStampAnimation(verdict, done) {
     return;
   }
 
+  // Animasyonu karar yazısının görüneceği noktanın tam merkezine yerleştir.
+  markEl.style.visibility = 'hidden';
+  markEl.classList.remove('hidden');
+  animEl.style.visibility = 'hidden';
+  animEl.classList.remove('hidden');
+  const markRect = markEl.getBoundingClientRect();
+  const wrapRect = markEl.parentElement.getBoundingClientRect();
+  animEl.style.left = `${markRect.left + markRect.width / 2 - wrapRect.left - animEl.offsetWidth / 2}px`;
+  animEl.style.top = `${markRect.top + markRect.height / 2 - wrapRect.top - animEl.offsetHeight / 2}px`;
+  animEl.classList.add('hidden');
+  animEl.style.visibility = '';
+  markEl.classList.add('hidden');
+  markEl.style.visibility = '';
+
   let frame = 1;
   animEl.src = 'assets/paper/stamped/1.png';
   animEl.classList.remove('hidden');
@@ -1018,10 +1032,8 @@ function handleDayEndAction() {
     renderCase(false);
     return;
   }
-
-  resetAllGameState();
-  hasActiveSession = true;
-  renderCase(false);
+  gameStarted = false;
+  showQuiz('post');
 }
 
 // =========================================================
@@ -1201,7 +1213,7 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
   });
 });
 
-$('beginGameButton').addEventListener('click', () => {
+function beginSimulation() {
   $('startScreen').classList.add('hidden');
   resetAllGameState();
   gameStarted = true;
@@ -1209,7 +1221,9 @@ $('beginGameButton').addEventListener('click', () => {
   isPaused = false;
   updateStartScreenButtons();
   renderCase(false);
-});
+}
+
+$('beginGameButton').addEventListener('click', () => showQuiz('pre'));
 
 $('continueGameButton').addEventListener('click', () => {
   if (!hasActiveSession) return;

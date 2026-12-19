@@ -43,15 +43,15 @@ Each scenario contains **2 initial cards** (requiring careful check for missing 
 
 | Day | Date | Scenario ID | Visitor | Unit & Topic Coverage | Cards on Desk | Scan Needed? | Correct Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Day 1** | 12 Nov | `d1-c1` | Maya | **K4 · 3.2 Test Training Program** (on-the-job effectiveness, p. 86) | `meeting`, `tracking` | Yes (`evidence`) | **Return** |
-| **Day 1** | 12 Nov | `d1-c2` | Victor | **K5 · 3.5 Peer Reviews** (issue verification & closure, pp. 105–106) | `meeting`, `tracking` | No | **Return** |
-| **Day 1** | 12 Nov | `d1-c3` | Rosa | **K4 · 3.1 Test Organization** (independent reporting & roles) | `meeting`, `tracking`, `evidence` | No | **Approve** |
-| **Day 2** | 13 Nov | `d2-c1` | Jade | **K4 · 3.3 Test Lifecycle and Integration** (consistent SDLC gates) | `meeting`, `tracking`, `evidence` | No | **Return** |
-| **Day 2** | 13 Nov | `d2-c2` | Sam | **K5 · 3.4 Non-functional Testing** (measurable SLA verification) | `meeting`, `tracking` | Yes (`evidence`) | **Approve** |
-| **Day 2** | 13 Nov | `d2-c3` | Otto | **K5 · 3.5 & 3.4 Security Review** (prep/checklists & security coverage) | `meeting`, `evidence` | No | **Return** |
-| **Day 3** | 14 Nov | `d3-c1` | Nina | **K6 · TAMAR Planning & Evidence** (artifact + interview corroboration) | `meeting`, `tracking` | Yes (`evidence`) | **Approve** |
-| **Day 3** | 14 Nov | `d3-c2` | Victor | **K6 · TAMAR Rating & Level Decision** (no level attainment with `P` rating) | `meeting`, `tracking`, `evidence` | No | **Return** |
-| **Day 3** | 14 Nov | `d3-c3` | Theo | **K6 · TAMAR Improvement Recommendation** (priority, budget, pilot criteria) | `meeting`, `tracking` | Yes (`evidence`) | **Approve** |
+| **Day 1** | 25 Nov | `d1-c1` | Maya | **K4 · 3.2 Test Training Program** (on-the-job effectiveness, p. 86) | `meeting`, `tracking` | Yes (`evidence`) | **Return** |
+| **Day 1** | 25 Nov | `d1-c2` | Victor | **K5 · 3.5 Peer Reviews** (issue verification & closure, pp. 105–106) | `meeting`, `tracking` | No | **Return** |
+| **Day 1** | 25 Nov | `d1-c3` | Rosa | **K4 · 3.1 Test Organization** (independent reporting & roles) | `meeting`, `tracking`, `evidence` | No | **Approve** |
+| **Day 2** | 26 Nov | `d2-c1` | Jade | **K4 · 3.3 Test Process and Integration** (consistent SDLC gates) | `meeting`, `tracking`, `evidence` | No | **Return** |
+| **Day 2** | 26 Nov | `d2-c2` | Sam | **K5 · 3.4 Non-functional Testing** (measurable SLA verification) | `meeting`, `tracking` | Yes (`evidence`) | **Approve** |
+| **Day 2** | 26 Nov | `d2-c3` | Otto | **K5 · 3.5 & 3.4 Security Review** (prep/checklists & security coverage) | `meeting`, `evidence` | No | **Return** |
+| **Day 3** | 27 Nov | `d3-c1` | Nina | **K6 · TAMAR Planning & Evidence** (artifact + interview corroboration) | `meeting`, `tracking` | Yes (`evidence`) | **Approve** |
+| **Day 3** | 27 Nov | `d3-c2` | Victor | **K6 · TAMAR Rating & Level Decision** (no level attainment with `P` rating) | `meeting`, `tracking`, `evidence` | No | **Return** |
+| **Day 3** | 27 Nov | `d3-c3` | Theo | **K6 · TAMAR-linked Improvement Recommendation** (priority, budget, pilot criteria from course material) | `meeting`, `tracking` | Yes (`evidence`) | **Approve** |
 
 ### Resource, Scoring & Station Mechanics
 - **Resources (`GAME_CONFIG.resources`):** Each workday refreshes to **100 work time units** and **3 scan credits**. Opening a card (`-3`), requesting Coordinator Clara's hint (`-4`), scanning additional evidence (`1 credit` + `-14` time), and submitting a verdict (`-10`) deduct work time and advance the workday clock (`08:00` → `17:00`).
@@ -145,7 +145,7 @@ http://127.0.0.1:8000/index.html
 ```
 
 ### 6. Production / Build
-No compilation, bundling, or transpile build is required or configured. To host or share the playable application, deploy `index.html`, `style.css`, `i18n.js`, `game.js`, and the `assets/` folder on any static host (or distribute as an offline folder). **Do not redistribute raw asset packs separately.**
+No compilation, bundling, or transpile build is required or configured. To host or share the playable application, deploy `index.html`, `style.css`, `i18n.js`, `game.js`, `quiz.js`, and the `assets/` folder on any static host (or distribute as an offline folder). **Do not redistribute raw asset packs separately.**
 
 *(Optional syntax check for contributors with Node.js installed:)*
 ```bash
@@ -162,13 +162,16 @@ node --check game.js
 ├── index.html                    # Main entry point, Start Screen, Booth/Desk HUD, and all modals
 ├── i18n.js                       # Bilingual dictionaries (UI_TEXT), CARD_TYPES_I18N, and K4–K6 DAYS_I18N data
 ├── game.js                       # GAME_CONFIG, sprite canvas loop, resource/score logic, pause & route UI
+├── quiz.js                       # Eight-item draft pre/post assessment and learning-outcome mapping
 ├── style.css                     # Pixel-art theme, 3-layer booth stacking, 9-slice parchment frames, responsive CSS
 ├── prototype-screenshot.png      # Reference screenshot of the Start Screen
 ├── AGENTS.md                     # Repository workflow & mandatory PROMPTS.md logging rule
 ├── PROMPTS.md                    # Verbatim archive of project prompts and AI summaries
 ├── README.md                     # Technical documentation and setup guide
 ├── docs/
-│   └── YONERGE_OZET.md           # Course requirement summary (K4–K6 scope, TMMi v2.0 rules)
+│   ├── YONERGE_OZET.md           # Course requirement summary (K4–K6 scope, TMMi v2.0 rules)
+│   ├── TASARIM_DOSYASI_TASLAK.md # Draft learning design, alignment, mapping, misconception sections
+│   └── PILOT_KAYIT_SABLONU.md    # Anonymous real-participant pilot recording form
 └── assets/
     ├── characters/               # Visitor sprites (Maya, Victor, Rosa, Jade, Sam, Otto, Nina, Theo) + Clara portrait
     ├── office/                   # Booth furniture, inspection counter, desk tools, card & station icons
@@ -180,7 +183,16 @@ node --check game.js
 
 ## Gameplay and Mechanics
 
-1. **Start Screen & Language Toggle:** Launches paused (`gameStarted = false`) with zero resource drain. Players can select **Türkçe** or **English** before starting. Clicking **Start Game** / **Oyuna Başla** resets runtime state and opens Day 1 (`12 November · 08:00`).
+### Draft Pre/Post Assessment
+Starting a new run opens an eight-question pre-test. After the final workday, the same eight questions form a post-test; the results show both scores, the change, and an answer key. The four draft outcomes and question mappings are in `quiz.js` (`QUIZ_OUTCOMES` and `QUIZ_ITEMS`). The pre-test does not reveal answers before gameplay.
+
+**Academic review required:** These are implementation drafts derived from the in-game cases. Under the project guideline, the team must author/verify the final TMMi/TAMAR mapping, question wording, expert answers, page references, and misconception rationale against the supplied sources. Pilot results still have to be gathered from real learners and documented separately.
+
+The editable design-file draft is in `docs/TASARIM_DOSYASI_TASLAK.md`; the real-participant pilot form is in `docs/PILOT_KAYIT_SABLONU.md`. Neither is a completed submission PDF.
+
+The design draft now contains page-level source pointers for all nine scenarios. TMMi v2.0 process area 3.3 is correctly named **Test Process and Integration**. TAMAR R1.3 governs the assessment method; the final improvement-plan case also draws on the separate SENG 440 continuous-improvement lecture. The source pointers and expert decisions remain subject to team review under the course guideline.
+
+1. **Start Screen & Language Toggle:** Launches paused (`gameStarted = false`) with zero resource drain. Players can select **Türkçe** or **English** before starting. Clicking **Start Game** / **Oyuna Başla** opens the pre-test, then starts Day 1 (`25 November · 08:00`).
 2. **Scenario Initialization (`renderCase`):** Updates booth identity, dialogue, claim, queue counter, and HUD (`dayLabel`, `clockReadable`, `timeBarFill`, `scanCreditsValue`, `scoreValue`), while animating the visitor walking into Booth `04`.
 3. **Inspecting Case Cards (`openDocument`):** Each card tab must be opened before verdict stamps (`Approve`, `Return`) or `Scan Evidence` unlock. Opening any unread card for the first time deducts `3` work time (`openDocTimeCost`). Read tabs display `✓ OKUNDU` (TR) or `✓ READ` (EN).
 4. **Desk Tools:**
@@ -191,7 +203,7 @@ node --check game.js
    - Submitting **Approve** or **Return** spends `10` work time (`decisionTimeCost` once per case), plays the 20-frame stamp animation (`assets/paper/stamped/1..20.png`), evaluates the verdict against `item.needsScan` + `item.finalCorrect`, shows a non-blocking `.score-toast`, and reveals the Feedback Modal.
    - Wrong verdicts let the learner click **Review case again** / **Dosyaya tekrar bak** to re-examine cards before moving on (without awarding score twice), or advance directly.
    - Finalized dossiers animate cleanly (`flyCardTo`) into **Archive** (`approve`) or **Return Tray** (`return`), both inspectable anytime via `#trayOverlay`.
-7. **Day Progression & End-of-Shift (`showDayEndScreen`, `handleDayEndAction`):** Reaching the end of a day's 3 cases—or hitting `0` remaining work time early—opens the Day End summary showing completed dossiers, day score delta, and total score. Proceeding to Day 2 or Day 3 resets work time to `100` and scan credits to `3`; finishing Day 3 offers a full replay.
+7. **Day Progression & End-of-Shift (`showDayEndScreen`, `handleDayEndAction`):** Reaching the end of a day's 3 cases—or hitting `0` remaining work time early—opens the Day End summary showing completed dossiers, day score delta, and total score. Proceeding to Day 2 or Day 3 resets work time to `100` and scan credits to `3`; finishing Day 3 opens the post-test and then offers replay.
 8. **In-Game Menu & Return to Main Menu:** Clicking **`☰ Menü` / `☰ Menu`** (or pressing `Escape` when no sub-overlay is open) opens `#pauseMenuOverlay`, pauses timers and animations, lets the player switch languages in place, or choose **Return to Main Menu**. Returning requires confirmation (`#confirmReturnBox`) warning about unsaved new-game loss; confirming returns to `#startScreen` with **Continue** (`Devam Et`) available so unfinished progress is preserved until **Start New Game** is explicitly chosen.
 9. **Switching Between Turkish & English:** Available at any time from the top-right toggle on the Start Screen or inside the In-Game Menu. Turkish (`'tr'`) is the default for new visitors; switching updates all static labels, active documents, station records, open modals, and notifications immediately without resetting case progress, score, time, or credits, and persists via `localStorage` (`testVeznesi_lang`).
 

@@ -7,9 +7,25 @@
   <link rel="stylesheet" href="style.css">
   <script src="i18n.js" defer></script>
   <script src="game.js" defer></script>
+  <script src="quiz.js" defer></script>
 </head>
 <body>
   <div id="scoreToastLayer" class="score-toast-layer" aria-live="polite"></div>
+
+  <section id="quizOverlay" class="quiz-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="quiz-card">
+      <span id="quizEyebrow" class="eyebrow"></span>
+      <h2 id="quizTitle"></h2>
+      <p id="quizIntro" class="quiz-intro"></p>
+      <div id="quizProgress" class="quiz-progress"></div>
+      <form id="quizForm">
+        <div id="quizQuestions"></div>
+        <p id="quizError" class="quiz-error hidden" role="alert"></p>
+        <button id="quizSubmit" class="primary-button" type="submit"></button>
+      </form>
+      <div id="quizResults" class="hidden"></div>
+    </div>
+  </section>
 
   <!-- Özel Başlangıç Ekranı -->
   <section id="startScreen" class="start-screen" aria-label="Başlangıç ekranı" data-i18n-aria="startAria">
@@ -96,7 +112,7 @@
           <div class="hud-day-copy">
             <div class="hud-day-top">
               <span id="dayLabel" class="hud-day-badge">GÜN 01 / 03</span>
-              <span id="clockReadable" class="hud-clock-text">12 KASIM · 08:00</span>
+              <span id="clockReadable" class="hud-clock-text">25 KASIM · 08:00</span>
             </div>
             <div class="time-bar-row">
               <span class="hud-mini-label" data-i18n="hudTimeLabel">Mesai</span>

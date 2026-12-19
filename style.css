@@ -29,6 +29,38 @@ button:focus-visible, textarea:focus-visible {
 
 .hidden { display: none !important; }
 
+.quiz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  display: grid;
+  place-items: start center;
+  padding: 28px 14px;
+  background: #101718ed;
+}
+.quiz-card {
+  width: min(760px, 100%);
+  padding: clamp(20px, 4vw, 36px);
+  border: 2px solid #bd9965;
+  background: #e8dcc1;
+  color: #26302d;
+  box-shadow: 8px 8px 0 #080d0e;
+}
+.quiz-card h2 { margin: 8px 0; font-size: clamp(24px, 4vw, 34px); }
+.quiz-intro { line-height: 1.5; }
+.quiz-progress { border-block: 1px solid #a99a7b; padding: 10px 0; font-size: 12px; font-weight: bold; }
+.quiz-question { border: 1px solid #a99a7b; margin: 16px 0; padding: 14px; }
+.quiz-question legend { font-weight: bold; line-height: 1.5; padding: 0 4px; }
+.quiz-question small { display: block; margin: 4px 0 10px; color: #555e53; line-height: 1.4; }
+.quiz-question label { display: flex; align-items: flex-start; gap: 9px; padding: 8px; cursor: pointer; line-height: 1.4; }
+.quiz-question label:hover, .quiz-question label:has(input:checked) { background: #d4c5a7; }
+.quiz-question input { flex: none; margin-top: 3px; accent-color: #325c48; }
+.quiz-error { color: #9c2f27; font-weight: bold; }
+.quiz-card .primary-button { margin-top: 12px; }
+.quiz-key-row { border-bottom: 1px solid #b2a384; padding: 8px 0; line-height: 1.4; }
+.quiz-draft-note { background: #d7c6a3; padding: 12px; font-size: 12px; line-height: 1.5; }
+
 /* =========================================================
    Ince ve Dikkat Dagitmayan Puan Bildirimi (Toast)
    ========================================================= */
@@ -736,11 +768,8 @@ html[lang="en"] .doc-tab.read .doc-tab-copy:after {
 
 .stamp-anim {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 140px;
-  height: 140px;
-  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
   image-rendering: pixelated;
   pointer-events: none;
   z-index: 4;

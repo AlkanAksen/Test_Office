@@ -12,7 +12,7 @@ Bu belge, ekteki SENG 440 proje yönergesi ve sunum/değerlendirme kılavuzunun 
   - **K1:** Policy and institutionalization (2.1, 2.6)
   - **K2:** Planning and monitoring (2.2, 2.3)
   - **K3:** Design, execution and environment (2.4, 2.5)
-  - **K4:** Organization and test process infrastructure (Level 3: Test Organization, Test Training Program, Test Lifecycle and Integration)
+  - **K4:** Organization and test process infrastructure (Level 3: Test Organization, Test Training Program, Test Process and Integration)
   - **K5:** Reviews and non-functional testing (Level 3: Peer Reviews, Non-functional Testing)
   - **K6:** Assessment and improvement (TAMAR: planlama, kanıt, derecelendirme, olgunluk seviyesi kararı ve iyileştirme önerisi)
 - Seçilen her üniteden **en az 2 hedef** bir görevle derinlemesine işlenir. K6 içeren ekipler, Rotaşa zaten bu formatta olduğu için yalnızca dallanan simülasyon (branching simulation) dışında bir format/mekanik de kullanmalıdır. Seviye 4 ve 5 kapsam dışıdır.

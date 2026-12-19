@@ -1422,3 +1422,41 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
   >
   > The README must reflect the final implementation, not the planned implementation.
 - **AI Özeti:** [README.md](README.md) mevcut depo gerçekliğine (kurulum/paket yöneticisi/arka uç gerektirmeyen `index.html`, `i18n.js`, `game.js`, `style.css` ve `assets/` mimarisine) uygun biçimde kapsamlı İngilizce teknik dokümantasyon, kurulum/çalıştırma rehberi, K4–K6 senaryo matrisi, geliştirici özelleştirme örnekleri ve sorun giderme kılavuzuyla yenilendi; belgelenen tüm yollar ve komutlar doğrulandı.
+
+## 2026-12-17
+- **Kullanıcı promptu (aynen):** [https://github.com/hmelihalan/440](https://github.com/hmelihalan/440) şu gitte değişiklik yapıldı pulla bakalım sonra çalıştır
+- **Araç/model:** Codex; PowerShell/Git ve Node syntax check.
+- **AI Özeti:** GitHub `main` dalındaki son değişiklikler fast-forward ile yerel projeye çekildi; JavaScript sözdizimi kontrol edildi ve uygulamanın çalıştırılması denendi.
+
+- **Kullanıcı promptu (aynen):** tamam şimdi bi yeni değişiklikleri incele bi eksik var mı bak ona göre bir şeyler ekleyelim
+- **Tarih / araç/model:** 2026-12-17; Codex (GPT-6), Git/PowerShell, Node syntax check, Playwright becerisi yönergeleri.
+- **AI Özeti:** V3 kodu, senaryo verileri ve yönerge özeti incelendi; oyun kapsamı ile teslim gereksinimleri karşılaştırılarak eksikler ve öncelikler belirlendi.
+
+- **Kullanıcı promptu (aynen):** şimdi damgayı ortaya basıyo onu sağ altına bassın sayfanın
+- **Tarih / araç/model:** 2026-12-17; Codex (GPT-6), PowerShell ve apply_patch.
+- **AI Özeti:** Belge üzerindeki damga animasyonu merkezden sağ alt köşeye taşındı; son damga izi aynı bölgede bırakıldı.
+
+- **Kullanıcı promptu (aynen):** tam return yazısı falan çıkıyor ya oraya bassın
+- **Tarih / araç/model:** 2026-12-17; Codex (GPT-6), PowerShell ve apply_patch.
+- **AI Özeti:** Damga animasyonunun merkezi, karar sonrası görünen onay/iade yazısının gerçek ekran konumundan hesaplanarak aynı noktaya hizalandı.
+
+- **Kullanıcı promptu (aynen):** 1. **Ön/son test yok:** Kazanımlara bağlı, cevap anahtarlı en az 8 soru gerekiyor. şundan başla yönergeleri unutma attığım kaynaklardaki
+- **Tarih / araç/model:** 2026-12-17; Codex (GPT-6), PowerShell, apply_patch, PDF becerisi ve yönerge özeti.
+- **AI Özeti:** Oyuna sekiz soruluk taslak ön/son test, dört kazanım eşleştirmesi, skor karşılaştırması ve cevap anahtarı eklendi. Ders yönergesi uyarınca içerik ve anahtarın ekipçe kaynaklardan doğrulanması gerektiği README'de belirtildi.
+
+- **Kullanıcı promptu (aynen):** 2. **Tasarım ve eşleştirme belgeleri yok:** 3–5 ölçülebilir öğrenme kazanımı, alignment table, kavram yanılgıları tablosu ve pilot kayıtları hazırlanmalı.
+- **Tarih / araç/model:** 2026-12-19 (Europe/Istanbul); Codex (GPT-6), PowerShell, apply_patch, yönerge özeti ve mevcut oyun/soru verileri.
+- **AI Özeti:** Dört taslak öğrenme kazanımı ve alignment table, TMMi/TAMAR eşleştirme envanteri, kavram yanılgıları alanları ve anonim gerçek pilot şablonu oluşturuldu. Ekipçe doğrulanması gereken içerik ile henüz toplanmamış pilot verileri açıkça işaretlendi; quiz kazanım kodları dersin K ünite kodlarıyla karışmaması için O1–O4 yapıldı.
+
+- **Kullanıcı promptu (aynen):** 3. **Kaynak eşleştirmesi eksik:** İlk iki dosyada sayfa/pratik referansı var; diğer K4–K5 dosyaları ve K6 için dayanaklar aynı ayrıntıda değil. Senaryo içeriklerini ve uzman cevaplarını ekipçe kaynaklardan doğrulamamız önemli.
+- **Tarih / araç/model:** 2026-12-19 (Europe/Istanbul); Codex (GPT-6), PowerShell, apply_patch, pypdf ile kullanıcı kaynak PDF'leri.
+- **AI Özeti:** Dokuz vakanın TMMi v2.0/TAMAR/ders slaydı kaynak işaretçileri sayfa ve pratik düzeyinde denetlendi; geri bildirim dayanakları iki dilde güncellendi. 3.3 resmi adı düzeltildi, oyun günleri belge tarihlerinden sonraya alındı ve TAMAR zorunluluğu ile dersin iyileştirme önerisi ayrıldı. Nihai eşleştirme/uzman cevabı için ekip onayı tasarım tablosunda açık bırakıldı.
+
+- **Kullanıcı promptu (aynen):** 4. **Teslim paketi henüz yok:** Kullanım kılavuzu, tasarım PDF’i, beyan PDF’i ve en fazla 5 dakikalık demo hazırlanmalı.
+- **Kullanıcı yanıtları (aynen):** co8 g15 / Hayri Melih ALAN, Aksen ALKAN
+- **Tarih / araç/model:** 2026-12-19 (Europe/Istanbul); Codex (GPT-6), PowerShell, apply_patch, ReportLab/pypdf/Poppler, Chrome ekran yakalama, Windows Speech ve FFmpeg.
+- **AI Özeti:** CO8_G15 için kaynak ZIP, ekran görüntülü kullanım kılavuzu PDF taslağı, tasarım PDF taslağı, beyan PDF taslağı ve 1:35 sesli demo önizlemesi üretildi. Ekip katkı görevleri, kaynak/uzman onayı, gerçek pilot ve nihai ekip anlatımlı ekran kaydı eksik olarak açıkça işaretlendi.
+
+- **Kullanıcı promptu (aynen):** tamma pushlasana bunu
+- **Tarih / araç/model:** 2026-12-19 (Europe/Istanbul); Codex (GPT-6), PowerShell ve Git.
+- **AI Özeti:** Hazırlanan oyun, belge taslakları ve CO8_G15 teslim önizleme dosyaları gözden geçirilip commit edilerek GitHub `main` dalına gönderildi; geçici/çift üretilmiş PDF ve video kopyaları Git dışında tutuldu.
