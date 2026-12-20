@@ -1233,7 +1233,7 @@ $('beginGameButton').addEventListener('click', () => {
   clearPilotAssessment();
   beginSimulation();
 });
-$('pilotTestButton').addEventListener('click', startPilotAssessment);
+$('pilotTestButton').addEventListener('click', () => startPilotAssessment());
 
 $('continueGameButton').addEventListener('click', () => {
   if (!hasActiveSession) return;

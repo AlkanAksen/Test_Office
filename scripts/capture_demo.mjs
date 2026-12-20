@@ -57,24 +57,43 @@ async function shot(name) {
   writeFileSync(resolve(out, `${name}.png`), Buffer.from(data, 'base64'));
   console.log(name);
 }
+async function waitForGameReady() {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    if (await js("document.readyState === 'complete' && !window.__captureOld && typeof startPilotAssessment === 'function' && typeof beginSimulation === 'function'")) return;
+    await sleep(100);
+  }
+  throw new Error('Game scripts did not initialize');
+}
 try {
   await cdp('Page.enable');
   await cdp('Runtime.enable');
+  await js("window.__captureOld = true");
   await cdp('Page.navigate', { url: pathToFileURL(resolve(root, 'index.html')).href });
-  await sleep(1000);
-  if (demoEnglish) await js("changeLanguage('en')");
+  await waitForGameReady();
+  await js(`changeLanguage('${demoEnglish ? 'en' : 'tr'}')`);
   await shot('01-start');
   await js("document.getElementById('beginGameButton').click()");
   if (!await js("document.getElementById('quizOverlay').classList.contains('hidden') && document.getElementById('startScreen').classList.contains('hidden')")) {
     throw new Error('Start Game did not open the game directly');
   }
+  await sleep(1100);
+  if (!await js("personState.phase === 'idle' && sprites['Maya:idle'].naturalWidth > 0")) {
+    throw new Error('Character animation did not advance and load its sprite');
+  }
+  await js("window.__captureOld = true");
   await cdp('Page.navigate', { url: pathToFileURL(resolve(root, 'index.html')).href });
-  await sleep(650);
-  if (demoEnglish) await js("changeLanguage('en')");
+  await waitForGameReady();
+  await js(`changeLanguage('${demoEnglish ? 'en' : 'tr'}')`);
   await js("document.getElementById('pilotTestButton').click()");
+  if (!await js("!document.getElementById('quizOverlay').classList.contains('hidden') && document.querySelectorAll('#quizQuestions fieldset').length === 8")) {
+    throw new Error(`Pilot button did not open the eight-question pre-test: ${JSON.stringify(await js("({pilotAssessmentActive, quizMode, overlayClass: document.getElementById('quizOverlay').className, fieldsets: document.querySelectorAll('#quizQuestions fieldset').length})"))}`);
+  }
   await shot('02-pretest');
   await js("document.querySelectorAll('#quizQuestions fieldset').forEach((f,i)=>f.querySelectorAll('input')[QUIZ_ITEMS[i].answer].checked=true);document.getElementById('quizForm').requestSubmit()");
   await sleep(700);
+  if (!await js("document.getElementById('quizOverlay').classList.contains('hidden') && document.getElementById('startScreen').classList.contains('hidden')")) {
+    throw new Error('Pre-test did not start the game');
+  }
   await shot('03-booth');
   await js("document.querySelectorAll('#documentList button').forEach(b=>b.click())");
   await shot('04-documents');

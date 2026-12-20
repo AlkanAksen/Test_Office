@@ -1476,3 +1476,15 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
 - **Kullanıcı promptu (aynen):** live demo nasıl olmamlı bu arada seslendirmemiz gerektiği yazıyor mu
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell ve pypdf ile iki ders yönergesi.
 - **AI Özeti:** Ana proje yönergesindeki 15 dakikalık canlı gönüllü akışı ile Showcase yönergesindeki 10 dakikalık tasarım sayfası + kayıtlı video sunumunun farkı tespit edildi. Demo videosu için sesli anlatımın açıkça istendiği, ancak ekip üyelerinin kendi sesinin şart koşulmadığı doğrulandı; çekim planı ve teslim durumu düzeltildi.
+
+- **Kullanıcı promptu (aynen):** redeploylasan bi oyunu
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git, GitHub CLI ve web.
+- **AI Özeti:** Yayın yapılandırması ve GitHub Pages adresi kontrol edildi; repoda otomatik dağıtım ayarı görülmedi. Kullanıcının sonraki açıklamasıyla hedefin yerel açılış olduğu netleşti.
+
+- **Kullanıcı promptu (aynen):** canlı yayın değil local'e al bakayım ben
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell ve computer-use.
+- **AI Özeti:** Güncel `index.html` dosyası kullanıcının Chrome penceresinde yerel `file://` adresiyle açıldı; başlık ve başlangıç düğmeleri görünür durumda doğrulandı.
+
+- **Kullanıcı promptu (aynen):** animasyonlar bozuldu ön son testli pilot kısmı çalışmıyor kırdın her şeyi
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, apply_patch, Chrome CDP, ReportLab ve FFmpeg.
+- **AI Özeti:** `game.js` dosyasındaki pilot olay bağlayıcısının `quiz.js` yüklenmeden fonksiyon referansına erişerek başlangıç kodunu durdurduğu tespit edildi ve düzeltildi. Normal/pilot akışları ile sprite animasyonunun ilerlemesi Chrome'da doğrulandı; hatalı demo yakalama kontrolü ve teslim önizlemeleri güncellendi.
