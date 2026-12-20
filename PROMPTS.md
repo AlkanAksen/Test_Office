@@ -1492,3 +1492,7 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
 - **Kullanıcı promptu (aynen):** tamam son halini pushla
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve apply_patch.
 - **AI Özeti:** Yerel `main` ve `origin/main` eşitliği ile temiz çalışma ağacı doğrulandı. Bu prompt kaydı commit edilerek son durum GitHub'a gönderildi.
+
+- **Kullanıcı promptu (aynen):** yeni igt linkimiz bu [https://github.com/AlkanAksen/Test_Office](https://github.com/AlkanAksen/Test_Office)
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve web.
+- **AI Özeti:** Yeni GitHub deposundaki bağımsız `main` geçmişi ve eski oyun kopyası kontrol edildi. Güncel proje sürümü, yeni deponun geçmişi korunarak taşındı; eski depo yedek uzak adres olarak tutuldu.
