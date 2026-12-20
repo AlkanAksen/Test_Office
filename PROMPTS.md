@@ -1496,3 +1496,7 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
 - **Kullanıcı promptu (aynen):** yeni igt linkimiz bu [https://github.com/AlkanAksen/Test_Office](https://github.com/AlkanAksen/Test_Office)
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve web.
 - **AI Özeti:** Yeni GitHub deposundaki bağımsız `main` geçmişi ve eski oyun kopyası kontrol edildi. Güncel proje sürümü, yeni deponun geçmişi korunarak taşındı; eski depo yedek uzak adres olarak tutuldu.
+
+- **Kullanıcı promptu (aynen):** tamam şimdi repoda oyunun çalışabileceği ve yönerge dosyaları harici dosyalar var mı
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve rg.
+- **AI Özeti:** İzlenen depo dosyaları sayıldı ve çalışma zamanında kullanılan beş web dosyası ile `assets/` ayrıldı. Ham `all-assets/`, Chrome profili `.browser-test/`, geliştirme betikleri, teslim taslakları ve ek referans görselleri belirlendi.
