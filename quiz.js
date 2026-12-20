@@ -45,6 +45,21 @@ const QUIZ_ITEMS = [
 let quizMode = null;
 let preAnswers = null;
 let postAnswers = null;
+let pilotAssessmentActive = false;
+
+function startPilotAssessment() {
+  preAnswers = null;
+  postAnswers = null;
+  pilotAssessmentActive = true;
+  showQuiz('pre');
+}
+
+function clearPilotAssessment() {
+  quizMode = null;
+  preAnswers = null;
+  postAnswers = null;
+  pilotAssessmentActive = false;
+}
 
 function quizText(tr, en) { return getLang() === 'en' ? en : tr; }
 
@@ -141,7 +156,7 @@ document.getElementById('quizForm').addEventListener('submit', event => {
   replay.type = 'button'; replay.className = 'primary-button';
   replay.textContent = quizText('Yeniden oyna', 'Play again');
   replay.addEventListener('click', () => {
-    quizMode = null; preAnswers = null; postAnswers = null;
+    clearPilotAssessment();
     document.getElementById('quizOverlay').classList.add('hidden');
     resetAllGameState();
     hasActiveSession = false;

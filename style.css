@@ -237,6 +237,7 @@ button:focus-visible, textarea:focus-visible {
   flex-wrap: wrap;
 }
 .start-continue { min-height: 44px; padding: 10px 16px; }
+.start-pilot { min-height: 44px; padding: 10px 16px; }
 .start-cta { font-size: 14px; padding: 14px 22px; }
 
 .menu-hud-button {

@@ -8,7 +8,7 @@
 
 ### 1. Açılış
 
-Material ZIP dosyasını çıkarın. `index.html` dosyasını Chrome, Edge veya Firefox ile açın. Kurulum, hesap ya da internet gerekmez. Başlangıç ekranında Türkçe/English seçilebilir. Ön testte sekiz sorunun tamamını yanıtlayın; doğru cevaplar oyun öncesinde gösterilmez.
+Material ZIP dosyasını çıkarın. `index.html` dosyasını Chrome, Edge veya Firefox ile açın. Kurulum, hesap ya da internet gerekmez. Başlangıç ekranında Türkçe/English seçilebilir. **Oyuna Başla** doğrudan oyunu açar. Eğitmen/pilot uygulaması için **Ön/son testli pilot** seçeneğini kullanın; bu modda önce sekiz soruluk ön test açılır ve cevaplar oyun öncesinde gösterilmez.
 
 **Ekran görüntüsü 1: Başlangıç**
 
@@ -34,7 +34,7 @@ Kanıt gerçekten eksikse Tarayıcı'yı kullanın. Her gün üç tarama kredisi
 
 ### 4. Gün sonu ve son test
 
-Gün sonu ekranında puan ve tamamlanan dosyaları görün. Sonraki gün mesai ve tarama kredileri yenilenir. Üçüncü gün bitince aynı sekiz soruluk son testi yanıtlayın. Sonuç ekranında ön/son doğru sayısı, değişim ve cevap anahtarı görünür.
+Gün sonu ekranında puan ve tamamlanan dosyaları görün. Sonraki gün mesai ve tarama kredileri yenilenir. Normal oyunda üçüncü günün ardından tekrar oynanır. **Ön/son testli pilot** modunda üçüncü gün bitince aynı sekiz soruluk son test açılır; sonuç ekranında ön/son doğru sayısı, değişim ve cevap anahtarı görünür.
 
 **Ekran görüntüsü 4: Son test sonucu**
 

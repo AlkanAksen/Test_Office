@@ -5,7 +5,7 @@
 | Süre | Ekran hareketi | Anlatılacak nokta |
 |---|---|---|
 | 0:00–0:30 | ZIP içinden `index.html` aç; ana ekran | Kurulumsuz tek kişilik oyun, K4–K6 kapsamı ve kurgusal KıyıPay vakası. |
-| 0:30–1:00 | Ön testten 1–2 soru göster; kayıtta hızlı geç | Sekiz soru, O1–O4 kazanım eşleştirmesi. Kaydı hızlandırabilirsiniz; gerçek pilot süresini hızlandırılmış demo süresiyle karıştırmayın. |
+| 0:30–1:00 | Ayrı **Ön/son testli pilot** düğmesini ve ön testten 1–2 soruyu göster; kayıtta hızlı geç | Normal oyun doğrudan başlar. Pilot modunda sekiz soru, O1–O4 kazanım eşleştirmesi vardır. Kaydı hızlandırabilirsiniz; gerçek pilot süresini hızlandırılmış demo süresiyle karıştırmayın. |
 | 1:00–2:05 | d1-c1 iki kartı oku, tarayıcı kullan, İade damgası | İddia–kanıt karşılaştırması; eksik kanıt ile çelişki farkı; açıklamalı geri bildirimde TMMi 3.2 s. 86. |
 | 2:05–2:50 | d1-c2 kartları ve doğrudan İade | Gereksiz taramadan kaçınma; açık/doğrulanmamış sorun; TMMi 3.5 s. 105–106. |
 | 2:50–3:35 | Rota haritası ve Gün 2'den yük testi kesiti | K5 non-functional testte hedef SLA ile gerçek koşum sonucunun ayrı kanıtlar olması. |

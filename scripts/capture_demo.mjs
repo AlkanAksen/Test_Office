@@ -65,6 +65,13 @@ try {
   if (demoEnglish) await js("changeLanguage('en')");
   await shot('01-start');
   await js("document.getElementById('beginGameButton').click()");
+  if (!await js("document.getElementById('quizOverlay').classList.contains('hidden') && document.getElementById('startScreen').classList.contains('hidden')")) {
+    throw new Error('Start Game did not open the game directly');
+  }
+  await cdp('Page.navigate', { url: pathToFileURL(resolve(root, 'index.html')).href });
+  await sleep(650);
+  if (demoEnglish) await js("changeLanguage('en')");
+  await js("document.getElementById('pilotTestButton').click()");
   await shot('02-pretest');
   await js("document.querySelectorAll('#quizQuestions fieldset').forEach((f,i)=>f.querySelectorAll('input')[QUIZ_ITEMS[i].answer].checked=true);document.getElementById('quizForm').requestSubmit()");
   await sleep(700);

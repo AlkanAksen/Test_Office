@@ -29,6 +29,7 @@ const UI_TEXT = {
     startBeginBtn: 'Oyuna Başla',
     startNewBtn: 'Yeni Oyun',
     startContinueBtn: 'Devam Et',
+    startPilotBtn: 'Ön/son testli pilot',
 
     // Üst bar & HUD
     brandTitle: 'TEST VEZNESİ',
@@ -234,6 +235,7 @@ const UI_TEXT = {
     startBeginBtn: 'Start Game',
     startNewBtn: 'Start New Game',
     startContinueBtn: 'Continue',
+    startPilotBtn: 'Pilot with pre/post-test',
 
     // Topbar & HUD
     brandTitle: 'TEST BOOTH',

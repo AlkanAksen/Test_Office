@@ -1460,3 +1460,15 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
 - **Kullanıcı promptu (aynen):** tamma pushlasana bunu
 - **Tarih / araç/model:** 2026-12-19 (Europe/Istanbul); Codex (GPT-6), PowerShell ve Git.
 - **AI Özeti:** Hazırlanan oyun, belge taslakları ve CO8_G15 teslim önizleme dosyaları gözden geçirilip commit edilerek GitHub `main` dalına gönderildi; geçici/çift üretilmiş PDF ve video kopyaları Git dışında tutuldu.
+
+- **Kullanıcı promptu (aynen):** siteyi açsana bi de ilkteki testi niye koyduk
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Chrome ve computer-use.
+- **AI Özeti:** Yerel `index.html` Chrome'da açıldı ve görünen sekme doğrulandı. Ön testin yönergedeki sekiz soruluk ön/son ölçme ve öğrenme değişimini karşılaştırma amacı kullanıcıya açıklandı.
+
+- **Kullanıcı promptu (aynen):** bunu ekleyin diye nerede geçiyo
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell ve pypdf ile kullanıcı proje PDF'i.
+- **AI Özeti:** Proje yönergesinin 6. sayfasındaki MR8 ölçme şartı ve 8. sayfasındaki tasarım dosyası içeriği bulundu; ön/son test zorunluluğu ile oyun girişinde testi zorunlu kılma tasarım tercihi ayrıştırıldı.
+
+- **Kullanıcı promptu (aynen):** bu ama zaten bunu söyle yaptık kısmı değil mi zaten pre post test mantıksız geliyor o zaman
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Chrome ekran yakalama, ReportLab ve FFmpeg.
+- **AI Özeti:** Oyunun normal başlangıcı doğrudan vezneye geçirildi; yönergede ayrıca istenen ön/son ölçme, isteğe bağlı pilot akışına alındı. Tarayıcı akışları doğrulanıp kılavuz, PDF/ZIP teslim taslakları ve demo önizlemesi güncellendi.

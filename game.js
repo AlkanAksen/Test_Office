@@ -1032,8 +1032,14 @@ function handleDayEndAction() {
     renderCase(false);
     return;
   }
-  gameStarted = false;
-  showQuiz('post');
+  if (pilotAssessmentActive) {
+    gameStarted = false;
+    showQuiz('post');
+  } else {
+    resetAllGameState();
+    hasActiveSession = true;
+    renderCase(false);
+  }
 }
 
 // =========================================================
@@ -1223,7 +1229,11 @@ function beginSimulation() {
   renderCase(false);
 }
 
-$('beginGameButton').addEventListener('click', () => showQuiz('pre'));
+$('beginGameButton').addEventListener('click', () => {
+  clearPilotAssessment();
+  beginSimulation();
+});
+$('pilotTestButton').addEventListener('click', startPilotAssessment);
 
 $('continueGameButton').addEventListener('click', () => {
   if (!hasActiveSession) return;
