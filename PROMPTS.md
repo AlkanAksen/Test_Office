@@ -1488,3 +1488,7 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
 - **Kullanıcı promptu (aynen):** animasyonlar bozuldu ön son testli pilot kısmı çalışmıyor kırdın her şeyi
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, apply_patch, Chrome CDP, ReportLab ve FFmpeg.
 - **AI Özeti:** `game.js` dosyasındaki pilot olay bağlayıcısının `quiz.js` yüklenmeden fonksiyon referansına erişerek başlangıç kodunu durdurduğu tespit edildi ve düzeltildi. Normal/pilot akışları ile sprite animasyonunun ilerlemesi Chrome'da doğrulandı; hatalı demo yakalama kontrolü ve teslim önizlemeleri güncellendi.
+
+- **Kullanıcı promptu (aynen):** tamam son halini pushla
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve apply_patch.
+- **AI Özeti:** Yerel `main` ve `origin/main` eşitliği ile temiz çalışma ağacı doğrulandı. Bu prompt kaydı commit edilerek son durum GitHub'a gönderildi.
