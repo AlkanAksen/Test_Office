@@ -1,4 +1,4 @@
-# Test Veznesi — 5 dakikalık demo çekim planı
+# Test Office — 5 dakikalık demo çekim planı
 
 **Durum:** Anlatımlı gerçek ekran kaydı hazırlanacak. Bu dosya video yerine geçmez. Hedef süre 4:30; üst sınır 5:00. Proje yönergesi s. 8 anlatımlı ekran kaydını açıkça ister; anlatımın mutlaka ekip üyelerinin kendi sesiyle yapılmasını söylemez.
 

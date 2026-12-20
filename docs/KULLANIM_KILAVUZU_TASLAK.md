@@ -1,4 +1,4 @@
-# Test Veznesi — kullanım kılavuzu (taslak)
+# Test Office — kullanım kılavuzu (taslak)
 
 **Durum:** Gerçek oyun ekran görüntüleri eklendi; kaynak/uzman cevabı ve pilot onayı bekleniyor. Bu kılavuzun PDF çıktısı da aynı nedenle taslaktır.
 
@@ -12,7 +12,7 @@ Material ZIP dosyasını çıkarın. `index.html` dosyasını Chrome, Edge veya 
 
 **Ekran görüntüsü 1: Başlangıç**
 
-![Test Veznesi başlangıç ekranı](screenshots/start.png)
+![Test Office başlangıç ekranı](screenshots/start.png)
 
 ### 2. Her dosyayı inceleme
 
@@ -24,7 +24,7 @@ Her gün üç çalışan sırayla gelir. İddiayı okuyun. Masadaki 2–3 belge 
 
 ### 3. Ek kanıt ve karar
 
-Kanıt gerçekten eksikse Tarayıcı'yı kullanın. Her gün üç tarama kredisi vardır; bir tarama 14 mesai birimi harcar. Gereksiz tarama puan kaybettirir. Koordinatörü aramak ipucu verir ve ilk kullanımda 4 mesai birimi harcar. İnceleme notu yazabilirsiniz. Karar için **Uygun** veya **İade** damgasını seçin. Her karar 10 mesai birimi harcar; açıklamalı geri bildirim açılır. Yanlış kararda dosyaya yeniden bakabilirsiniz.
+Kanıt gerçekten eksikse karar alanındaki **Ek Kanıt Tara** düğmesini kullanın. Her gün üç tarama kredisi vardır; bir tarama 14 mesai birimi harcar. Gereksiz tarama puan kaybettirir. Koordinatörü aramak ipucu verir ve ilk kullanımda 4 mesai birimi harcar. İnceleme notu yazabilirsiniz. Karar için **Uygun** veya **İade** damgasını seçin. Her karar 10 mesai birimi harcar; açıklamalı geri bildirim açılır. Yanlış kararda dosyaya yeniden bakabilirsiniz.
 
 **Ekran görüntüsü 3: Ek kanıt taraması ve karar geri bildirimi**
 

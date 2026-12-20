@@ -462,9 +462,6 @@ function updateHUD() {
   $('scoreValue').textContent = `${totalScore} ${t('pointsUnit')}`;
   $('archiveSubLabel').innerHTML = t('archiveSubHtml', { count: archiveRecords.length });
   $('returnSubLabel').innerHTML = t('returnSubHtml', { count: returnRecords.length });
-  $('scannerStatusText').textContent = scanCredits > 0
-    ? t('scannerReady', { count: scanCredits })
-    : t('scannerOut');
 
   const dayCases = d.cases;
   const doneCount = dayCases.filter(c => caseState[c.id].completed).length;
@@ -582,7 +579,7 @@ function renderCase(skipWalk = false) {
   $('stampResult').className = 'stamp-result hidden';
   $('stampAnim').classList.add('hidden');
   $('trayArchive').classList.remove('active');
-  $('trayScanner').classList.remove('active');
+  $('scanButton').classList.remove('active');
   $('trayReturn').classList.remove('active');
   $('documentViewer').classList.remove('has-doc');
 
@@ -727,10 +724,10 @@ function scanCurrentCase() {
 
   scanCredits -= 1;
   consumeTime(GAME_CONFIG.resources.scanTimeCost);
-  $('trayScanner').classList.add('active');
+  $('scanButton').classList.add('active');
   setDispatchStatus('dispatchScanning');
 
-  flyCardTo($('documentViewer'), $('trayScanner'), t('flyScanLabel'), () => {
+  flyCardTo($('documentViewer'), $('scanButton'), t('flyScanLabel'), () => {
     setTimeout(() => {
       st.scanned = true;
       if (!st.scanScored) {
@@ -749,7 +746,7 @@ function scanCurrentCase() {
       renderCardTabs(cards);
       renderOpenedCardContent(cards[newIdx], newIdx);
 
-      $('trayScanner').classList.remove('active');
+      $('scanButton').classList.remove('active');
       setDispatchStatus('dispatchScanned', { title: cards[newIdx].title });
       isAnimatingAction = false;
       updateHUD();
@@ -1263,7 +1260,6 @@ $('confirmReturnYes').addEventListener('click', () => {
 $('approveButton').addEventListener('click', () => submit('approve'));
 $('returnButton').addEventListener('click', () => submit('return'));
 $('scanButton').addEventListener('click', scanCurrentCase);
-$('trayScanner').addEventListener('click', scanCurrentCase);
 
 $('trayArchive').addEventListener('click', () => openTrayModal('archive'));
 $('trayReturn').addEventListener('click', () => openTrayModal('return'));

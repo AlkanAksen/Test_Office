@@ -1,4 +1,4 @@
-# Test Veznesi — tasarım dosyası çalışma taslağı
+# Test Office — tasarım dosyası çalışma taslağı
 
 **Co-group / takım:** CO8_G15
 

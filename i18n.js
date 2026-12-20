@@ -2,7 +2,7 @@ const LANG_STORAGE_KEY = 'testVeznesi_lang';
 
 const UI_TEXT = {
   tr: {
-    pageTitle: 'Test Veznesi — TMMi Süreç İnceleme',
+    pageTitle: 'Test Office — TMMi Süreç İnceleme',
     langLabel: 'Dil',
     langTr: 'Türkçe',
     langEn: 'English',
@@ -10,7 +10,7 @@ const UI_TEXT = {
     // Başlangıç ekranı
     startAria: 'Başlangıç ekranı',
     startEyebrow: 'KIYIPAY FİNANSAL TEKNOLOJİLER A.Ş. · SÜREÇ VEZNESİ',
-    startTitle: 'TEST VEZNESİ',
+    startTitle: 'TEST OFFICE',
     startSub: 'TMMi v2.0 (K4 · K5) ve TAMAR (K6) Etkileşimli Öğrenme Simülasyonu',
     startDescHtml:
       'Test süreç inceleme masasının başındasın. Üç iş günü boyunca farklı ekiplerden gelen çalışanların iddialarını ' +
@@ -20,8 +20,8 @@ const UI_TEXT = {
     mech1Desc: '2 veya 3 karttaki kanıtları karşılaştır, eksik bilgiyi fark et.',
     mech2Title: 'Kaynak Yönetimi',
     mech2Desc: 'Her gün 100 mesai süresi ve 3 tarama kredisiyle dengeli karar ver.',
-    mech3Title: 'Arşiv · Tarayıcı · İade',
-    mech3Desc: "Uygun dosyaları Arşiv'e, eksik kanıtları Tarayıcı'ya, sorunluları İade'ye yolla.",
+    mech3Title: 'Ek Kanıt · Arşiv · İade',
+    mech3Desc: "Eksik kanıtı tara; uygun dosyaları Arşiv'e, sorunluları İade Tepsisi'ne gönder.",
     mech4Title: 'Kanıt Temelli Puan',
     mech4Desc: 'Doğru karar ve yerinde tarama puan kazandırır; gereksiz tarama puan düşürür.',
     startMetaHtml: 'Kaynak tüketimi <b>Oyuna Başla</b> dedikten sonra başlar.',
@@ -32,7 +32,7 @@ const UI_TEXT = {
     startPilotBtn: 'Ön/son testli pilot',
 
     // Üst bar & HUD
-    brandTitle: 'TEST VEZNESİ',
+    brandTitle: 'TEST OFFICE',
     brandSub: 'TMMi v2.0 & TAMAR İnceleme Masası',
     hudAria: 'Kaynak, zaman ve puan göstergeleri',
     dayCycleAlt: 'Günün saati',
@@ -45,8 +45,6 @@ const UI_TEXT = {
     pointsUnit: 'Puan',
     scoreToastSuffix: '{sign}{delta} Puan',
     scoreToastWithDetail: '{sign}{delta} Puan · {detail}',
-    scannerReady: 'Hazır · {count} kredi',
-    scannerOut: 'Kredi tükendi',
     menuButtonText: 'Menü',
     menuButtonAria: 'Oyun içi menüyü aç',
 
@@ -95,7 +93,7 @@ const UI_TEXT = {
 
     // Karar alanı & damgalar
     decisionTitle: 'Kararın nedir?',
-    decisionDesc: "Tüm kartları incele. Kanıt eksikse Tarayıcı'yı kullan veya karar damgasını bas.",
+    decisionDesc: "Tüm kartları incele. Kanıt eksikse Ek Kanıt Tara'yı kullan veya karar damgasını bas.",
     verdictApprove: 'UYGUN',
     verdictReturn: 'İADE ET',
     approveSub: "Arşiv'e gönder",
@@ -110,11 +108,10 @@ const UI_TEXT = {
     stationsAria: 'Dosya istasyonları',
     archiveTitle: 'Arşiv',
     archiveSubHtml: 'Onaylananlar: <b id="archiveCount">{count}</b>',
-    scannerTitle: 'Tarayıcı',
     returnTrayTitle: 'İade Tepsisi',
     returnSubHtml: 'İade edilenler: <b id="returnCount">{count}</b>',
     flyScanLabel: 'TARAMA',
-    dispatchScanning: 'Dosya Tarayıcı’ya gönderiliyor — ek kanıt taranıyor...',
+    dispatchScanning: 'Ek kanıt taranıyor...',
     dispatchScanned: 'Tarama tamamlandı: "{title}" masaya döndü.',
     dispatchArchived: 'Dosya Arşiv klasörüne kaldırıldı.',
     dispatchReturned: 'Dosya düzeltme için İade Tepsisi’ne bırakıldı.',
@@ -140,7 +137,7 @@ const UI_TEXT = {
     progressEyebrow: 'GÜN İLERLEMESİ',
     progressTodayLabel: 'Bugünkü dosya',
     sourceNote: 'TMMi Framework v2.0 (Seviye 3: K4, K5) ve TAMAR (K6) eğitim materyali. Kurulum gerektirmez.',
-    footerLeft: 'TEST VEZNESİ · KIYIPAY VAKASI',
+    footerLeft: 'TEST OFFICE · KIYIPAY VAKASI',
     footerRight: 'MERU STACK · OFFICE DESK KIT · HUMBLEPIXEL',
 
     // Geri bildirim modalı
@@ -187,7 +184,7 @@ const UI_TEXT = {
     rulesEyebrow: 'VEZNE KURAL DEFTERİ',
     rulesTitle: 'Karar & Kaynak Rehberi',
     rulesItem1Html: "<b>Uygun (+10 / -15)</b> — Mevcut kartlar iddiayı eksiksiz destekliyorsa Arşiv'e yolla.",
-    rulesItem2Html: "<b>Ek Kanıt Tara (+5 / -3)</b> — Karar için kritik bilgi eksikse 1 kredi + 14 süre ile Tarayıcı'dan yeni kart iste.",
+    rulesItem2Html: "<b>Ek Kanıt Tara (+5 / -3)</b> — Karar için kritik bilgi eksikse 1 kredi + 14 süre ile yeni kart iste.",
     rulesItem3Html: "<b>İade Et (+10 / -10)</b> — Kayıtlar iddiayla çelişiyor veya açık sorun gösteriyorsa İade Tepsisi'ne gönder.",
     rulesItem4Html: '<b>3 Kart Türü</b> — Toplantı Kaydı, Sorun Takip Listesi ve Test Kanıtı ve Sonuç Kaydı.',
     rulesItem5Html: '<b>Kaynak Dengesi</b> — Her gün 100 mesai süresi ve 3 tarama kredisi yenilenir. Gereksiz tarama hem kredi hem -3 puan kaybettirir.',
@@ -208,7 +205,7 @@ const UI_TEXT = {
   },
 
   en: {
-    pageTitle: 'Test Booth — TMMi Process Inspection',
+    pageTitle: 'Test Office — TMMi Process Inspection',
     langLabel: 'Language',
     langTr: 'Türkçe',
     langEn: 'English',
@@ -216,7 +213,7 @@ const UI_TEXT = {
     // Start screen
     startAria: 'Start screen',
     startEyebrow: 'KIYIPAY FINANCIAL TECHNOLOGIES · PROCESS INSPECTION BOOTH',
-    startTitle: 'TEST BOOTH',
+    startTitle: 'TEST OFFICE',
     startSub: 'TMMi v2.0 (K4 · K5) & TAMAR (K6) Interactive Learning Simulation',
     startDescHtml:
       'You are at the software testing process inspection desk. Over three workdays, compare employee claims against ' +
@@ -226,8 +223,8 @@ const UI_TEXT = {
     mech1Desc: 'Cross-check 2 or 3 cards and spot missing or conflicting evidence.',
     mech2Title: 'Resource Balance',
     mech2Desc: 'Manage 100 work time units and 3 scan credits each day.',
-    mech3Title: 'Archive · Scanner · Return',
-    mech3Desc: 'Send valid cases to Archive, missing proof to Scanner, or flaws to Return Tray.',
+    mech3Title: 'Scan Evidence · Archive · Return',
+    mech3Desc: 'Scan missing evidence; send valid cases to Archive and flawed cases to Return Tray.',
     mech4Title: 'Evidence Scoring',
     mech4Desc: 'Accurate verdicts and justified scans gain points; unnecessary scans lose points.',
     startMetaHtml: 'Resource consumption starts only after clicking <b>Start Game</b>.',
@@ -238,7 +235,7 @@ const UI_TEXT = {
     startPilotBtn: 'Pilot with pre/post-test',
 
     // Topbar & HUD
-    brandTitle: 'TEST BOOTH',
+    brandTitle: 'TEST OFFICE',
     brandSub: 'TMMi v2.0 & TAMAR Inspection Desk',
     hudAria: 'Resources, time, and score indicators',
     dayCycleAlt: 'Time of day',
@@ -251,8 +248,6 @@ const UI_TEXT = {
     pointsUnit: 'Pts',
     scoreToastSuffix: '{sign}{delta} Pts',
     scoreToastWithDetail: '{sign}{delta} Pts · {detail}',
-    scannerReady: 'Ready · {count} left',
-    scannerOut: 'Out of credits',
     menuButtonText: 'Menu',
     menuButtonAria: 'Open in-game menu',
 
@@ -301,7 +296,7 @@ const UI_TEXT = {
 
     // Decision & stamps
     decisionTitle: 'What is your verdict?',
-    decisionDesc: 'Inspect all cards. Use Scanner if critical evidence is missing, or apply a verdict stamp.',
+    decisionDesc: 'Inspect all cards. Scan evidence if critical proof is missing, or apply a verdict stamp.',
     verdictApprove: 'APPROVE',
     verdictReturn: 'RETURN',
     approveSub: 'Send to Archive',
@@ -316,11 +311,10 @@ const UI_TEXT = {
     stationsAria: 'Case processing stations',
     archiveTitle: 'Archive',
     archiveSubHtml: 'Approved: <b id="archiveCount">{count}</b>',
-    scannerTitle: 'Scanner',
     returnTrayTitle: 'Return Tray',
     returnSubHtml: 'Returned: <b id="returnCount">{count}</b>',
     flyScanLabel: 'SCANNING',
-    dispatchScanning: 'Sending case to Scanner — retrieving additional evidence...',
+    dispatchScanning: 'Scanning for additional evidence...',
     dispatchScanned: 'Scan complete: "{title}" returned to your desk.',
     dispatchArchived: 'Case filed into Archive.',
     dispatchReturned: 'Case placed in Return Tray for corrective action.',
@@ -346,7 +340,7 @@ const UI_TEXT = {
     progressEyebrow: 'DAY PROGRESS',
     progressTodayLabel: "Today's cases",
     sourceNote: 'TMMi Framework v2.0 (Level 3: K4, K5) & TAMAR (K6) learning material. Runs directly in browser.',
-    footerLeft: 'TEST BOOTH · KIYIPAY CASE',
+    footerLeft: 'TEST OFFICE · KIYIPAY CASE',
     footerRight: 'MERU STACK · OFFICE DESK KIT · HUMBLEPIXEL',
 
     // Feedback modal

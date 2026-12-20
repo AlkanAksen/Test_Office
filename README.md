@@ -1,10 +1,10 @@
-# Test Booth (*Test Veznesi*) — TMMi v2.0 & TAMAR Interactive Learning Simulation
+# Test Office — TMMi v2.0 & TAMAR Interactive Learning Simulation
 
-**Test Booth** (*Test Veznesi*) is an interactive, browser-based educational game built for **SENG 440** at fictional **KıyıPay Financial Technologies**. You sit behind Process Inspection Booth `04` over three workdays (`08:00`–`17:00`), inspect process documentation submitted by engineering and quality stakeholders, spend limited work time and scan credits wisely, and make evidence-based verdicts aligned with **TMMi Framework v2.0** and **TAMAR**.
+**Test Office** is an interactive, browser-based educational game built for **SENG 440** at fictional **KıyıPay Financial Technologies**. You sit behind Process Inspection Booth `04` over three workdays (`08:00`–`17:00`), inspect process documentation submitted by engineering and quality stakeholders, spend limited work time and scan credits wisely, and make evidence-based verdicts aligned with **TMMi Framework v2.0** and **TAMAR**.
 
 It requires **zero installation, zero build step, and zero backend**: open `index.html` directly via `file://` or serve the directory over any static HTTP server.
 
-![Test Booth Start Screen](docs/screenshots/start.png)
+![Test Office Start Screen](docs/screenshots/start.png)
 
 ---
 
@@ -24,14 +24,14 @@ It requires **zero installation, zero build step, and zero backend**: open `inde
 ## Project Overview
 
 ### Educational Purpose & Design Philosophy
-Traditional TMMi and assessment study relies heavily on passive reading. **Test Booth** applies the principle **"Builds situations with cards, manages resources and points"** so learners practice auditing real-world artifacts against TMMi v2.0 Level 3 and TAMAR requirements:
+Traditional TMMi and assessment study relies heavily on passive reading. **Test Office** applies the principle **"Builds situations with cards, manages resources and points"** so learners practice auditing real-world artifacts against TMMi v2.0 Level 3 and TAMAR requirements:
 
 - **Distinguish claims from objective evidence:** Employees present confident claims in the booth dialogue and claim box; learners cross-check those claims against submitted working records.
 - **Recognize missing vs. sufficient evidence:** Some dossiers intentionally ship with only two cards, forcing the learner to decide whether critical evidence is genuinely missing (worth spending a scan credit) or whether the available records already prove a contradiction.
 - **Internalize TMMi v2.0 & TAMAR standards:** Every verdict displays immediate educational feedback citing the exact **TMMi v2.0** or **TAMAR** basis (using TMMi v2.0 terminology—never legacy R1.3 `SG`/`SP` labels).
 
 ### Card-Based Learning System
-Each scenario contains **2 initial cards** (requiring careful check for missing evidence) or **3 initial cards**, plus **1 optional Scanner card** (`scanDocument`) drawn from three visually distinct document types:
+Each scenario contains **2 initial cards** (requiring careful check for missing evidence) or **3 initial cards**, plus **1 optional scanned evidence card** (`scanDocument`) drawn from three visually distinct document types:
 
 | Card Type Key | Turkish Title | English Title | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -56,7 +56,7 @@ Each scenario contains **2 initial cards** (requiring careful check for missing 
 ### Resource, Scoring & Station Mechanics
 - **Resources (`GAME_CONFIG.resources`):** Each workday refreshes to **100 work time units** and **3 scan credits**. Opening a card (`-3`), requesting Coordinator Clara's hint (`-4`), scanning additional evidence (`1 credit` + `-14` time), and submitting a verdict (`-10`) deduct work time and advance the workday clock (`08:00` → `17:00`).
 - **Evidence-Based Scoring (`GAME_CONFIG.scoring`):** Correct approval (`+10`), correct return (`+10`), justified scan (`+5`), unnecessary scan (`-3`), incorrect approval (`-15`), incorrect return (`-10`). Double-scoring per case is blocked via flags inside `caseState`.
-- **Interactive Stations:** **Archive** displays approved records; **Scanner** retrieves missing scenario-specific evidence once per case; **Return Tray** stores returned dossiers with points and expert alignment status.
+- **Interactive Stations:** **Archive** displays approved records; **Return Tray** stores returned dossiers with points and expert alignment status. The separate **Scan Evidence** action retrieves missing scenario-specific evidence once per case.
 
 ---
 
@@ -198,7 +198,7 @@ The design draft now contains page-level source pointers for all nine scenarios.
 4. **Desk Tools:**
    - **Call Coordinator (`#phoneButton`):** Displays Coordinator Clara's portrait and TMMi/TAMAR hint for the active case (`-4` work time on first click; free on re-view).
    - **Review Note (`#noteButton`):** Opens a note drawer saved into `caseState[id].note` and echoed in the verdict feedback modal.
-5. **Requesting Additional Evidence (`scanCurrentCase`):** Enabled once all initial cards are read, the case has not yet been scanned, `scanCredits > 0`, and `remainingTime >= 14`. Spends `1` scan credit and `14` time, flies a ghost card to **Scanner**, awards `+5` (**Justified Scan**) if `needsScan === true` or `-3` (**Unnecessary Scan**) if `false`, and opens the newly retrieved card on the desk.
+5. **Requesting Additional Evidence (`scanCurrentCase`):** Enabled once all initial cards are read, the case has not yet been scanned, `scanCredits > 0`, and `remainingTime >= 14`. Spends `1` scan credit and `14` time, animates a ghost card toward the **Scan Evidence** action, awards `+5` (**Justified Scan**) if `needsScan === true` or `-3` (**Unnecessary Scan**) if `false`, and opens the newly retrieved card on the desk.
 6. **Stamping, Scoring & Stations (`submit`, `evaluateVerdict`, `finalizeToStation`):**
    - Submitting **Approve** or **Return** spends `10` work time (`decisionTimeCost` once per case), plays the 20-frame stamp animation (`assets/paper/stamped/1..20.png`), evaluates the verdict against `item.needsScan` + `item.finalCorrect`, shows a non-blocking `.score-toast`, and reveals the Feedback Modal.
    - Wrong verdicts let the learner click **Review case again** / **Dosyaya tekrar bak** to re-examine cards before moving on (without awarding score twice), or advance directly.
@@ -308,7 +308,7 @@ const GAME_CONFIG = {
 ## Asset Credits & Usage Notice
 
 - **Office Characters — Basic Pack (Meru Stack):** `Maya`, `Victor`, `Rosa`, `Jade`, `Sam`, `Otto`, `Nina`, `Theo` (`walk`, `idle`, `waving`) and Coordinator `Clara` (`still`). Source: https://merustack.itch.io/office-characters
-- **Office Desk — 3D Pixel Art Kit:** 3-layer inspection booth (`bookshelf`, `cork_board`, `filing_cabinet`, `inspection_counter`), desk tools (`desk_phone`, `sticky_notes`, `clipboard`, `rubber_stamp`), and station icons (`ring_binder`, `document_scanner`, `paper_shredder`).
+- **Office Desk — 3D Pixel Art Kit:** 3-layer inspection booth (`bookshelf`, `cork_board`, `filing_cabinet`, `inspection_counter`), desk tools (`desk_phone`, `sticky_notes`, `clipboard`, `rubber_stamp`), scan action icon (`document_scanner`), and station icons (`ring_binder`, `paper_shredder`).
 - **HumblePixel Paper UI System:** 9-slice parchment panels, speech & hint containers, 20-frame stamp animation, Rulebook, and time-of-day medallions (`day-full-*`).
 - **HumblePixel Pocket Inventory Series #2 (Pixel Map v1.1 & v1.2):** Parchment File Route scroll (`v1.1/scroll-open/0..7`, `scroll-closed`), status pins (`sign-active`, `sign-done`, `sign-return`, `dash-line`, `wax-seal`), and day progress bar.
 

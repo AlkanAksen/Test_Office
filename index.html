@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test Veznesi — TMMi Süreç İnceleme</title>
+  <title>Test Office — TMMi Süreç İnceleme</title>
   <link rel="stylesheet" href="style.css">
   <script src="i18n.js" defer></script>
   <script src="game.js" defer></script>
@@ -35,7 +35,7 @@
         <img class="start-medallion" src="assets/paper/day-full-dawn.png" alt="">
         <div class="start-title-wrap">
           <span class="eyebrow" data-i18n="startEyebrow">KIYIPAY FİNANSAL TEKNOLOJİLER A.Ş. · SÜREÇ VEZNESİ</span>
-          <h1 data-i18n="startTitle">TEST VEZNESİ</h1>
+          <h1 data-i18n="startTitle">TEST OFFICE</h1>
           <p class="start-sub" data-i18n="startSub">TMMi v2.0 (K4 · K5) ve TAMAR (K6) Etkileşimli Öğrenme Simülasyonu</p>
         </div>
         <div class="start-top-aside">
@@ -71,8 +71,8 @@
         <div class="mech-item">
           <img src="assets/office/ring_binder.png" alt="">
           <div>
-            <strong data-i18n="mech3Title">Arşiv · Tarayıcı · İade</strong>
-            <small data-i18n="mech3Desc">Uygun dosyaları Arşiv'e, eksik kanıtları Tarayıcı'ya, sorunluları İade'ye yolla.</small>
+            <strong data-i18n="mech3Title">Ek Kanıt · Arşiv · İade</strong>
+            <small data-i18n="mech3Desc">Eksik kanıtı tara; uygun dosyaları Arşiv'e, sorunluları İade Tepsisi'ne gönder.</small>
           </div>
         </div>
         <div class="mech-item">
@@ -102,7 +102,7 @@
       <div class="brand">
         <span class="brand-mark">T</span>
         <div>
-          <strong data-i18n="brandTitle">TEST VEZNESİ</strong>
+          <strong data-i18n="brandTitle">TEST OFFICE</strong>
           <small data-i18n="brandSub">TMMi v2.0 &amp; TAMAR İnceleme Masası</small>
         </div>
       </div>
@@ -254,7 +254,7 @@
         <div class="decision-area">
           <div class="decision-copy">
             <strong data-i18n="decisionTitle">Kararın nedir?</strong>
-            <small data-i18n="decisionDesc">Tüm kartları incele. Kanıt eksikse Tarayıcı'yı kullan veya karar damgasını bas.</small>
+            <small data-i18n="decisionDesc">Tüm kartları incele. Kanıt eksikse Ek Kanıt Tara'yı kullan veya karar damgasını bas.</small>
           </div>
           <div class="stamps">
             <button id="approveButton" class="stamp approve" data-verdict="approve" type="button">
@@ -281,14 +281,6 @@
             <div>
               <strong data-i18n="archiveTitle">Arşiv</strong>
               <small id="archiveSubLabel">Onaylananlar: <b id="archiveCount">0</b></small>
-            </div>
-          </button>
-
-          <button id="trayScanner" class="station-card station-scanner" type="button">
-            <img src="assets/office/document_scanner.png" alt="">
-            <div>
-              <strong data-i18n="scannerTitle">Tarayıcı</strong>
-              <small id="scannerStatusText">Hazır · 3 kredi</small>
             </div>
           </button>
 
@@ -337,7 +329,7 @@
     </main>
 
     <footer>
-      <span data-i18n="footerLeft">TEST VEZNESİ · KIYIPAY VAKASI</span>
+      <span data-i18n="footerLeft">TEST OFFICE · KIYIPAY VAKASI</span>
       <span data-i18n="footerRight">MERU STACK · OFFICE DESK KIT · HUMBLEPIXEL</span>
     </footer>
   </div>
@@ -346,7 +338,7 @@
   <div id="pauseMenuOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseMenuTitle">
     <div class="modal pause-menu-modal">
       <div class="pause-menu-head">
-        <span class="eyebrow" data-i18n="brandTitle">TEST VEZNESİ</span>
+        <span class="eyebrow" data-i18n="brandTitle">TEST OFFICE</span>
         <h2 id="pauseMenuTitle" data-i18n="pauseTitle">Oyun İçi Menü</h2>
         <p id="pauseMenuSubtitle" class="pause-sub" data-i18n="pauseSubtitle">Mesai zamanlayıcısı menü açıkken duraklatıldı.</p>
       </div>
@@ -440,7 +432,7 @@
           </div>
           <div class="rule-list">
             <p data-i18n-html="rulesItem1Html"><b>Uygun (+10 / -15)</b> — Mevcut kartlar iddiayı eksiksiz destekliyorsa Arşiv'e yolla.</p>
-            <p data-i18n-html="rulesItem2Html"><b>Ek Kanıt Tara (+5 / -3)</b> — Karar için kritik bilgi eksikse 1 kredi + 14 süre ile Tarayıcı'dan yeni kart iste.</p>
+            <p data-i18n-html="rulesItem2Html"><b>Ek Kanıt Tara (+5 / -3)</b> — Karar için kritik bilgi eksikse 1 kredi + 14 süre ile yeni kart iste.</p>
             <p data-i18n-html="rulesItem3Html"><b>İade Et (+10 / -10)</b> — Kayıtlar iddiayla çelişiyor veya açık sorun gösteriyorsa İade Tepsisi'ne gönder.</p>
           </div>
         </div>

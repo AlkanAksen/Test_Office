@@ -1,4 +1,4 @@
-# Test Veznesi — anonim pilot kayıt şablonu
+# Test Office — anonim pilot kayıt şablonu
 
 > Gerçek oturum yapılmadan doldurulmaz. En az 3 kişi ve co-group içindeki diğer takımın katılımı yönergede zorunlu. Ad, e-posta, öğrenci numarası kaydetmeyin; P01, P02, P03 gibi anonim kodlar kullanın.
 

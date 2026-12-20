@@ -1510,3 +1510,7 @@ in use from start to finish; at most 5 minutes\
 MP4 or link şimdi bu videoyu çekicez anlatım akışını nasıl olacağı için bi script çıkartsana
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell ve apply_patch.
 - **AI Özeti:** Oyunun pilot girişinden son test sonucuna uzanan, iki ses için zaman kodlu Türkçe demo anlatım metni ve ekran hareketleri hazırlandı. Tam öğrenme döngüsü, K4–K6 kesitleri, açık hızlandırma etiketleri ve gerçek pilot verisini uydurmama uyarısı eklendi.
+
+- **Kullanıcı promptu (aynen):** projenin adı bu arada Test Office oldu test veznesi değil, tarayıcı butonuna gerek yok arşiv ile iade tepsisi arasında.
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, apply_patch, Chrome CDP, ReportLab ve FFmpeg.
+- **AI Özeti:** Oyunun Türkçe/İngilizce görünen adı ve belgeleri Test Office olarak güncellendi. Arşiv ile İade Tepsisi arasındaki ayrı Tarayıcı istasyonu kaldırıldı; Ek Kanıt Tara eylemi ve animasyonu korundu, iki dilde oyun akışı doğrulandı ve yerel teslim taslakları yenilendi.

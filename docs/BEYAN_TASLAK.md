@@ -1,4 +1,4 @@
-# Test Veznesi — beyanlar (taslak)
+# Test Office — beyanlar (taslak)
 
 **Co-group / takım:** CO8_G15
 **Teslim tarihi:** [ ]

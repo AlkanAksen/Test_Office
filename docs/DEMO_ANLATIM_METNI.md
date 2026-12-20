@@ -1,4 +1,4 @@
-# Test Veznesi — anlatımlı demo video metni
+# Test Office — anlatımlı demo video metni
 
 **Hedef süre:** 4:40–4:50; kesin üst sınır 5:00. **Dil:** Türkçe. **Sesler:** Melih ve Aksen öneri olarak dönüşümlü yazıldı; tek kişi de okuyabilir. Köşeli parantezler seslendirilmez, çekim talimatıdır.
 
@@ -8,7 +8,7 @@
 
 **Ekran:** `index.html` açılır. Başlangıç ekranı, iki başlatma seçeneği ve K4–K6 başlığı görünür. **Ön/son testli pilot** seçilir.
 
-**Melih:** “Bu, SENG 440 için hazırladığımız tek kişilik Test Veznesi. Oyuncu üç iş gününde çalışanların süreç iddialarını belgelerle karşılaştırıyor. K4 ve K5 için TMMi Seviye 3, K6 için TAMAR değerlendirmesi kullanılıyor. Normal oyun doğrudan açılır; şimdi ölçüm akışını göstermek için pilot seçeneğini seçiyoruz.”
+**Melih:** “Bu, SENG 440 için hazırladığımız tek kişilik Test Office. Oyuncu üç iş gününde çalışanların süreç iddialarını belgelerle karşılaştırıyor. K4 ve K5 için TMMi Seviye 3, K6 için TAMAR değerlendirmesi kullanılıyor. Normal oyun doğrudan açılır; şimdi ölçüm akışını göstermek için pilot seçeneğini seçiyoruz.”
 
 ## 0:25–0:50 — Ön test
 
@@ -50,7 +50,7 @@
 
 **Ekran:** Sonuç ekranından kısa kapanış; oyun adı ve K4–K6 kapsamı görünür.
 
-**Aksen:** “Test Veznesi kurulum gerektirmeden tarayıcıda açılıyor. Oyuncu belgeleri inceliyor, karar veriyor ve her karar için gerekçeli TMMi veya TAMAR geri bildirimi alıyor.”
+**Aksen:** “Test Office kurulum gerektirmeden tarayıcıda açılıyor. Oyuncu belgeleri inceliyor, karar veriyor ve her karar için gerekçeli TMMi veya TAMAR geri bildirimi alıyor.”
 
 ## Çekimden önce kısa kontrol
 

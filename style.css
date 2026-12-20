@@ -916,13 +916,14 @@ html[lang="en"] .doc-tab.read .doc-tab-copy:after {
 .stamp:hover:not(:disabled) { background: #35403a; transform: translateY(-2px); }
 .stamp.approve { color: var(--green); }
 .stamp.request { color: var(--blue); }
+.stamp.request.active { background: #243541; transform: translateY(-2px); }
 .stamp.return { color: var(--red); }
 .stamp:disabled { opacity: .42; cursor: not-allowed; }
 
-/* 3 Islevsel Istasyon: Arsiv, Tarayici, Iade Tepsisi */
+/* Dosya istasyonlari: Arsiv ve Iade Tepsisi */
 .work-stations {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-top: 12px;
   padding-top: 10px;
@@ -946,7 +947,6 @@ html[lang="en"] .doc-tab.read .doc-tab-copy:after {
 .station-card strong { display: block; font-size: 11px; }
 .station-card small { display: block; font-size: 9.5px; color: #a7b4ac; margin-top: 2px; overflow-wrap: break-word; }
 .station-archive.active { border-color: var(--green); background: #26392e; transform: translateY(-2px); }
-.station-scanner.active { border-color: var(--blue); background: #243541; transform: translateY(-2px); }
 .station-return.active { border-color: var(--red); background: #3c2928; transform: translateY(-2px); }
 
 .dispatch-status {
