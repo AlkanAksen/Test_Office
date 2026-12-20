@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Characters Viewer</title>
+<style>
+@font-face { font-family: "Outfit"; src: url("fonts/outfit-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --surface-0: #17181d; --surface-1: #202128; --surface-2: #292a33; --surface-3: #33343e;
+  --line: rgb(255 255 255 / .06); --line-strong: rgb(255 255 255 / .11);
+  --text: #ececf1; --muted: #9293a0; --faint: #62636f;
+  --brand: #f6c544; --brand-strong: #ffd35c; --brand-ink: #1b1608; --brand-soft: rgb(246 197 68 / .14);
+  --danger: #f0444f; --success: #3ccf8e;
+  --r-sm: .5rem; --r-md: .625rem; --r-lg: .875rem; --r-xl: 1.125rem; --r-panel: 1.5rem;
+  --shadow-float: 0 10px 30px -8px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .05);
+}
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--surface-0); color: var(--text); font: 13px/1.2rem "Outfit", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--brand-soft); }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+.pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
+.app { display: flex; gap: 8px; height: 100vh; padding: 8px; min-height: 0; }
+.panel { background: var(--surface-1); border-radius: var(--r-panel); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+.left { width: 340px; flex-shrink: 0; }
+.right { width: 280px; flex-shrink: 0; overflow-y: auto; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 16px; }
+.phead { display: flex; align-items: center; gap: 8px; padding: 12px 16px 4px; }
+.phead h1 { margin: 0; flex: 1; min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phead h1 span { color: var(--brand); }
+section.sec { border-top: 1px solid var(--line); padding: 12px 16px; }
+section.sec:first-child { border-top: 0; }
+.sec > header { display: flex; align-items: center; height: 20px; margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); }
+.sub { font-size: 11px; line-height: 1rem; color: var(--faint); margin-bottom: 4px; }
+.hint { font-size: 11px; line-height: 1rem; color: var(--faint); margin: 6px 0 0; }
+.wrap { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.chip { border-radius: var(--r-md); padding: 4px 10px; font-size: 12px; background: var(--surface-2); color: var(--muted); transition: background .12s, color .12s; }
+.chip.sm { padding: 4px 8px; font-size: 11px; }
+.chip:hover { background: var(--surface-3); }
+.chip.on { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.tile { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); color: var(--faint); }
+.tile:hover { background: var(--surface-3); }
+.tile.on { box-shadow: 0 0 0 2px var(--brand); }
+.tile .lbl { position: absolute; left: 0; right: 0; bottom: 0; background: rgb(0 0 0 / .4); color: #fff; font-size: 9px; line-height: 12px; padding: 0 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dot { width: 20px; height: 20px; border-radius: 999px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1); flex-shrink: 0; }
+.dot.on { box-shadow: 0 0 0 2px var(--brand); }
+.dot.rainbow { position: relative; overflow: hidden; background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); box-shadow: 0 0 0 1px rgb(255 255 255 / .3); }
+.dot.rainbow input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.check { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: var(--muted); cursor: pointer; margin-top: 8px; }
+.check input { accent-color: var(--brand); margin: 2px 0 0; }
+.card { background: var(--surface-2); border-radius: var(--r-md); padding: 6px 8px; font-size: 12px; color: var(--text); }
+.card small { display: block; font-size: 11px; color: var(--faint); line-height: 1rem; }
+select.sel { height: 28px; border-radius: var(--r-md); background: var(--surface-2); border: 0; padding: 0 8px; font-size: 12px; outline: none; max-width: 100%; }
+input.field { height: 32px; width: 100%; border-radius: var(--r-md); background: var(--surface-2); border: 0; padding: 0 10px; font-size: 12px; outline: none; }
+input.field:focus { box-shadow: 0 0 0 1px rgb(246 197 68 / .6); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; border-radius: var(--r-lg); padding: 0 12px; font-size: 12px; font-weight: 500; background: var(--surface-2); color: var(--text); transition: background .12s; }
+.btn:hover { background: var(--surface-3); }
+.btn.primary { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+.btn.primary:hover { background: var(--brand-strong); }
+.btn:disabled { opacity: .4; pointer-events: none; }
+.btn.block { width: 100%; }
+.btn svg, .ibtn svg { width: 14px; height: 14px; }
+.ibtn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--r-md); color: var(--muted); flex-shrink: 0; }
+.ibtn:hover { background: var(--surface-3); color: var(--text); }
+.ibtn svg { width: 16px; height: 16px; }
+.stage { position: relative; flex: 1; min-width: 0; border-radius: var(--r-panel); overflow: hidden; display: flex; flex-direction: column; background: #3a3e48; }
+.stage .center { flex: 1; min-height: 0; display: grid; place-items: center; }
+.island { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; white-space: nowrap; border-radius: var(--r-xl); background: rgb(32 33 40 / .92); padding: 4px; box-shadow: var(--shadow-float); backdrop-filter: blur(12px); z-index: 2; }
+.island .div { width: 1px; height: 20px; margin: 0 2px; background: var(--line-strong); }
+.island .num { width: 48px; text-align: center; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.island .bgdot { width: 16px; height: 16px; border-radius: 999px; margin: 0 2px; box-shadow: 0 0 0 1px rgb(255 255 255 / .2); }
+.island .bgdot.on { box-shadow: 0 0 0 2px var(--brand); }
+.views { display: flex; justify-content: center; gap: 4px; background: rgb(0 0 0 / .15); padding: 8px 12px; flex-shrink: 0; overflow-x: auto; }
+.views button { border-radius: var(--r-md); padding: 4px; }
+.views button:hover { background: rgb(255 255 255 / .1); }
+.views button.on { background: rgb(255 255 255 / .15); box-shadow: 0 0 0 1px var(--brand); }
+.views canvas { display: block; height: 64px; width: auto; }
+.views .vn { display: block; font-size: 10px; color: rgb(255 255 255 / .55); text-align: center; line-height: 12px; }
+#status { font-size: 11px; color: var(--faint); margin: 8px 0 0; word-break: break-word; }
+#status.err { color: var(--danger); }
+.progress { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
+.progress div { height: 100%; width: 0; background: var(--brand); transition: width .15s; }
+.layers { list-style: none; margin: 0; padding: 0; font-size: 11px; color: var(--muted); }
+.layers li { display: flex; justify-content: space-between; padding: 2px 0; }
+.layers li span:last-child { color: var(--text); }
+.presets { list-style: none; margin: 0; padding: 0; }
+.presets li { display: flex; align-items: center; gap: 6px; border-radius: var(--r-md); padding: 3px 6px; font-size: 12px; }
+.presets li:hover { background: var(--surface-2); }
+.presets .pn { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.presets .pn small { color: var(--faint); font-size: 11px; margin-left: 4px; }
+.presets .dot { width: 16px; height: 16px; }
+.colors { display: grid; gap: 6px; }
+.colors .crow { display: grid; grid-template-columns: 1fr 24px; gap: 8px; align-items: center; font-size: 11px; color: var(--muted); }
+.colors input[type=color] { width: 24px; height: 20px; border: 0; padding: 0; background: none; cursor: pointer; }
+details summary { cursor: pointer; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.left { width: 300px; }
+.search { padding: 4px 16px 8px; }
+.clist { list-style: none; margin: 0; padding: 0 8px; }
+.clist li { display: flex; align-items: center; gap: 10px; border-radius: var(--r-lg); padding: 4px 8px 4px 4px; cursor: pointer; }
+.clist li:hover { background: var(--surface-2); }
+.clist li.on { background: var(--surface-2); box-shadow: inset 0 0 0 1px rgb(246 197 68 / .5); }
+.clist canvas { width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); flex-shrink: 0; }
+.clist li.on canvas, .clist li:hover canvas { background: var(--surface-3); }
+.clist .cn { flex: 1; min-width: 0; }
+.clist .cn b { display: block; font-weight: 600; font-size: 13px; }
+.clist .cn small { display: block; color: var(--faint); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clist .dot { width: 16px; height: 16px; }
+.modes { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; border-radius: var(--r-xl); background: rgb(32 33 40 / .92); padding: 4px; box-shadow: var(--shadow-float); z-index: 2; }
+.modes .chip { background: none; }
+.modes .chip.on { background: var(--brand); }
+.stage.checker { background-color: #2b2c33 !important; background-image: linear-gradient(45deg, #34353d 25%, transparent 25%, transparent 75%, #34353d 75%), linear-gradient(45deg, #34353d 25%, transparent 25%, transparent 75%, #34353d 75%); background-size: 24px 24px; background-position: 0 0, 12px 12px; }
+.island .bgdot.chk { background: conic-gradient(#9293a0 25%, #33343e 0 50%, #9293a0 0 75%, #33343e 0) 0 0 / 8px 8px; }
+.island .chip.sm { padding: 3px 6px; }
+.stage .center { padding: 112px 16px 16px; }
+#speed { flex-wrap: nowrap; gap: 2px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 11px; color: var(--muted); }
+.facts > span:nth-child(even) { color: var(--text); }
+.row2 { display: flex; gap: 6px; margin-top: 10px; }
+.row2 .btn { flex: 1; }
+.kbd { font-size: 10px; color: var(--faint); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 4px; }
+@media (max-width: 1100px) { .island { flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel left">
+    <div class="phead"><h1>Office Characters <span>Viewer</span></h1></div>
+    <div class="search"><input class="field" id="search" placeholder="Search name or role"></div>
+    <div class="scroll"><ul class="clist" id="list"></ul></div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="modes" id="modes"></div>
+    <div class="island">
+      <button class="ibtn" id="rotL" title="Turn left (←)"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><polyline points="24 56 24 104 72 104"/><path d="M67.6 192A88 88 0 1 0 65.8 65.8L24 104"/></svg></button>
+      <span class="num" id="dir">S</span>
+      <button class="ibtn" id="rotR" title="Turn right (→)"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><polyline points="184 104 232 104 232 56"/><path d="M188.4 192a88 88 0 1 1 1.8-126.2L232 104"/></svg></button>
+      <span class="div"></span>
+      <select class="sel" id="clip" title="Animation"></select>
+      <button class="ibtn" id="play" title="Pause (space)"></button>
+      <button class="ibtn" id="step" title="Next frame" hidden><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><polyline points="96 48 176 128 96 208"/></svg></button>
+      <span class="num" id="fcount">–</span>
+      <span id="speed" class="wrap"></span>
+      <span class="div"></span>
+      <span id="bgs"></span>
+    </div>
+    <div class="center"><canvas id="view" class="pixelated" width="84" height="124"></canvas></div>
+    <div class="views" id="strip"></div>
+  </main>
+
+  <aside class="panel right">
+    <section class="sec">
+      <header>Image (what is on the stage)</header>
+      <div class="wrap"><span class="sub" style="margin:0 4px 0 0">scale</span><span class="wrap" id="pScale"></span></div>
+      <div class="wrap" style="margin-top:6px"><span class="sub" style="margin:0 4px 0 0">background</span><span class="wrap" id="pBg"></span></div>
+      <div class="row2"><button class="btn" id="pngBtn">Download PNG</button><button class="btn" id="copyBtn">Copy PNG</button></div>
+    </section>
+    <section class="sec">
+      <header>GIF</header>
+      <div class="wrap" id="gWhat"></div>
+      <div class="wrap" style="margin-top:6px"><span class="sub" style="margin:0 4px 0 0">scale</span><span class="wrap" id="gScale"></span></div>
+      <div class="wrap" style="margin-top:6px"><span class="sub" style="margin:0 4px 0 0">background</span><span class="wrap" id="gBg"></span></div>
+      <button class="btn block" id="gifBtn" style="margin-top:10px">Download GIF</button>
+    </section>
+    <section class="sec">
+      <header>Sprite sheet of this animation</header>
+      <div class="wrap"><span class="sub" style="margin:0 4px 0 0">scale</span><span class="wrap" id="sScale"></span></div>
+      <button class="btn block" id="sheetBtn" style="margin-top:10px">Download sheet (.png + .json)</button>
+      <p class="hint">8 direction rows (S, SW, W, NW, N, NE, E, SE), frames left to right, Aseprite JSON.</p>
+    </section>
+    <section class="sec">
+      <header>Whole character</header>
+      <div class="wrap"><span class="sub" style="margin:0 4px 0 0">scales</span><span class="wrap" id="zScales"></span></div>
+      <div class="wrap" style="margin-top:6px"><span class="sub" style="margin:0 4px 0 0">colours</span><span class="wrap" id="zPal"></span></div>
+      <div class="wrap" style="margin-top:6px"><span class="sub" style="margin:0 4px 0 0">extras</span><span class="wrap" id="zExtra"></span></div>
+      <button class="btn primary block" id="zipBtn" style="margin-top:12px"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><line x1="128" y1="40" x2="128" y2="152"/><polyline points="80 104 128 152 176 104"/><path d="M216 152v56a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-56"/></svg> Download ZIP</button>
+      <div class="progress"><div id="bar"></div></div>
+      <p class="hint">Every animation, in the same folders and format as <code>characters/</code>.</p>
+      <p id="status"></p>
+    </section>
+    <section class="sec">
+      <header>About this character</header>
+      <div class="facts" id="facts"></div>
+    </section>
+    <section class="sec">
+      <header>Keys</header>
+      <div class="facts"><span><span class="kbd">←</span> <span class="kbd">→</span></span><span>turn</span><span><span class="kbd">↑</span> <span class="kbd">↓</span></span><span>previous / next character</span><span><span class="kbd">space</span></span><span>play / pause</span><span><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span></span><span>colour variant</span></div>
+    </section>
+  </aside>
+</div>
+<script src="js/gif.js"></script>
+<script src="js/png.js"></script>
+<script src="js/zip.js"></script>
+<script src="data/index.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
