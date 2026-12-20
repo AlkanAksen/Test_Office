@@ -1518,3 +1518,7 @@ MP4 or link şimdi bu videoyu çekicez anlatım akışını nasıl olacağı iç
 - **Kullanıcı promptu (aynen):** **KIYIPAY FİNANSAL TEKNOLOJİLER A.Ş.**   bu niye yazılı mesela bunu kaldır
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, apply_patch, Chrome CDP, ReportLab ve FFmpeg.
 - **AI Özeti:** Kurgusal şirket adının başlangıç başlığı, altbilgi, rota başlığı ve vaka kartından görünen kullanımları kaldırıldı; belgelerde bağlam adı genelleştirildi. Türkçe/İngilizce oyun akışı doğrulandı, ekran görüntüsü ve yerel teslim taslakları yenilendi.
+
+- **Kullanıcı promptu (aynen):** tamam bu değişiklikleri pushla şimdi
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve apply_patch.
+- **AI Özeti:** Şirket adını kaldıran oyun commitinin yeni depodaki `main` dalında olduğu doğrulandı. Bu yeni prompt kaydı da commit edilip `AlkanAksen/Test_Office` deposuna gönderildi.
