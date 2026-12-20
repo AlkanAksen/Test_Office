@@ -2,6 +2,8 @@
 
 **Durum:** Anlatımlı gerçek ekran kaydı hazırlanacak. Bu dosya video yerine geçmez. Hedef süre 4:30; üst sınır 5:00. Proje yönergesi s. 8 anlatımlı ekran kaydını açıkça ister; anlatımın mutlaka ekip üyelerinin kendi sesiyle yapılmasını söylemez.
 
+**Okunacak metin ve ekran hareketleri:** [`DEMO_ANLATIM_METNI.md`](DEMO_ANLATIM_METNI.md). Bu planın zamanları genel çerçevedir; kayıt için ayrıntılı metindeki akışı kullanın.
+
 Showcase yönergesi s. 1–2, sınıf sunumunu toplam **10 dakika** olarak tanımlar: yaklaşık **5 dakika tek sayfalık Learning Design Sheet**, ardından **en fazla 5 dakikalık kayıtlı video**. Eski proje yönergesi s. 7'deki 15 dakikalık gönüllüyle canlı oynatma akışı farklıdır. Sınıf sunumu için Showcase akışını esas alın; öğretim elemanının sınıftaki son duyurusunu kontrol edin.
 
 | Süre | Ekran hareketi | Anlatılacak nokta |

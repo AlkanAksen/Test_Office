@@ -1504,3 +1504,9 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
 - **Kullanıcı promptu (aynen):** tamam bunları repodan çıkartsana
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve apply_patch.
 - **AI Özeti:** `.browser-test/`, `all-assets/`, `scripts/`, `output/submission/` ve `prototype-screenshot.png` Git takibinden çıkarıldı; yerel kopyalar korundu. `.gitignore`, README ve teslim durumu buna göre güncellenip yeni depoya gönderildi.
+
+- **Kullanıcı promptu (aynen):** Demo video A narrated screen recording showing the material\
+in use from start to finish; at most 5 minutes\
+MP4 or link şimdi bu videoyu çekicez anlatım akışını nasıl olacağı için bi script çıkartsana
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell ve apply_patch.
+- **AI Özeti:** Oyunun pilot girişinden son test sonucuna uzanan, iki ses için zaman kodlu Türkçe demo anlatım metni ve ekran hareketleri hazırlandı. Tam öğrenme döngüsü, K4–K6 kesitleri, açık hızlandırma etiketleri ve gerçek pilot verisini uydurmama uyarısı eklendi.
