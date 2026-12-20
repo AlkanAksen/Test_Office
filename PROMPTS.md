@@ -1472,3 +1472,7 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
 - **Kullanıcı promptu (aynen):** bu ama zaten bunu söyle yaptık kısmı değil mi zaten pre post test mantıksız geliyor o zaman
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Chrome ekran yakalama, ReportLab ve FFmpeg.
 - **AI Özeti:** Oyunun normal başlangıcı doğrudan vezneye geçirildi; yönergede ayrıca istenen ön/son ölçme, isteğe bağlı pilot akışına alındı. Tarayıcı akışları doğrulanıp kılavuz, PDF/ZIP teslim taslakları ve demo önizlemesi güncellendi.
+
+- **Kullanıcı promptu (aynen):** live demo nasıl olmamlı bu arada seslendirmemiz gerektiği yazıyor mu
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell ve pypdf ile iki ders yönergesi.
+- **AI Özeti:** Ana proje yönergesindeki 15 dakikalık canlı gönüllü akışı ile Showcase yönergesindeki 10 dakikalık tasarım sayfası + kayıtlı video sunumunun farkı tespit edildi. Demo videosu için sesli anlatımın açıkça istendiği, ancak ekip üyelerinin kendi sesinin şart koşulmadığı doğrulandı; çekim planı ve teslim durumu düzeltildi.
