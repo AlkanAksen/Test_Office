@@ -8,7 +8,7 @@ Showcase yönergesi s. 1–2, sınıf sunumunu toplam **10 dakika** olarak tanı
 
 | Süre | Ekran hareketi | Anlatılacak nokta |
 |---|---|---|
-| 0:00–0:25 | `index.html` dosyasını aç, **Oyuna Başla** ile vezneye gir | Kurulumsuz tek kişilik oyun; K4–K6 kapsamı ve kurgusal KıyıPay vakası. |
+| 0:00–0:25 | `index.html` dosyasını aç, **Oyuna Başla** ile vezneye gir | Kurulumsuz tek kişilik oyun; K4–K6 kapsamı ve kurgusal test organizasyonu. |
 | 0:25–1:50 | d1-c1 iddiasını ve belgelerini aç, gerekçeli tarama yap, İade damgası bas | İlk tam öğrenme döngüsü: TMMi problemi → kanıt karşılaştırması → karar → açıklamalı geri bildirim. TMMi 3.2 s. 86. |
 | 1:50–2:55 | d1-c2 belgelerini incele, taramadan karar ver, geri bildirimi göster | Yanılgı: “kapatıldı” kaydı doğrulama demektir. Öğrencinin kararına karşılık gelen düzeltici açıklamayı göster. TMMi 3.5 s. 105–106. |
 | 2:55–3:50 | Gün 2 yük testi veya Gün 3 TAMAR derecelendirme vakasından temsilî kesit | K5/K6 kapsamını, öğrenen eylemini ve dayandığı kanıtı görünür kıl. Geçiş kesmesini açıkça belirt. |

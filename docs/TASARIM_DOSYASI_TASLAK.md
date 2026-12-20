@@ -54,7 +54,7 @@ Tarih tutarlılığı: oyun günleri 25–27 Kasım olarak düzeltildi; senaryo 
 
 ## 6. Vaka, kanıt ve görev mekaniği
 
-Kurgusal şirket: KıyıPay Finansal Teknolojiler. Dokuz vaka üç güne dağıtılır. Her vakada 2–3 başlangıç kartı, isteğe bağlı tarayıcı kartı, karar damgası ve açıklamalı geri bildirim vardır. Oyuncu her gün sınırlı mesai ve tarama kredisi yönetir. Kartlar toplantı kaydı, sorun takibi ve test kanıtı türlerindedir. `i18n.js` içindeki her vaka için belge kimliği, kaynak, özgünlük ve uzman cevabı ekipçe doğrulanmalıdır.
+Kurgusal bağlam: bir yazılım şirketinin test organizasyonu. Dokuz vaka üç güne dağıtılır. Her vakada 2–3 başlangıç kartı, isteğe bağlı tarayıcı kartı, karar damgası ve açıklamalı geri bildirim vardır. Oyuncu her gün sınırlı mesai ve tarama kredisi yönetir. Kartlar toplantı kaydı, sorun takibi ve test kanıtı türlerindedir. `i18n.js` içindeki her vaka için belge kimliği, kaynak, özgünlük ve uzman cevabı ekipçe doğrulanmalıdır.
 
 | Gün | Karar noktaları | Öğrenme görevi |
 |---|---|---|

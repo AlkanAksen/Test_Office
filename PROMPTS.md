@@ -1514,3 +1514,7 @@ MP4 or link şimdi bu videoyu çekicez anlatım akışını nasıl olacağı iç
 - **Kullanıcı promptu (aynen):** projenin adı bu arada Test Office oldu test veznesi değil, tarayıcı butonuna gerek yok arşiv ile iade tepsisi arasında.
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, apply_patch, Chrome CDP, ReportLab ve FFmpeg.
 - **AI Özeti:** Oyunun Türkçe/İngilizce görünen adı ve belgeleri Test Office olarak güncellendi. Arşiv ile İade Tepsisi arasındaki ayrı Tarayıcı istasyonu kaldırıldı; Ek Kanıt Tara eylemi ve animasyonu korundu, iki dilde oyun akışı doğrulandı ve yerel teslim taslakları yenilendi.
+
+- **Kullanıcı promptu (aynen):** **KIYIPAY FİNANSAL TEKNOLOJİLER A.Ş.**   bu niye yazılı mesela bunu kaldır
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, apply_patch, Chrome CDP, ReportLab ve FFmpeg.
+- **AI Özeti:** Kurgusal şirket adının başlangıç başlığı, altbilgi, rota başlığı ve vaka kartından görünen kullanımları kaldırıldı; belgelerde bağlam adı genelleştirildi. Türkçe/İngilizce oyun akışı doğrulandı, ekran görüntüsü ve yerel teslim taslakları yenilendi.

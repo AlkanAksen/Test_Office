@@ -1,6 +1,6 @@
 # Test Office — TMMi v2.0 & TAMAR Interactive Learning Simulation
 
-**Test Office** is an interactive, browser-based educational game built for **SENG 440** at fictional **KıyıPay Financial Technologies**. You sit behind Process Inspection Booth `04` over three workdays (`08:00`–`17:00`), inspect process documentation submitted by engineering and quality stakeholders, spend limited work time and scan credits wisely, and make evidence-based verdicts aligned with **TMMi Framework v2.0** and **TAMAR**.
+**Test Office** is an interactive, browser-based educational game built for **SENG 440** in a fictional software company. You sit behind Process Inspection Booth `04` over three workdays (`08:00`–`17:00`), inspect process documentation submitted by engineering and quality stakeholders, spend limited work time and scan credits wisely, and make evidence-based verdicts aligned with **TMMi Framework v2.0** and **TAMAR**.
 
 It requires **zero installation, zero build step, and zero backend**: open `index.html` directly via `file://` or serve the directory over any static HTTP server.
 

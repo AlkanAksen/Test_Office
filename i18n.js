@@ -9,7 +9,6 @@ const UI_TEXT = {
 
     // Başlangıç ekranı
     startAria: 'Başlangıç ekranı',
-    startEyebrow: 'KIYIPAY FİNANSAL TEKNOLOJİLER A.Ş. · SÜREÇ VEZNESİ',
     startTitle: 'TEST OFFICE',
     startSub: 'TMMi v2.0 (K4 · K5) ve TAMAR (K6) Etkileşimli Öğrenme Simülasyonu',
     startDescHtml:
@@ -137,7 +136,7 @@ const UI_TEXT = {
     progressEyebrow: 'GÜN İLERLEMESİ',
     progressTodayLabel: 'Bugünkü dosya',
     sourceNote: 'TMMi Framework v2.0 (Seviye 3: K4, K5) ve TAMAR (K6) eğitim materyali. Kurulum gerektirmez.',
-    footerLeft: 'TEST OFFICE · KIYIPAY VAKASI',
+    footerLeft: 'TEST OFFICE · K4 / K5 / K6',
     footerRight: 'MERU STACK · OFFICE DESK KIT · HUMBLEPIXEL',
 
     // Geri bildirim modalı
@@ -193,7 +192,7 @@ const UI_TEXT = {
 
     // Dosya Rotası modalı
     routeCloseAria: 'Rotayı kapat',
-    routeEyebrow: 'KIYIPAY · 3 GÜNLÜK DOSYA ROTASI',
+    routeEyebrow: '3 GÜNLÜK DOSYA ROTASI',
     routeTitle: 'K4 · K5 · K6 Süreç Haritası',
     routeNodeDay: 'GÜN 0{day}',
     routeDetailTitle: 'Gün 0{day} ({date}) — {hint}',
@@ -212,7 +211,6 @@ const UI_TEXT = {
 
     // Start screen
     startAria: 'Start screen',
-    startEyebrow: 'KIYIPAY FINANCIAL TECHNOLOGIES · PROCESS INSPECTION BOOTH',
     startTitle: 'TEST OFFICE',
     startSub: 'TMMi v2.0 (K4 · K5) & TAMAR (K6) Interactive Learning Simulation',
     startDescHtml:
@@ -340,7 +338,7 @@ const UI_TEXT = {
     progressEyebrow: 'DAY PROGRESS',
     progressTodayLabel: "Today's cases",
     sourceNote: 'TMMi Framework v2.0 (Level 3: K4, K5) & TAMAR (K6) learning material. Runs directly in browser.',
-    footerLeft: 'TEST OFFICE · KIYIPAY CASE',
+    footerLeft: 'TEST OFFICE · K4 / K5 / K6',
     footerRight: 'MERU STACK · OFFICE DESK KIT · HUMBLEPIXEL',
 
     // Feedback modal
@@ -396,7 +394,7 @@ const UI_TEXT = {
 
     // File Route modal
     routeCloseAria: 'Close file route',
-    routeEyebrow: 'KIYIPAY · 3-DAY FILE ROUTE',
+    routeEyebrow: '3-DAY FILE ROUTE',
     routeTitle: 'K4 · K5 · K6 Process Map',
     routeNodeDay: 'DAY 0{day}',
     routeDetailTitle: 'Day 0{day} ({date}) — {hint}',
@@ -549,7 +547,7 @@ const DAYS_I18N = {
               type: 'meeting',
               title: 'Organizasyon & rol uyum toplantısı',
               kind: 'YÖNETİŞİM KAYDI · 10 KASIM',
-              body: 'KıyıPay Test Grubu’nun doğrudan Kalite Direktörlüğü’ne bağlı bağımsız raporlama hattı onaylandı. Test Mimarı, Test Uzmanı ve Otomasyon Mühendisi rolleri tanımlandı.',
+              body: 'Test grubunun doğrudan Kalite Direktörlüğü’ne bağlı bağımsız raporlama hattı onaylandı. Test Mimarı, Test Uzmanı ve Otomasyon Mühendisi rolleri tanımlandı.',
               foot: 'Onay: Mühendislik ve Kalite Direktörleri'
             },
             {
@@ -933,7 +931,7 @@ const DAYS_I18N = {
               type: 'meeting',
               title: 'Organization & role alignment meeting',
               kind: 'GOVERNANCE RECORD · 10 NOV',
-              body: 'KıyıPay Test Group’s independent reporting line directly under Quality Directorate was approved. Test Architect, Test Analyst, and Automation Engineer roles are defined.',
+              body: 'The test group’s independent reporting line directly under Quality Directorate was approved. Test Architect, Test Analyst, and Automation Engineer roles are defined.',
               foot: 'Approved by: Engineering & Quality Directors'
             },
             {
