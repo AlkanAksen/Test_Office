@@ -1500,3 +1500,7 @@ Bu dosya, SENG 440 proje yönergesindeki **Declarations (AI use declaration)** g
 - **Kullanıcı promptu (aynen):** tamam şimdi repoda oyunun çalışabileceği ve yönerge dosyaları harici dosyalar var mı
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve rg.
 - **AI Özeti:** İzlenen depo dosyaları sayıldı ve çalışma zamanında kullanılan beş web dosyası ile `assets/` ayrıldı. Ham `all-assets/`, Chrome profili `.browser-test/`, geliştirme betikleri, teslim taslakları ve ek referans görselleri belirlendi.
+
+- **Kullanıcı promptu (aynen):** tamam bunları repodan çıkartsana
+- **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve apply_patch.
+- **AI Özeti:** `.browser-test/`, `all-assets/`, `scripts/`, `output/submission/` ve `prototype-screenshot.png` Git takibinden çıkarıldı; yerel kopyalar korundu. `.gitignore`, README ve teslim durumu buna göre güncellenip yeni depoya gönderildi.

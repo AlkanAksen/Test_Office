@@ -1,3 +1,8 @@
 tmp/
 output/pdf/
 output/video/
+/.browser-test/
+/all-assets/
+/scripts/
+/output/submission/
+/prototype-screenshot.png

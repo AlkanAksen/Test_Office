@@ -4,7 +4,7 @@
 
 It requires **zero installation, zero build step, and zero backend**: open `index.html` directly via `file://` or serve the directory over any static HTTP server.
 
-![Test Booth Start Screen](prototype-screenshot.png)
+![Test Booth Start Screen](docs/screenshots/start.png)
 
 ---
 
@@ -164,14 +164,14 @@ node --check game.js
 ├── game.js                       # GAME_CONFIG, sprite canvas loop, resource/score logic, pause & route UI
 ├── quiz.js                       # Eight-item draft pre/post assessment and learning-outcome mapping
 ├── style.css                     # Pixel-art theme, 3-layer booth stacking, 9-slice parchment frames, responsive CSS
-├── prototype-screenshot.png      # Reference screenshot of the Start Screen
 ├── AGENTS.md                     # Repository workflow & mandatory PROMPTS.md logging rule
 ├── PROMPTS.md                    # Verbatim archive of project prompts and AI summaries
 ├── README.md                     # Technical documentation and setup guide
 ├── docs/
 │   ├── YONERGE_OZET.md           # Course requirement summary (K4–K6 scope, TMMi v2.0 rules)
 │   ├── TASARIM_DOSYASI_TASLAK.md # Draft learning design, alignment, mapping, misconception sections
-│   └── PILOT_KAYIT_SABLONU.md    # Anonymous real-participant pilot recording form
+│   ├── PILOT_KAYIT_SABLONU.md    # Anonymous real-participant pilot recording form
+│   └── screenshots/             # Screenshots for the learner guide and README
 └── assets/
     ├── characters/               # Visitor sprites (Maya, Victor, Rosa, Jade, Sam, Otto, Nina, Theo) + Clara portrait
     ├── office/                   # Booth furniture, inspection counter, desk tools, card & station icons

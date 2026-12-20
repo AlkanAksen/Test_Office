@@ -1,6 +1,6 @@
 # CO8_G15 teslim paketi durumu
 
-Bu klasördeki dosyalar **inceleme taslağıdır**. Hazırmış gibi teslim edilmemelidir.
+Bu dosya yereldeki **inceleme taslaklarını** listeler. `output/submission/` Git deposunda tutulmaz; teslim dosyaları ekipçe ayrıca paylaşılmalıdır. Taslaklar hazırmış gibi teslim edilmemelidir.
 
 | Yönergedeki dosya | Bu projedeki çıktı | Durum |
 |---|---|---|
@@ -16,4 +16,4 @@ Bu klasördeki dosyalar **inceleme taslağıdır**. Hazırmış gibi teslim edil
 2. TMMi/TAMAR eşleştirmeleri, uzman cevapları, sekiz soru ve en az üç kavram yanılgısı ekipçe doğrulanmalı; oyun metinleri ile PDF aynı hale getirilmeli.
 3. Diğer co-group takımıyla en az üç kişilik gerçek pilot yapılmalı; anonim ön/son sonuçları, gözlem ve revizyonlar `docs/PILOT_KAYIT_SABLONU.md` dosyasına işlenmeli.
 4. **En fazla beş dakikalık, anlaşılır sesli anlatımlı gerçek oynanış ekran kaydı** alınmalı. Yönerge anlatımın ekip üyelerinin kendi sesi olmasını ayrıca şart koşmuyor. Önizleme videosu ekran kaydı gereksinimini karşılamaz.
-5. Taslak belgeler güncellendikten sonra `scripts/export_draft_pdfs.py CO8_G15` yeniden çalıştırılmalı; yeni PDF'ler `submission/` klasörüne kopyalanmalı, ekipçe açılıp kontrol edilmeli ve `DRAFT` ibaresi yalnız tamamlandıklarında kaldırılmalı.
+5. Taslak belgeler güncellendikten sonra yerelde tutulan `scripts/export_draft_pdfs.py CO8_G15` yeniden çalıştırılmalı; yeni PDF'ler yerel `submission/` klasörüne kopyalanmalı, ekipçe açılıp kontrol edilmeli ve `DRAFT` ibaresi yalnız tamamlandıklarında kaldırılmalı.
