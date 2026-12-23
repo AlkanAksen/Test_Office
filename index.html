@@ -65,7 +65,7 @@
           <img src="assets/office/document_scanner.png" alt="">
           <div>
             <strong data-i18n="mech2Title">Kaynak Yönetimi</strong>
-            <small data-i18n="mech2Desc">Her gün 100 mesai süresi ve 3 tarama kredisiyle dengeli karar ver.</small>
+            <small data-i18n="mech2Desc">Her gün 100 mesai süresi ve 2 tarama kredisiyle dengeli karar ver.</small>
           </div>
         </div>
         <div class="mech-item">
@@ -132,7 +132,7 @@
             <small data-i18n="hudScanLabel">Tarama Kredisi</small>
             <div class="credit-row">
               <div id="creditPips" class="credit-pips" aria-hidden="true"></div>
-              <strong id="scanCreditsValue">3 / 3</strong>
+              <strong id="scanCreditsValue">2 / 2</strong>
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@
       <section class="window-panel" aria-label="Vezne penceresi" data-i18n-aria="windowAria">
         <div class="window-heading">
           <span data-i18n="incomingPerson">GELEN KİŞİ</span>
-          <span id="queueLabel">DOSYA 1 / 3</span>
+          <span id="queueLabel">DOSYA 1 / 4</span>
         </div>
         <div class="glass">
           <div class="glass-noise"></div>
@@ -171,6 +171,13 @@
           </div>
           <div class="counter-ledge" aria-hidden="true">
             <img class="counter-desk-img" src="assets/office/inspection_counter.png" alt="">
+            <div class="counter-props">
+              <img class="counter-prop prop-lamp" src="assets/office/counter_lamp.png" alt="">
+              <img class="counter-prop prop-notes" src="assets/office/counter_notes.png" alt="">
+              <img id="visitorDoc" class="visitor-doc" src="assets/office/counter_clipboard.png" alt="">
+              <img class="counter-prop prop-phone" src="assets/office/counter_phone.png" alt="">
+              <img class="counter-prop prop-pens" src="assets/office/counter_pen_cup.png" alt="">
+            </div>
           </div>
         </div>
         <div class="speaker">
@@ -225,11 +232,11 @@
         </div>
 
         <div class="desk-tools">
-          <button id="phoneButton" class="tool-button" type="button" title="Koordinatörden ipucu al (-4 süre)">
+          <button id="phoneButton" class="tool-button" type="button" title="Koordinatörden ipucu al (-6 süre)">
             <img src="assets/office/desk_phone.png" alt="Masa telefonu" data-i18n-alt="phoneAlt">
             <div>
               <span data-i18n="phoneLabel">Koordinatörü ara</span>
-              <small id="phoneCostHint">-4 mesai · İpucu</small>
+              <small id="phoneCostHint">-6 mesai · İpucu</small>
             </div>
           </button>
 
@@ -266,7 +273,7 @@
             <button id="scanButton" class="stamp request" type="button">
               <img src="assets/office/document_scanner.png" alt="">
               <span data-i18n="scanTitle">EK KANIT TARA</span>
-              <small>1 Kredi · -14 Süre</small>
+              <small>1 Kredi · -12 Süre</small>
             </button>
             <button id="returnButton" class="stamp return" data-verdict="return" type="button">
               <img src="assets/office/rubber_stamp.png" alt="">
@@ -313,7 +320,7 @@
           <span class="eyebrow" data-i18n="progressEyebrow">GÜN İLERLEMESİ</span>
           <div class="progress-line">
             <span data-i18n="progressTodayLabel">Bugünkü dosya</span>
-            <strong id="completedCount">0 / 3</strong>
+            <strong id="completedCount">0 / 4</strong>
           </div>
           <div class="pixel-progress" aria-hidden="true">
             <img class="pixel-progress-bg" src="assets/map/progress-empty.png" alt="">
@@ -434,7 +441,7 @@
           </div>
           <div class="rule-list">
             <p data-i18n-html="rulesItem1Html"><b>Uygun (+10 / -15)</b> — Mevcut kartlar iddiayı eksiksiz destekliyorsa Arşiv'e yolla.</p>
-            <p data-i18n-html="rulesItem2Html"><b>Ek Kanıt Tara (+5 / -3)</b> — Karar için kritik bilgi eksikse 1 kredi + 14 süre ile yeni kart iste.</p>
+            <p data-i18n-html="rulesItem2Html"><b>Ek Kanıt Tara (+5 / -3)</b> — Kritik bilgi eksikse 1 kredi + 12 süre ile ek kart getir; yeni kartı ilk kez açmak 3 süre harcar.</p>
             <p data-i18n-html="rulesItem3Html"><b>İade Et (+10 / -10)</b> — Kayıtlar iddiayla çelişiyor veya açık sorun gösteriyorsa İade Tepsisi'ne gönder.</p>
           </div>
         </div>
@@ -442,7 +449,7 @@
         <div class="rules-page rules-right">
           <div class="rule-list">
             <p data-i18n-html="rulesItem4Html"><b>3 Kart Türü</b> — Toplantı Kaydı, Sorun Takip Listesi ve Test Kanıtı ve Sonuç Kaydı.</p>
-            <p data-i18n-html="rulesItem5Html"><b>Kaynak Dengesi</b> — Her gün 100 mesai süresi ve 3 tarama kredisi yenilenir. Gereksiz tarama hem kredi hem -3 puan kaybettirir.</p>
+            <p data-i18n-html="rulesItem5Html"><b>Kaynak Dengesi</b> — Her gün 100 mesai süresi ve 2 tarama kredisi yenilenir. İlk kart okuma 3 (tekrar okuma 0), koordinatör ipucu 6, karar 8 süre harcar.</p>
           </div>
           <p class="rules-small" data-i18n="rulesSmall">Bu damgalar oyunun öğrenme kararlarıdır; resmi TAMAR derecelendirme ölçeği değildir.</p>
           <button id="closeRules" class="primary-button" type="button"><span data-i18n="rulesCloseBtn">Masaya dön</span><span>→</span></button>

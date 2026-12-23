@@ -2132,3 +2132,582 @@ Preserving the actual gameplay state during tutorial replay is essential.
 - **Kullanıcı promptu (aynen):** tamam son değişiklikleri pushla
 - **Tarih / araç/model:** 2026-12-23 (Europe/Istanbul), Codex (GPT-6), Git
 - **AI Özeti:** İnteraktif rehber değişiklikleri ve prompt kayıtları kontrol edilerek main dalında commit edildi ve GitHub deposuna gönderildi.
+
+
+- **Kullanıcı promptu (aynen):**
+
+# Test Office – Work-Time Balancing, Scenario Standards, and Desk Visual Improvements
+
+Analyze the existing Test Office project and implement the changes described below.
+
+First, read `AGENTS.md` and inspect the current implementation before making changes. The project uses vanilla HTML, CSS, and JavaScript. Preserve the existing architecture and avoid introducing unnecessary frameworks, dependencies, or unrelated systems.
+
+Use the provided screenshot as the visual reference, especially for the employee/counter area on the left side of the screen.
+
+---
+
+## 1. Rebalance Work Time and Resource Management
+
+The current daily work-time allowance is 100 units, but resource consumption does not make time management meaningful enough. The player should have to make decisions about how to spend limited resources.
+
+### Updated resource configuration
+
+Update `GAME_CONFIG.resources` in `game.js` using the following values:
+
+| Resource / Action | New Value |
+|---|---:|
+| Daily work time | 100 |
+| Daily scan credits | 2 |
+| First-time opening and reading of a document | 3 work units |
+| Reopening a previously read document | 0 work units |
+| Evaluating additional evidence | 5 work units |
+| Requesting a coordinator hint | 3 work units |
+| Scanning for additional evidence | 14 work units + 1 scan credit |
+| Making a case decision | 10 work units |
+
+All costs must be managed through the central configuration rather than duplicated as hardcoded values across different functions.
+
+### Document reading and rereading
+
+- Opening and reading a document for the first time must cost 3 work units.
+- Reopening a document that has already been read must be free.
+- This rule applies to both the initial documents and additional evidence obtained through the Scanner.
+- Players must be able to reopen and reread documents as many times as necessary without additional charges.
+- Track first-time reading using the existing `opened` Set or an appropriate state mechanism.
+- Re-rendering a document, changing the language, or switching between documents must never accidentally trigger another reading charge.
+
+### Additional evidence evaluation cost
+
+Scanning for additional evidence and evaluating that evidence are separate actions.
+
+- When additional evidence is retrieved through the Scanner, opening it for the first time must apply the normal first-time reading cost.
+- Evaluating the additional evidence must cost an additional 5 work units.
+- This evaluation cost must only be charged once for each piece of additional evidence.
+- Reopening or rereading the same additional evidence must not trigger another evaluation charge.
+- If there is no explicit evaluation action in the current interface, integrate this cost into the most appropriate existing workflow. Do not create an unnecessarily complicated new screen just for this purpose.
+
+### Prevent players from getting stuck when work time reaches zero
+
+This is particularly important.
+
+Currently, `updateActionButtons()` uses `timeOver` to disable both approval and return actions. The game may also show the end-of-day screen when work time reaches zero while the player is still opening a mandatory document.
+
+Fix this behavior.
+
+1. When work time reaches zero, prevent new resource-consuming optional actions:
+   - New optional document reading.
+   - New Scanner operations.
+   - New coordinator hint requests.
+   - New additional-evidence evaluations.
+
+2. Never leave the player unable to finish the current case:
+   - Mandatory documents that have not yet been opened must remain accessible, even if work time reaches zero.
+   - Previously opened documents must always remain freely accessible.
+   - The player must be able to inspect all mandatory evidence.
+   - The player must still be able to approve or return the case.
+   - If insufficient work time remains for a decision, allow the decision to complete without charging additional time. Work time must never become negative.
+
+3. Do not trigger the end-of-day screen simply because work time reaches zero while a case is still active. Allow the player to finish the current case before evaluating the remaining daily progression.
+
+4. Make sure this behavior does not break the current game state, animations, or case transitions.
+
+### Daily scan credits
+
+Reduce daily scan credits from 3 to 2.
+
+Review the existing nine scenarios:
+- Day 1 has one case requiring additional evidence.
+- Day 2 has one case requiring additional evidence.
+- Day 3 has two cases requiring additional evidence.
+
+Two daily credits should be sufficient for the current scenarios.
+
+Make sure scan credits reset to 2/2 at the beginning of each new day.
+
+---
+
+## 2. Validate Work-Time Balance Against Actual Scenarios
+
+Changing costs alone is not sufficient. Calculate the expected total resource consumption for each day using the actual existing scenarios.
+
+Include:
+- The actual number of initial documents in each case.
+- First-time document reading costs.
+- Free document rereading.
+- Required Scanner operations.
+- Additional evidence evaluation costs.
+- Decision costs for all three cases.
+- Optional coordinator hint usage.
+
+Pay particular attention to Day 3, since two of its cases require additional evidence and may consume more resources than the other days.
+
+**Target balance:** Players should have enough time to carefully read and evaluate the documents, retrieve necessary additional evidence, and request coordinator assistance when appropriate. However, using every optional action without considering resource limitations should make work-time management meaningful.
+
+Keep the daily allowance at 100 for now.
+
+If your calculations show that the required actions cannot reasonably fit within the available time, report the issue instead of arbitrarily changing costs just to hide the problem.
+
+Produce a short daily resource-cost table based on the actual scenarios and update the outdated resource descriptions in `README.md`.
+
+---
+
+## 3. Establish Content Standards for New Cases: K4, K5, K6, TMMi, and TAMAR
+
+The game may receive additional cases and scenarios in the future. Inspect the existing scenario structure and establish a clear content standard to ensure that every new case fits the educational scope.
+
+The game's educational scope includes:
+
+- **K4 – Test Organization, Test Training Program, Test Process and Integration**
+- **K5 – Peer Reviews, Non-functional Testing**
+- **K6 – TAMAR assessment, evidence validation, rating, maturity-level decisions, and improvement recommendations**
+
+### Mandatory content requirements for new scenarios
+
+Every new case must:
+
+1. Clearly belong to a specific topic within K4, K5, or K6.
+2. Accurately represent the relevant TMMi v2.0 process area or TAMAR assessment topic.
+3. Go beyond simply mentioning the topic name. The player must be able to apply the relevant concept while evaluating the case.
+4. Present an evaluable relationship between the employee's claim and the objective evidence in the case.
+5. Require the player to compare and interpret the available documents.
+6. Avoid unnecessarily encouraging Scanner usage. Recognizing that the existing documents are already sufficient for a decision should also be an important learning outcome.
+7. Clearly establish why additional evidence is necessary whenever a case requires a scan.
+
+### Scenario data structure
+
+Preserve the existing `DAYS_I18N` and scenario data structure.
+
+New scenarios should follow the existing structure and include the following fields where appropriate:
+
+- Employee name and role.
+- K4/K5/K6 topic label.
+- Case title.
+- Employee claim (`claim`).
+- Employee dialogue (`dialogue`).
+- Coordinator hint (`hint`).
+- Two or three initial documents.
+- Whether additional evidence is required (`needsScan`).
+- Additional document retrieved through the Scanner (`scanDocument`).
+- Correct decision (`finalCorrect`).
+- Decision explanation (`explanation`).
+- Relevant TMMi v2.0 or TAMAR reference (`basis`).
+
+### Content accuracy requirements
+
+- Do not confuse TMMi v2.0 process areas with TAMAR assessment concepts.
+- Do not present terminology from older TMMi versions as current TMMi v2.0 terminology.
+- Never invent page numbers, targets, practices, activities, or references that cannot be verified in the available source material.
+- Cover TAMAR in the context of assessment planning, evidence collection and validation, rating, maturity-level decisions, and improvement recommendations.
+- When creating new scenarios, inspect the existing educational materials and relevant PDF sources available in the project.
+- If the educational accuracy of a scenario cannot be verified, report the uncertainty instead of inventing content.
+
+Turkish and English scenario content must remain consistent. Add new text through the existing centralized localization structure in `i18n.js`.
+
+**Important:** Do not modify the scoring system as part of this task. Preserve all existing correct/incorrect decision points, scan-related points, and score calculation mechanisms. Only change resource and work-time mechanics.
+
+---
+
+## 4. Add Perspective-Compatible Desk Accessories
+
+The current employee area on the left contains a bookshelf, notice board, cabinet, and foreground counter. The counter looks somewhat empty.
+
+Inspect the entire `assets/` directory and reuse existing pixel-art assets that fit the current visual style.
+
+Look for:
+- A desk lamp.
+- A desk telephone.
+- A pen holder or similar small office accessories.
+- Suitable document and stationery props.
+
+Some relevant assets may include:
+- `assets/office/desk_phone.png`
+- `assets/office/clipboard.png`
+
+Inspect these and other available office assets. If a desk lamp is not available in the expected folder, check other asset directories before deciding that one is missing.
+
+### Placement requirements
+
+- Accessories must match the perspective of the existing counter.
+- Scale them appropriately relative to the employee and desk.
+- They must look like they are resting on the counter surface, not floating above it.
+- Place fixed accessories such as the telephone and lamp toward the sides of the counter.
+- Keep the center of the counter clear for the employee's documents.
+- Do not obstruct the employee, character animation, or existing interaction areas.
+- Preserve the existing layer order of the bookshelf, notice board, cabinet, employee, and counter.
+- Ensure that accessories remain correctly positioned in responsive layouts.
+- Preserve the pixel-art appearance. Do not blur, unnecessarily redraw, or distort the assets.
+
+The goal is not to fill the counter with random objects. It should look like a functional document-review workstation.
+
+---
+
+## 5. Employees Must Place Their Documents on the Counter and Take Them When Leaving
+
+This is an important visual improvement.
+
+Currently, the employee:
+1. Walks onto the screen when a new case begins.
+2. Waits at the counter while the player handles the case.
+3. Walks off-screen after the case is completed.
+
+Preserve this existing animation flow and integrate document movement into it.
+
+### When an employee arrives
+
+- The employee should appear to carry a clipboard, paper, or suitable document object while walking toward the counter.
+- Prefer an existing asset such as `assets/office/clipboard.png`, but inspect other suitable document assets as well.
+- Once the employee reaches their position, the document should appear to be placed on the center of the counter.
+- The document must be clearly visible on the counter surface.
+- Its size must be appropriate relative to the character and desk.
+
+### While the employee is waiting
+
+- The document must remain on the counter.
+- It should stay visible while the player reviews the case.
+- It must not overlap fixed desk accessories such as the lamp or telephone.
+- It must not cover the employee's face or body.
+
+### When the employee leaves
+
+- Once the case is completed, the employee should leave using the existing `walkOut` animation.
+- The document must not disappear abruptly or remain on the counter after the employee has left.
+- Animate the document so that it appears to be picked up and carried away by the employee.
+- Synchronize its movement with the direction and duration of the existing `walkOut` animation.
+- Once the employee has completely left the screen, the document should also be removed.
+- Before the next employee arrives, make sure the previous employee's document has been cleared.
+
+### Technical implementation
+
+The existing character animation uses the following mechanisms in `game.js`:
+
+- `personState`
+- `setPersonAnim()`
+- `animationLoop()`
+- `walkIn`
+- `walkOut`
+
+Requirements:
+
+- Do not rewrite or break the existing Canvas-based character animation.
+- You may use a separate DOM layer for the document or another lightweight visual layer compatible with the current implementation.
+- Synchronize document movement with the employee's `offsetX` or existing animation progress.
+- Ensure that no previous document remains when a new employee arrives.
+- Handle `prefers-reduced-motion` appropriately for document transitions.
+- If an animation is interrupted, the game is paused, or cases transition quickly, keep the visual state consistent.
+- If the employee animation stops in the pause menu, the document animation must stop as well.
+- Prevent visual overlap between the previous employee's cleanup and the next employee's arrival.
+
+---
+
+## 6. Expected Visual Result
+
+The final counter area should communicate the following sequence naturally:
+
+1. An employee walks toward the counter.
+2. The employee appears to place their document on the center of the desk.
+3. The document remains on the counter while the player reviews the case.
+4. When the case is completed, the employee takes the document and walks away.
+5. Fixed accessories such as a desk lamp, telephone, and small office objects create a believable workstation atmosphere.
+
+Integrate these changes naturally into the existing screen design. New animations must not interfere with character movement or case-transition timing.
+
+---
+
+## 7. Testing and Verification
+
+Run the following checks after implementation.
+
+### Work-time tests
+
+- Opening a document for the first time deducts 3 work units.
+- Reopening the same document does not deduct any work time.
+- Changing the language does not trigger another reading charge.
+- Opening additional evidence for the first time applies the reading cost.
+- Additional evidence evaluation costs 5 work units only once.
+- Daily scan credits reset to 2.
+- Requesting a coordinator hint deducts 3 work units.
+- Making a decision costs 10 work units when sufficient time is available.
+- When work time reaches zero, the player can still read mandatory documents and make a decision.
+- Work time never becomes negative.
+- The end-of-day flow works correctly after the active case is completed.
+
+### Scenario tests
+
+- The content and correct decisions of all nine existing scenarios remain unchanged.
+- K4/K5/K6 labels are preserved.
+- Existing additional-evidence requirements remain unchanged.
+- The new scenario standard is compatible with the existing data structure.
+- Turkish and English content remain consistent.
+
+### Visual tests
+
+- Desk accessories match the counter perspective.
+- There is sufficient space in the center for employee documents.
+- The document appears on the counter when an employee arrives.
+- The document leaves with the employee.
+- No previous document remains when the next employee arrives.
+- Pause and reduced-motion behavior remain functional.
+- Desk accessories do not overlap on smaller screens.
+
+---
+
+## 8. Documentation
+
+- Update the resource-management and gameplay descriptions in `README.md` to reflect the new mechanics.
+- Briefly document the content standard for adding new cases.
+- Follow `AGENTS.md` instructions regarding prompt history. If required, add a concise summary of this implementation to `PROMPTS.md`.
+- Verify that the existing scenarios and scoring system have not been unintentionally modified.
+
+---
+
+## Final Constraints
+
+- Do not modify the scoring system.
+- Do not arbitrarily rewrite the content of the existing nine scenarios.
+- Keep the educational focus on K4/K5/K6 and TMMi v2.0 / TAMAR.
+- Do not rewrite the existing character animation system.
+- Prefer existing visual assets over generating new ones.
+- Do not introduce unnecessary UI elements or complicated animation systems.
+- Do not create visual-only elements that appear functional but have no actual behavior.
+- After implementation, report:
+  - Which files were modified.
+  - Which resource costs were updated.
+  - How the daily work-time balance was calculated.
+  - Which tests were performed and their results.
+  - Any remaining issues or unverified content references.
+- **Tarih / araç/model:** 2026-12-23 (Europe/Istanbul); Antigravity (Gemini Carbon).
+- **AI Özeti:** Mesai ve tarama kaynak ekonomisi yeniden dengelendi (2 tarama kredisi, 3 birim ilk belge okuma, 0 birim tekrar okuma, 5 birim tek seferlik ek kanıt değerlendirme, 3 birim ipucu, 14 birim tarama, 10 birim karar ve sıfır mesaide kilitlenmeme koruması). Mevcut spin şeritlerinden ön cepheli 5 piksel-art banko görseli (`counter_lamp`, `counter_notes`, `counter_phone`, `counter_pen_cup`, `counter_clipboard`) çıkarılıp vezne bankosuna yerleştirildi ve çalışanın belge getirip/bırakıp/götürme animasyonu `personState` ile senkronize edildi. K4/K5/K6 yeni vaka standardı ve günlük mesai denge tablosu `README.md` ve `i18n.js` içinde belgelendi; mevcut 9 senaryo ve puanlama sistemi korundu.
+
+
+- **Kullanıcı promptu (aynen):**
+
+# Test Office – Follow-up Improvements: Desk Lamp, Evidence Reading, Workload Balance, and Review Notes
+
+Please inspect the latest project implementation and apply the following corrections. Preserve the existing architecture, visual style, game mechanics, and localization system. Do not make unrelated changes.
+
+## 1. Enlarge the Desk Lamp
+
+The desk lamp added to the counter is currently too small.
+
+- Increase its size moderately so it is more noticeable and visually balanced with the desk telephone and other accessories.
+- Preserve its pixel-art appearance and original aspect ratio.
+- Keep it positioned naturally on the counter surface.
+- Make sure it does not overlap the employee's documents or the central document placement area.
+- Check its appearance at different screen sizes.
+
+Do not unnecessarily resize the other desk accessories.
+
+## 2. Remove the Separate Additional Evidence Evaluation Action
+
+The current implementation includes an action similar to:
+
+`Evaluate Additional Evidence (-5 Time)`
+
+I did not request this interaction. Remove it completely.
+
+Additional evidence must work exactly like every other document in the game.
+
+### Required behavior
+
+- When the player uses the Scanner, the additional evidence is retrieved and added to the available document cards.
+- The additional evidence appears alongside the other documents.
+- The player clicks its card to open and read it, just like any other document.
+- Its first opening costs the same amount of work time as opening any other document.
+- Reopening it later must be free.
+- There must be no separate evaluation button, evaluation confirmation, evaluation state, or additional 5-unit evaluation charge.
+- Remove any UI labels, notifications, tooltips, or documentation referring to a separate evidence evaluation action.
+
+The entire additional-evidence workflow should be:
+
+**Scan → Additional evidence appears → Open and read → Use the information to make a decision.**
+
+Do not introduce another step between reading the evidence and making a decision.
+
+Preserve the existing Scanner cost and scan-credit behavior unless a change is explicitly required by the work-time balancing section below.
+
+## 3. Increase the Daily Case Count to Four
+
+The daily workload is currently too small. Increase the number of cases from 3 to **4 cases per day**.
+
+The game currently has three days. Preserve this structure:
+
+- Day 1: 4 cases
+- Day 2: 4 cases
+- Day 3: 4 cases
+
+This means the game should contain 12 cases in total.
+
+### Scenario requirements
+
+- Preserve all existing nine cases, including their claims, documents, correct decisions, explanations, and educational references.
+- Add one new case to each day.
+- Each new case must fit the educational scope of the day.
+- Day 1 and Day 2 should remain focused on the relevant K4/K5 topics.
+- Day 3 should remain focused on K6 and TAMAR.
+- Follow the existing scenario data structure in `i18n.js`.
+- Provide consistent Turkish and English content.
+- New cases must contain realistic documents and evidence that allow the player to make a justified decision.
+- Do not create filler cases just to increase the case count.
+
+Update all relevant UI elements and progression logic to reflect four cases per day, including:
+- Current case indicators (e.g. `DOSYA 2 / 4`).
+- Daily progress indicators.
+- Route/progression cards.
+- End-of-day summaries.
+- Case completion calculations.
+- Any other hardcoded references to three daily cases.
+
+Make sure no part of the interface still incorrectly displays a daily total of three.
+
+## 4. Rebalance Work Time for Four Cases
+
+The current 100 work-time units are still too generous. Even after increasing the workload, the player should not be able to perform every optional action without considering the consequences.
+
+Keep the daily work-time allowance at **100**, but adjust the costs to create meaningful resource management.
+
+Use the following initial balancing values:
+
+| Action | Work-time cost |
+|---|---:|
+| Opening a document for the first time | 3 |
+| Reopening an already opened document | 0 |
+| Coordinator hint request | 6 |
+| Scanner operation | 12 |
+| Making a case decision | 8 |
+| Separate additional evidence evaluation | Removed |
+
+Daily scan credits should remain at 2.
+
+### Balancing goals
+
+The player must be able to complete all four cases in a day through careful resource management.
+
+However:
+- Calling the coordinator repeatedly should make it difficult to finish the day.
+- Using unnecessary Scanner operations should create a meaningful resource cost.
+- Opening every document for the first time should consume work time.
+- Reopening previously read documents should always be free.
+- Making decisions should consume work time.
+- Players should have to decide when additional evidence is actually necessary.
+
+### Calculate the actual daily costs
+
+Do not simply apply the table without checking the resulting balance.
+
+Calculate the expected work-time consumption for each of the three days using the actual four cases and their document counts.
+
+Include:
+- First-time reading costs for all initial documents.
+- First-time reading costs for scanned additional evidence.
+- Scanner operation costs.
+- Decision costs for all four cases.
+- Optional coordinator requests.
+
+Use these calculations to verify that:
+
+1. A player who reads the necessary documents, makes all four decisions, and uses only genuinely necessary scans can complete the day.
+2. A player who repeatedly requests coordinator hints or performs unnecessary scans can run out of work time.
+3. Running out of work time never prevents the player from finishing the currently active case.
+4. The balance is reasonably consistent across all three days.
+
+The target is a meaningful distinction between careful and wasteful play. Do not make the game impossible to complete through normal, sensible decisions.
+
+If the actual document counts or scan requirements make the proposed costs unbalanced, adjust the costs slightly and explain why. Do not increase the daily work-time allowance above 100.
+
+### Important: Work-time exhaustion behavior
+
+Preserve the previously requested safety rules:
+
+- Mandatory documents must remain accessible even if work time reaches zero.
+- Previously opened documents must always be free to reopen.
+- The player must still be able to make a decision on the active case.
+- Work time must never become negative.
+- Do not trigger the end-of-day screen while the player is still handling an unfinished case.
+- Complete the current case before transitioning to the end-of-day flow.
+
+Do not modify the scoring system. Existing score values and score calculations must remain unchanged.
+
+## 5. Preserve Review Notes When Cases Are Archived or Returned
+
+There is an issue with the notes written through the **Review Note** feature.
+
+When the player writes a note for a case and then sends that case to either the Archive or the Return Tray, the note must remain associated with that case.
+
+### Required behavior
+
+- A note written for a case must be saved in that case's state.
+- When the player approves a case and sends it to the Archive, the note must be included in the archived case record.
+- When the player returns a case and sends it to the Return Tray, the note must also be included in the returned case record.
+- The note must appear directly under the relevant case information in the Archive or Return Tray details.
+- If the player did not write a note, do not display an empty or misleading note section.
+- Notes must remain associated with the correct case even after several cases have been completed.
+- Notes must not accidentally appear under another employee's case.
+- Preserve the note's original content, language, and formatting as much as the current UI supports.
+
+### Display example
+
+**Case information**
+- Employee: Sam
+- Case: Load & Reliability
+- Decision: Approved
+- Date: 26 November
+
+**Review Note**
+
+[The note written by the player]
+
+Place the note below the case information, not in a separate unrelated interface.
+
+Make sure the same behavior works for both the Archive and Return Tray.
+
+Also verify that notes remain available when reopening archived or returned case details.
+
+## 6. Testing and Verification
+
+After implementation, verify the following:
+
+### Desk
+- The desk lamp is visibly larger.
+- It still matches the pixel-art style.
+- It does not overlap the document placement area or other accessories.
+
+### Additional evidence
+- Scanner retrieves the additional evidence.
+- Additional evidence appears as a normal document card.
+- Opening it for the first time has the standard document reading cost.
+- Reopening it is free.
+- No separate evaluation action or evaluation cost remains anywhere in the interface or code.
+
+### Daily workload
+- Each day contains exactly four cases.
+- There are 12 cases in total.
+- All existing nine cases remain unchanged.
+- The three new cases fit the educational scope.
+- UI counters and progression indicators show the correct totals.
+- Work-time calculations are checked against the actual document counts and scan requirements.
+- Sensible play is completable, while wasteful resource usage can exhaust the daily allowance.
+
+### Review notes
+- Notes are saved with the correct case.
+- Notes appear in the Archive after approval.
+- Notes appear in the Return Tray after returning a case.
+- Cases without notes do not show empty note sections.
+- Notes do not get mixed up between different cases.
+
+### Final constraints
+- Do not modify the scoring system.
+- Do not rewrite existing scenarios unnecessarily.
+- Preserve the K4/K5/K6 and TMMi v2.0 / TAMAR educational focus.
+- Preserve the existing character animations and employee document handover behavior.
+- Keep Turkish and English localization consistent.
+- Update `README.md` to reflect the new daily workload and resource costs.
+
+After implementation, provide a concise report containing:
+1. Files modified.
+2. Final work-time costs.
+3. Daily resource calculations for all three days.
+4. The three new cases added and their educational topics.
+5. How review notes are stored and displayed.
+6. Tests performed and any remaining issues.
+- **Tarih / araç/model:** 2026-12-24 (Europe/Istanbul); Antigravity (Gemini Carbon).
+- **AI Özeti:** Banko lambası oran korunarak büyütüldü (`64×72` masaüstü / `48×54` mobil), ayrı ek kanıt değerlendirme adımı (`-5` süre, buton, durum ve metinler) tamamen kaldırıldı. Her güne K5/K6 uyumlu birer yeni vaka (`d1-c4`, `d2-c4`, `d3-c4`) eklenerek oyun günlük 4 / toplam 12 vakaya çıkarıldı, mesai maliyetleri yeniden dengelendi (`3/0/6/12/8`, günlük `100` mesai / `2` tarama kredisi) ve İnceleme Notları Arşiv / İade Tepsisi kayıtlarına eklenerek yalnızca dolu olduğunda ilgili vakanın altında gösterilecek şekilde korundu.

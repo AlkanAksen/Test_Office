@@ -39,24 +39,37 @@ Each scenario contains **2 initial cards** (requiring careful check for missing 
 | `tracking` | Sorun Takip Listesi | Issue Tracking List | Tracks open/closed defects, action follow-ups, team compliance gaps, or TAMAR goal ratings (`F`/`L`/`P`). |
 | `evidence` | Test Kanıtı ve Sonuç Kaydı | Test Evidence & Results | Holds sprint defect logs, release sign-offs, load/soak metrics, security test outputs, and interview matrices. |
 
-### Educational Coverage (K4 · K5 · K6 · 3 Workdays · 9 Scenarios)
+### Educational Coverage (K4 · K5 · K6 · 3 Workdays · 12 Scenarios)
 
 | Day | Date | Scenario ID | Visitor | Unit & Topic Coverage | Cards on Desk | Scan Needed? | Correct Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Day 1** | 25 Nov | `d1-c1` | Maya | **K4 · 3.2 Test Training Program** (on-the-job effectiveness, p. 86) | `meeting`, `tracking` | Yes (`evidence`) | **Return** |
 | **Day 1** | 25 Nov | `d1-c2` | Victor | **K5 · 3.5 Peer Reviews** (issue verification & closure, pp. 105–106) | `meeting`, `tracking` | No | **Return** |
 | **Day 1** | 25 Nov | `d1-c3` | Rosa | **K4 · 3.1 Test Organization** (independent reporting & roles) | `meeting`, `tracking`, `evidence` | No | **Approve** |
+| **Day 1** | 25 Nov | `d1-c4` | Theo | **K5 · 3.5 Peer Reviews** (checklist prep & verified closure, pp. 103–106) | `meeting`, `tracking`, `evidence` | No | **Approve** |
 | **Day 2** | 26 Nov | `d2-c1` | Jade | **K4 · 3.3 Test Process and Integration** (consistent SDLC gates) | `meeting`, `tracking`, `evidence` | No | **Return** |
 | **Day 2** | 26 Nov | `d2-c2` | Sam | **K5 · 3.4 Non-functional Testing** (measurable SLA verification) | `meeting`, `tracking` | Yes (`evidence`) | **Approve** |
 | **Day 2** | 26 Nov | `d2-c3` | Otto | **K5 · 3.5 & 3.4 Security Review** (prep/checklists & security coverage) | `meeting`, `evidence` | No | **Return** |
+| **Day 2** | 26 Nov | `d2-c4` | Rosa | **K5 · 3.4 Non-functional Testing** (failover RTO/RPO execution log, pp. 97–98, 101) | `meeting`, `tracking` | Yes (`evidence`) | **Return** |
 | **Day 3** | 27 Nov | `d3-c1` | Nina | **K6 · TAMAR Planning & Evidence** (artifact + interview corroboration) | `meeting`, `tracking` | Yes (`evidence`) | **Approve** |
 | **Day 3** | 27 Nov | `d3-c2` | Victor | **K6 · TAMAR Rating & Level Decision** (no level attainment with `P` rating) | `meeting`, `tracking`, `evidence` | No | **Return** |
 | **Day 3** | 27 Nov | `d3-c3` | Theo | **K6 · TAMAR-linked Improvement Recommendation** (priority, budget, pilot criteria from course material) | `meeting`, `tracking` | Yes (`evidence`) | **Approve** |
+| **Day 3** | 27 Nov | `d3-c4` | Otto | **K6 · TAMAR Level Prerequisite** (Level 2 prerequisite for Level 3, pp. 14–15, 28–29) | `meeting`, `tracking`, `evidence` | No | **Return** |
 
 ### Resource, Scoring & Station Mechanics
-- **Resources (`GAME_CONFIG.resources`):** Each workday refreshes to **100 work time units** and **3 scan credits**. Opening a card (`-3`), requesting Coordinator Clara's hint (`-4`), scanning additional evidence (`1 credit` + `-14` time), and submitting a verdict (`-10`) deduct work time and advance the workday clock (`08:00` → `17:00`).
+- **Resources (`GAME_CONFIG.resources`):** Each workday refreshes to **100 work time units** and **2 scan credits**. First-time card opening (`-3`, including scanned evidence cards), reopening an already-read card (`0`, free), requesting Coordinator Clara's hint (`-6`, free to re-view), scanning additional evidence (`1 credit` + `-12` time), and submitting a verdict (`-8`, clamped safely at `0` so active cases never soft-lock) deduct work time and advance the workday clock (`08:00` → `17:00`).
 - **Evidence-Based Scoring (`GAME_CONFIG.scoring`):** Correct approval (`+10`), correct return (`+10`), justified scan (`+5`), unnecessary scan (`-3`), incorrect approval (`-15`), incorrect return (`-10`). Double-scoring per case is blocked via flags inside `caseState`.
-- **Interactive Stations:** **Archive** displays approved records; **Return Tray** stores returned dossiers with points and expert alignment status. The separate **Scan Evidence** action retrieves missing scenario-specific evidence once per case.
+- **Interactive Stations:** **Archive** displays approved records; **Return Tray** stores returned dossiers with employee, unit, decision, date, expert alignment, points, and the player's saved **Review Note** (omitted when blank). The separate **Scan Evidence** action retrieves missing scenario-specific evidence once per case as a standard readable card.
+
+### Daily Work-Time & Scan-Credit Balance (Actual 12 Scenarios)
+
+| Day | Scenarios | Initial Cards (×3) | Required Scans (12+3 = 15) | Decisions (×8) | Required Total | With 4 Hints (×6) | Credits Used |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Day 1** | `d1-c1`–`d1-c4` | 10 cards = 30 | 1 scan = 15 | 4 × 8 = 32 | **77 / 100** | 101 (95 w/ 3 hints) | **1 / 2** |
+| **Day 2** | `d2-c1`–`d2-c4` | 9 cards = 27 | 2 scans = 30 | 4 × 8 = 32 | **89 / 100** | 113 (95 w/ 1 hint) | **2 / 2** |
+| **Day 3** | `d3-c1`–`d3-c4` | 10 cards = 30 | 2 scans = 30 | 4 × 8 = 32 | **92 / 100** | 116 (98 w/ 1 hint) | **2 / 2** |
+
+*Note: On Day 1, wasting the second scan credit costs +15 (`92 / 100`, leaving room for at most 1 hint before hitting `98 / 100`); calling Clara on all 4 cases exceeds `100` (`101`). On Day 2 and Day 3, both scan credits are required, leaving `11` and `8` buffer units respectively (enough for 1 hint each, while 2+ hints exhaust daily work time). If time hits `0` mid-case, optional actions are blocked while mandatory cards and verdict stamps stay unlocked so the player finishes the active case before the Day End summary.*
 
 ---
 
@@ -67,7 +80,7 @@ Only standard web platform technologies exist in this repository—**no framewor
 
 - **HTML5 (`index.html`):** Semantic layout for the Start Screen, HUD Topbar, Inspection Booth, Desk Panel, File Route Sidebar, and six interactive modals (`pauseMenuOverlay`, `feedbackOverlay`, `dayEndOverlay`, `trayOverlay`, `rulesOverlay`, `routeOverlay`).
 - **CSS3 (`style.css`):** Responsive grid/flexbox layouts, CSS custom properties (`:root`), `border-image` 9-slice parchment frames (`paper-9slice.png`), pixel-art crisp rendering (`image-rendering: pixelated`), non-blocking toast animations (`.score-toast`), and breakpoints (`1150px`, `820px`, `730px`, `640px`, `420px`, plus `prefers-reduced-motion`).
-- **Vanilla ES6+ JavaScript (`i18n.js`, `game.js`):** Loaded sequentially with `<script defer>` in global scope so the app works identically under `file://` (without ES module CORS restrictions) and HTTP.
+- **Vanilla ES6+ JavaScript (`i18n.js`, `game.js`, `guide.js`, `quiz.js`):** Loaded sequentially with `<script defer>` in global scope so the app works identically under `file://` (without ES module CORS restrictions) and HTTP.
 - **HTML5 Canvas 2D API:** Renders sprite-sheet character animations (`personCanvas` with `idle`, `walk`, `waving`) and Coordinator Clara's portrait (`claraPortrait` with `still`) using exact per-character crop bounds (`CROP`).
 - **Web Storage (`localStorage`):** Persists the selected UI language under `'testVeznesi_lang'` inside `try/catch` guards.
 
@@ -75,16 +88,16 @@ Only standard web platform technologies exist in this repository—**no framewor
 
 1. **Centralized Localization & Scenario Data (`i18n.js`)**
    - `UI_TEXT` stores complete `tr` and `en` dictionaries for all menus, HUD metrics, tooltips, placeholders, notifications, station titles, modal labels, and File Route labels.
-   - `CARD_TYPES_I18N` and `DAYS_I18N` store parallel `tr` and `en` card metadata and all 9 scenario definitions matched by stable case ID (`d1-c1` … `d3-c3`).
+   - `CARD_TYPES_I18N` and `DAYS_I18N` store parallel `tr` and `en` card metadata and all 12 scenario definitions (4 per day) matched by stable case ID (`d1-c1` … `d3-c4`).
    - Helper API: `getLang()`, `setLang(lang)`, `t(key, vars, lang)`, `getCardTypes(lang)`, `getDays(lang)`.
 2. **State & Gameplay Controller (`game.js`)**
    - `GAME_CONFIG` centralizes all time costs, shift start/end minutes, scan credits, and point deltas.
    - `caseState` tracks per-case runtime flags (`note`, `scanned`, `scanScored`, `hintUsed`, `decisionScored`, `timeChargedForDecision`, `completed`, `verdict`, `pointsEarned`).
-   - `archiveRecords` and `returnRecords` store completed case IDs, verdicts, expert-match booleans, and earned points, resolving localized titles/bases dynamically when opening modals.
+   - `archiveRecords` and `returnRecords` store completed case IDs, verdicts, expert-match booleans, earned points, and saved **Review Notes**, resolving localized titles/bases/dates dynamically when opening station modals.
    - Pause & Session Management (`isPaused`, `pausedAt`, `hasActiveSession`) freezes `consumeTime()`, desk clicks, and `requestAnimationFrame` elapsed animations while `#pauseMenuOverlay` is open, and preserves incomplete sessions behind a `#continueGameButton` on the Start Screen.
    - Live Language Switching (`changeLanguage()`) re-applies `data-i18n*` attributes (`applyStaticTranslations()`) and refreshes HUD, booth, active card (`activeDocIdx`), and any open modals (`refreshRenderedViewOnLangSwitch()`) without resetting score, time, credits, or opened cards.
 3. **3-Layer Inspection Booth & File Route (`style.css` + `index.html`)**
-   - The `.glass` viewport layers background wall furniture (`cork_board.png` behind `bookshelf.png` and `filing_cabinet.png`), centered animated visitor (`#personCanvas`), and foreground counter (`inspection_counter.png`) overlapping the visitor's lower torso.
+   - The `.glass` viewport layers background wall furniture (`cork_board.png` behind `bookshelf.png` and `filing_cabinet.png`), centered animated visitor (`#personCanvas`), and foreground counter (`inspection_counter.png`) with perspective-matched desk props (`counter_lamp.png`, `counter_notes.png`, `counter_phone.png`, `counter_pen_cup.png`) and the visitor's synchronized clipboard (`#visitorDoc`, `counter_clipboard.png`).
    - `#routeOverlay` uses `assets/map/v11/scroll-open/7.png` with padded safe zones (`92px 54px 104px 54px` on desktop) so titles and day cards sit cleanly below the top-left bookmark ribbon and above the bottom-right compass medallion.
 
 ---
@@ -145,12 +158,14 @@ http://127.0.0.1:8000/index.html
 ```
 
 ### 6. Production / Build
-No compilation, bundling, or transpile build is required or configured. To host or share the playable application, deploy `index.html`, `style.css`, `i18n.js`, `game.js`, `quiz.js`, and the `assets/` folder on any static host (or distribute as an offline folder). **Do not redistribute raw asset packs separately.**
+No compilation, bundling, or transpile build is required or configured. To host or share the playable application, deploy `index.html`, `style.css`, `i18n.js`, `game.js`, `guide.js`, `quiz.js`, and the `assets/` folder on any static host (or distribute as an offline folder). **Do not redistribute raw asset packs separately.**
 
 *(Optional syntax check for contributors with Node.js installed:)*
 ```bash
 node --check i18n.js
 node --check game.js
+node --check guide.js
+node --check quiz.js
 ```
 
 ---
@@ -161,7 +176,8 @@ node --check game.js
 440/
 ├── index.html                    # Main entry point, Start Screen, Booth/Desk HUD, and all modals
 ├── i18n.js                       # Bilingual dictionaries (UI_TEXT), CARD_TYPES_I18N, and K4–K6 DAYS_I18N data
-├── game.js                       # GAME_CONFIG, sprite canvas loop, resource/score logic, pause & route UI
+├── game.js                       # GAME_CONFIG, sprite & document sync loop, resource/score logic, pause & route UI
+├── guide.js                      # Interactive bilingual onboarding walkthrough & Replay Guide overlay
 ├── quiz.js                       # Eight-item draft pre/post assessment and learning-outcome mapping
 ├── style.css                     # Pixel-art theme, 3-layer booth stacking, 9-slice parchment frames, responsive CSS
 ├── AGENTS.md                     # Repository workflow & mandatory PROMPTS.md logging rule
@@ -194,16 +210,16 @@ The design draft now contains page-level source pointers for all nine scenarios.
 
 1. **Start Screen & Language Toggle:** Launches paused (`gameStarted = false`) with zero resource drain. Players can select **Türkçe** or **English** before starting. **Start Game** / **Oyuna Başla** enters Day 1 directly (`25 November · 08:00`); **Pilot with pre/post-test** opens the optional pre-test first.
 2. **Scenario Initialization (`renderCase`):** Updates booth identity, dialogue, claim, queue counter, and HUD (`dayLabel`, `clockReadable`, `timeBarFill`, `scanCreditsValue`, `scoreValue`), while animating the visitor walking into Booth `04`.
-3. **Inspecting Case Cards (`openDocument`):** Each card tab must be opened before verdict stamps (`Approve`, `Return`) or `Scan Evidence` unlock. Opening any unread card for the first time deducts `3` work time (`openDocTimeCost`). Read tabs display `✓ OKUNDU` (TR) or `✓ READ` (EN).
+3. **Inspecting Case Cards (`openDocument`):** All mandatory initial cards must be opened before verdict stamps (`Approve`, `Return`) or `Scan Evidence` unlock. Opening any unread card for the first time deducts `3` work time (`openDocTimeCost`); reopening an already-read card (including scanned evidence) is free (`reopenDocTimeCost = 0`). Mandatory cards remain openable even when remaining work time hits `0`. Read tabs display `✓ OKUNDU` (TR) or `✓ READ` (EN).
 4. **Desk Tools:**
-   - **Call Coordinator (`#phoneButton`):** Displays Coordinator Clara's portrait and TMMi/TAMAR hint for the active case (`-4` work time on first click; free on re-view).
-   - **Review Note (`#noteButton`):** Opens a note drawer saved into `caseState[id].note` and echoed in the verdict feedback modal.
-5. **Requesting Additional Evidence (`scanCurrentCase`):** Enabled once all initial cards are read, the case has not yet been scanned, `scanCredits > 0`, and `remainingTime >= 14`. Spends `1` scan credit and `14` time, animates a ghost card toward the **Scan Evidence** action, awards `+5` (**Justified Scan**) if `needsScan === true` or `-3` (**Unnecessary Scan**) if `false`, and opens the newly retrieved card on the desk.
+   - **Call Coordinator (`#phoneButton`):** Displays Coordinator Clara's portrait and TMMi/TAMAR hint for the active case (`-6` work time on first click; free on re-view; disabled if remaining time `< 6`).
+   - **Review Note (`#noteButton`):** Opens a note drawer saved into `caseState[id].note`, echoed in the verdict feedback modal, and preserved under the case details inside the **Archive** or **Return Tray** (omitted when blank).
+5. **Requesting Additional Evidence (`scanCurrentCase`):** `Scan Evidence` is enabled once all mandatory cards are read, the case has not yet been scanned, `scanCredits >= 1`, and `remainingTime >= 12`. Spends `1` scan credit and `12` time, animates a ghost card toward the action, awards `+5` (**Justified Scan**) if `needsScan === true` or `-3` (**Unnecessary Scan**) if `false`, and adds the retrieved card alongside the other documents. Opening the scanned card costs the standard `3` time (first open only; reopening is free). If time is insufficient to open an optional scanned card, the player may still finish the case with a verdict.
 6. **Stamping, Scoring & Stations (`submit`, `evaluateVerdict`, `finalizeToStation`):**
-   - Submitting **Approve** or **Return** spends `10` work time (`decisionTimeCost` once per case), plays the 20-frame stamp animation (`assets/paper/stamped/1..20.png`), evaluates the verdict against `item.needsScan` + `item.finalCorrect`, shows a non-blocking `.score-toast`, and reveals the Feedback Modal.
+   - Submitting **Approve** or **Return** spends `8` work time (`decisionTimeCost` once per case, clamped safely at `0` so cases never soft-lock or go negative), plays the 20-frame stamp animation (`assets/paper/stamped/1..20.png`), evaluates the verdict against `item.needsScan` + `item.finalCorrect`, shows a non-blocking `.score-toast`, and reveals the Feedback Modal.
    - Wrong verdicts let the learner click **Review case again** / **Dosyaya tekrar bak** to re-examine cards before moving on (without awarding score twice), or advance directly.
-   - Finalized dossiers animate cleanly (`flyCardTo`) into **Archive** (`approve`) or **Return Tray** (`return`), both inspectable anytime via `#trayOverlay`.
-7. **Day Progression & End-of-Shift (`showDayEndScreen`, `handleDayEndAction`):** Reaching the end of a day's 3 cases—or hitting `0` remaining work time early—opens the Day End summary showing completed dossiers, day score delta, and total score. Proceeding to Day 2 or Day 3 resets work time to `100` and scan credits to `3`; finishing Day 3 opens the post-test only in pilot mode, otherwise replay begins directly.
+   - Finalized dossiers animate cleanly (`flyCardTo`) into **Archive** (`approve`) or **Return Tray** (`return`), both inspectable anytime via `#trayOverlay` with saved Review Notes shown below each case's metadata when present.
+7. **Day Progression & End-of-Shift (`showDayEndScreen`, `handleDayEndAction`):** When work time hits `0` mid-case, optional actions are blocked while the active case finishes cleanly; only after completing the active case (or all 4 cases of the day) does the Day End summary open showing completed dossiers, day score delta, and total score. Proceeding to Day 2 or Day 3 resets work time to `100` and scan credits to `2`; finishing Day 3 opens the post-test only in pilot mode, otherwise replay begins directly.
 8. **In-Game Menu & Return to Main Menu:** Clicking **`☰ Menü` / `☰ Menu`** (or pressing `Escape` when no sub-overlay is open) opens `#pauseMenuOverlay`, pauses timers and animations, lets the player switch languages in place, or choose **Return to Main Menu**. Returning requires confirmation (`#confirmReturnBox`) warning about unsaved new-game loss; confirming returns to `#startScreen` with **Continue** (`Devam Et`) available so unfinished progress is preserved until **Start New Game** is explicitly chosen.
 9. **Switching Between Turkish & English:** Available at any time from the top-right toggle on the Start Screen or inside the In-Game Menu. Turkish (`'tr'`) is the default for new visitors; switching updates all static labels, active documents, station records, open modals, and notifications immediately without resetting case progress, score, time, or credits, and persists via `localStorage` (`testVeznesi_lang`).
 
@@ -211,8 +227,19 @@ The design draft now contains page-level source pointers for all nine scenarios.
 
 ## Development and Customization Guide
 
-### 1. Add a New Educational Scenario
-Open `i18n.js` and add a matching case object—with the **exact same `id`**—to both `DAYS_I18N.tr[dayIndex].cases` and `DAYS_I18N.en[dayIndex].cases` (or add a new day object to both arrays):
+### 1. Add a New Educational Scenario (K4 / K5 / K6 Content Standard)
+
+Every new scenario added to `DAYS_I18N.tr[dayIndex].cases` and `DAYS_I18N.en[dayIndex].cases` (using the **exact same `id`**) must meet these standards:
+
+1. Belong explicitly to a topic inside **K4** (`3.1 Test Organization`, `3.2 Test Training Program`, `3.3 Test Process and Integration`), **K5** (`3.4 Non-functional Testing`, `3.5 Peer Reviews`), or **K6** (TAMAR assessment planning, evidence validation, rating, maturity-level decision, or improvement recommendation).
+2. Accurately apply the **TMMi v2.0** process area or **TAMAR R1.3** assessment concept — never confuse the two, and never use legacy TMMi R1.3 `SG`/`SP` labels.
+3. Require learners to apply the concept rather than just recognize its name.
+4. Present an evaluable relationship between the employee's `claim` and objective evidence across cards.
+5. Require comparing and interpreting the submitted documents (`2` or `3` initial cards).
+6. Avoid unnecessarily rewarding Scanner usage: deciding that existing evidence is already sufficient must remain a valid learning outcome.
+7. Clearly establish why missing evidence requires a scan whenever `needsScan: true`.
+8. Cite only verifiable pages/goals/practices from the project's source PDFs (report uncertainty instead of inventing references).
+9. Keep Turkish and English content, verdicts, and references fully consistent inside `i18n.js`.
 
 ```js
 // Inside DAYS_I18N.tr[dayIndex].cases and DAYS_I18N.en[dayIndex].cases (matching id!)
@@ -259,11 +286,13 @@ Edit `GAME_CONFIG` at the top of `game.js`:
 const GAME_CONFIG = {
   resources: {
     dailyWorkTime: 100,
-    dailyScanCredits: 3,
+    dailyScanCredits: 2,
     openDocTimeCost: 3,
-    coordinatorHintTimeCost: 4,
-    scanTimeCost: 14,
-    decisionTimeCost: 10,
+    reopenDocTimeCost: 0,
+    coordinatorHintTimeCost: 6,
+    scanTimeCost: 12,
+    scanCreditCost: 1,
+    decisionTimeCost: 8,
     dayStartMinutes: 8 * 60,  // 08:00
     dayEndMinutes: 17 * 60    // 17:00
   },
@@ -277,7 +306,7 @@ const GAME_CONFIG = {
   }
 };
 ```
-*(If you change `100`, `3`, `14`, or point values shown in explanatory copy, also update the matching strings in `UI_TEXT.tr` / `UI_TEXT.en`.)*
+*(If you change `100`, `2`, `3`, `6`, `8`, `12`, or point values shown in explanatory copy, also update the matching strings in `UI_TEXT.tr` / `UI_TEXT.en`.)*
 
 ### 5. Add New Character Sprites or Visual Assets
 1. Place sprite sheets in `assets/characters/<CharacterName>/` (`idle.png`, `walk.png`, `waving.png`; grid size `168×248` frames across 8 direction rows matching `ROWS`).
@@ -297,9 +326,9 @@ const GAME_CONFIG = {
 ## Troubleshooting
 
 - **Local HTTP port already in use:** Change the port in the Python server command (e.g., `py -m http.server 8080 --bind 127.0.0.1`) and open `http://127.0.0.1:8080/index.html`.
-- **Action buttons (`Approve` / `Scan Evidence` / `Return`) stay disabled:** All currently displayed case cards on the desk must be clicked and read (`opened.size === currentCards().length`) before any verdict or scan is unlocked. `Scan Evidence` also requires `scanCredits > 0`, `remainingTime >= 14`, and an unscanned case.
+- **Action buttons (`Approve` / `Scan Evidence` / `Return`) stay disabled:** All mandatory initial cards on the desk must be clicked and read before verdicts or scans unlock. After scanning, open the retrieved card (if remaining time permits) to re-enable verdicts. `Scan Evidence` also requires `scanCredits >= 1`, `remainingTime >= 12`, and an unscanned case.
 - **Character portrait missing or blank canvas on a newly added scenario:** Ensure `person` in `DAYS_I18N` matches both the folder name under `assets/characters/` (case-sensitive on Linux/macOS/web hosts) and a key inside `CROP` in `game.js`.
-- **Language switch shows fallback key names or Turkish leftovers:** Verify every new key exists in **both** `UI_TEXT.tr` and `UI_TEXT.en`, and every new case has matching IDs across `DAYS_I18N.tr` and `DAYS_I18N.en`. Run `node --check i18n.js` and `node --check game.js` to catch syntax errors early.
+- **Language switch shows fallback key names or Turkish leftovers:** Verify every new key exists in **both** `UI_TEXT.tr` and `UI_TEXT.en`, and every new case has matching IDs across `DAYS_I18N.tr` and `DAYS_I18N.en`. Run `node --check i18n.js`, `node --check game.js`, `node --check guide.js`, and `node --check quiz.js` to catch syntax errors early.
 - **Language selection does not persist across reloads in private/incognito or strict `file://` profiles:** Some browsers isolate or block `localStorage` per `file://` page or in strict privacy mode. `getLang()` / `setLang()` catch storage errors safely and fall back to default `'tr'` without breaking gameplay; use the local HTTP server (Option B) if you want consistent origin persistence.
 - **UI icons or animations fail to load:** Confirm all paths under `assets/` are intact and you opened `index.html` from the repository root rather than moving `index.html` into a subfolder alone.
 
@@ -308,7 +337,7 @@ const GAME_CONFIG = {
 ## Asset Credits & Usage Notice
 
 - **Office Characters — Basic Pack (Meru Stack):** `Maya`, `Victor`, `Rosa`, `Jade`, `Sam`, `Otto`, `Nina`, `Theo` (`walk`, `idle`, `waving`) and Coordinator `Clara` (`still`). Source: https://merustack.itch.io/office-characters
-- **Office Desk — 3D Pixel Art Kit:** 3-layer inspection booth (`bookshelf`, `cork_board`, `filing_cabinet`, `inspection_counter`), desk tools (`desk_phone`, `sticky_notes`, `clipboard`, `rubber_stamp`), scan action icon (`document_scanner`), and station icons (`ring_binder`, `paper_shredder`).
+- **Office Desk — 3D Pixel Art Kit:** 3-layer inspection booth (`bookshelf`, `cork_board`, `filing_cabinet`, `inspection_counter`), front-elevation counter props extracted from turntable spin frames (`counter_lamp`, `counter_notes`, `counter_phone`, `counter_pen_cup`, `counter_clipboard`), desk tools (`desk_phone`, `sticky_notes`, `clipboard`, `rubber_stamp`), scan action icon (`document_scanner`), and station icons (`ring_binder`, `paper_shredder`).
 - **HumblePixel Paper UI System:** 9-slice parchment panels, speech & hint containers, 20-frame stamp animation, Rulebook, and time-of-day medallions (`day-full-*`).
 - **HumblePixel Pocket Inventory Series #2 (Pixel Map v1.1 & v1.2):** Parchment File Route scroll (`v1.1/scroll-open/0..7`, `scroll-closed`), status pins (`sign-active`, `sign-done`, `sign-return`, `dash-line`, `wax-seal`), and day progress bar.
 

@@ -108,6 +108,12 @@ const officeGuide = (() => {
       if (done && name === 'Scan') displayDocument(viewer, sample[2]);
       if (done && name === 'Note') toggleNote(get('noteDrawer'), get('noteButton'), input);
       get('scanButton').querySelector('small').textContent = t('scanCostSub', {cost:GAME_CONFIG.resources.scanTimeCost});
+      const vDoc = get('visitorDoc');
+      if (vDoc) {
+        vDoc.classList.remove('is-hidden');
+        vDoc.style.opacity = '1';
+        vDoc.style.transform = 'translate3d(-50%, 0, 0)';
+      }
       shell.querySelectorAll('.stamp').forEach(button => button.disabled = false);
       drawFrameToCanvas(get('personCanvas'), currentCase().person, 'idle', ROWS.S, 0, 0);
       target = selector && shell.querySelector(done ? openedTarget : selector);

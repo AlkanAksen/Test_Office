@@ -1,11 +1,13 @@
 const GAME_CONFIG = {
   resources: {
     dailyWorkTime: 100,
-    dailyScanCredits: 3,
+    dailyScanCredits: 2,
     openDocTimeCost: 3,
-    coordinatorHintTimeCost: 4,
-    scanTimeCost: 14,
-    decisionTimeCost: 10,
+    reopenDocTimeCost: 0,
+    coordinatorHintTimeCost: 6,
+    scanTimeCost: 12,
+    scanCreditCost: 1,
+    decisionTimeCost: 8,
     dayStartMinutes: 8 * 60,
     dayEndMinutes: 17 * 60
   },
@@ -53,6 +55,7 @@ let caseIdx = 0;
 let opened = new Set();
 let activeDocIdx = -1;
 let isAnimatingAction = false;
+let isTransitioningCase = false;
 let lastVerdictRight = false;
 let remainingTime = GAME_CONFIG.resources.dailyWorkTime;
 let scanCredits = GAME_CONFIG.resources.dailyScanCredits;
@@ -167,16 +170,85 @@ function drawClaraPortrait() {
   }
 }
 
+function updateVisitorDocVisual(now) {
+  const docEl = $('visitorDoc');
+  const canvas = $('personCanvas');
+  if (!docEl || !canvas) return;
+  const cssScale = (canvas.clientWidth || canvas.width) / canvas.width;
+
+  if (personState.phase === 'gone') {
+    docEl.classList.add('is-hidden');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    return;
+  }
+
+  if (reducedMotion || personState.phase === 'idle' || personState.phase === 'waving') {
+    docEl.classList.remove('is-hidden');
+    docEl.style.opacity = '1';
+    docEl.style.transform = 'translate3d(-50%, 0px, 0) rotate(0deg)';
+    return;
+  }
+
+  const elapsed = Math.max(0, now - personState.phaseStart);
+
+  if (personState.phase === 'walkIn') {
+    const ratio = Math.min(1, elapsed / 950);
+    docEl.classList.remove('is-hidden');
+    let dx, dy, rot;
+    if (ratio < 0.76) {
+      dx = Math.round((personState.offsetX - 10) * cssScale);
+      const bob = Math.round(Math.sin(ratio * Math.PI * 6) * 1.5);
+      dy = Math.round(-14 * cssScale) + bob;
+      rot = -8;
+    } else {
+      const tPlace = (ratio - 0.76) / 0.24;
+      dx = Math.round((personState.offsetX - 10) * (1 - tPlace) * cssScale);
+      dy = Math.round(-14 * (1 - tPlace) * cssScale);
+      rot = Math.round(-8 * (1 - tPlace) * 10) / 10;
+    }
+    docEl.style.opacity = ratio < 0.06 ? String(Math.min(1, ratio / 0.06)) : '1';
+    docEl.style.transform = `translate3d(calc(-50% + ${dx}px), ${dy}px, 0) rotate(${rot}deg)`;
+    return;
+  }
+
+  if (personState.phase === 'walkOut') {
+    const ratio = Math.min(1, elapsed / 620);
+    if (ratio >= 1) {
+      docEl.classList.add('is-hidden');
+      return;
+    }
+    docEl.classList.remove('is-hidden');
+    const tPick = Math.min(1, ratio / 0.22);
+    const bob = ratio > 0.22 ? Math.round(Math.sin(ratio * Math.PI * 5) * 1.5) : 0;
+    const dx = Math.round((personState.offsetX - 10 * tPick) * cssScale);
+    const dy = Math.round(-14 * tPick * cssScale) + bob;
+    const rot = Math.round(-8 * tPick * 10) / 10;
+    const fade = ratio > 0.86 ? Math.max(0, (1 - ratio) / 0.14) : 1;
+    docEl.style.opacity = String(fade);
+    docEl.style.transform = `translate3d(calc(-50% + ${dx}px), ${dy}px, 0) rotate(${rot}deg)`;
+  }
+}
+
 function setPersonAnim(person, phase, onDone) {
   personState.person = person;
   personState.phaseStart = performance.now();
   personState.onDone = onDone || null;
   if (reducedMotion) {
+    if (phase === 'walkOut') {
+      personState.phase = 'gone';
+      personState.anim = 'idle';
+      personState.row = ROWS.S;
+      personState.offsetX = 0;
+      updateVisitorDocVisual(personState.phaseStart);
+      if (onDone) onDone();
+      return;
+    }
     personState.phase = 'idle';
     personState.anim = 'idle';
     personState.row = ROWS.S;
     personState.offsetX = 0;
-    if (onDone && phase === 'walkOut') onDone();
+    updateVisitorDocVisual(personState.phaseStart);
     return;
   }
   personState.phase = phase;
@@ -197,6 +269,7 @@ function setPersonAnim(person, phase, onDone) {
     personState.row = ROWS.S;
     personState.offsetX = 0;
   }
+  updateVisitorDocVisual(personState.phaseStart);
 }
 
 function animationLoop(now) {
@@ -212,15 +285,22 @@ function animationLoop(now) {
       if (ratio >= 1) {
         const cb = personState.onDone;
         personState.onDone = null;
+        personState.phase = 'gone';
+        updateVisitorDocVisual(now);
         if (cb) cb();
       }
     } else if (personState.phase === 'waving' && elapsed >= 1100) {
       setPersonAnim(personState.person, 'idle');
     }
 
-    const meta = ANIM[personState.anim];
-    const fIdx = reducedMotion ? 0 : Math.floor((now / 1000) * meta.fps) % meta.frames;
-    drawFrameToCanvas($('personCanvas'), personState.person, personState.anim, personState.row, fIdx, personState.offsetX, 0.72);
+    if (personState.phase === 'gone') {
+      updateVisitorDocVisual(now);
+    } else {
+      const meta = ANIM[personState.anim];
+      const fIdx = reducedMotion ? 0 : Math.floor((now / 1000) * meta.fps) % meta.frames;
+      drawFrameToCanvas($('personCanvas'), personState.person, personState.anim, personState.row, fIdx, personState.offsetX, 0.72);
+      updateVisitorDocVisual(now);
+    }
   }
   requestAnimationFrame(animationLoop);
 }
@@ -279,13 +359,22 @@ function applyStaticTranslations() {
   updateStartScreenButtons();
 }
 
+function globalCaseNumber(dIdx = dayIdx, cIdx = caseIdx) {
+  const days = currentDays();
+  let offset = 0;
+  for (let i = 0; i < dIdx && i < days.length; i++) {
+    offset += days[i].cases.length;
+  }
+  return offset + cIdx + 1;
+}
+
 function refreshRenderedViewOnLangSwitch() {
   const d = currentDay();
   const item = currentCase();
   const st = currentState();
   const cards = currentCards();
 
-  const globalNum = dayIdx * 3 + caseIdx + 1;
+  const globalNum = globalCaseNumber();
   $('deskEyebrow').innerHTML = t('deskEyebrowHtml', { no: String(globalNum).padStart(2, '0') });
   $('queueLabel').textContent = t('queueLabel', { idx: caseIdx + 1, total: d.cases.length });
   $('personName').textContent = item.person.toUpperCase();
@@ -348,7 +437,7 @@ function resetReturnConfirmation() {
 }
 
 function openPauseMenu() {
-  if (!gameStarted || isPaused || isAnimatingAction) return;
+  if (!gameStarted || isPaused || isAnimatingAction || isTransitioningCase) return;
   isPaused = true;
   pausedAt = performance.now();
   resetReturnConfirmation();
@@ -370,6 +459,7 @@ function resetAllGameState() {
   opened = new Set();
   activeDocIdx = -1;
   isAnimatingAction = false;
+  isTransitioningCase = false;
   lastVerdictRight = false;
   remainingTime = GAME_CONFIG.resources.dailyWorkTime;
   scanCredits = GAME_CONFIG.resources.dailyScanCredits;
@@ -501,27 +591,68 @@ function consumeTime(amount) {
   return remainingTime === 0;
 }
 
+function areMandatoryCardsRead() {
+  const mandatoryCount = currentCase().documents.length;
+  for (let i = 0; i < mandatoryCount; i++) {
+    if (!opened.has(i)) return false;
+  }
+  return true;
+}
+
+function isInteractionLocked() {
+  return isAnimatingAction || isTransitioningCase || currentState().completed;
+}
+
+function canSubmitDecision() {
+  const st = currentState();
+  if (!gameStarted || isInteractionLocked() || !areMandatoryCardsRead()) return false;
+  if (st.scanned) {
+    const scanIdx = currentCards().length - 1;
+    if (!opened.has(scanIdx) && remainingTime >= GAME_CONFIG.resources.openDocTimeCost) return false;
+  }
+  return true;
+}
+
 function updateActionButtons() {
   const cards = currentCards();
   const st = currentState();
-  const allRead = opened.size === cards.length;
-  const timeOver = remainingTime <= 0;
-  const locked = isAnimatingAction || st.completed || timeOver;
+  const mandatoryRead = areMandatoryCardsRead();
+  const locked = isInteractionLocked();
+  const canDecide = canSubmitDecision();
 
-  $('approveButton').disabled = locked || !allRead;
-  $('returnButton').disabled = locked || !allRead;
+  $('approveButton').disabled = !canDecide;
+  $('returnButton').disabled = !canDecide;
 
-  const canScan = !locked && allRead && !st.scanned && scanCredits > 0 && remainingTime >= GAME_CONFIG.resources.scanTimeCost;
+  const canScan = !locked && mandatoryRead && !st.scanned && scanCredits >= GAME_CONFIG.resources.scanCreditCost && remainingTime >= GAME_CONFIG.resources.scanTimeCost;
   $('scanButton').disabled = !canScan;
   if (st.scanned) {
     $('scanButton').querySelector('small').textContent = t('scanDoneSub');
-  } else if (scanCredits <= 0) {
+  } else if (scanCredits < GAME_CONFIG.resources.scanCreditCost) {
     $('scanButton').querySelector('small').textContent = t('scanNoCreditsSub');
   } else if (remainingTime < GAME_CONFIG.resources.scanTimeCost) {
     $('scanButton').querySelector('small').textContent = t('scanNoTimeSub');
   } else {
     $('scanButton').querySelector('small').textContent = t('scanCostSub', { cost: GAME_CONFIG.resources.scanTimeCost });
   }
+
+  const phoneBtn = $('phoneButton');
+  if (st.hintUsed) {
+    phoneBtn.disabled = false;
+    $('phoneCostHint').textContent = t('phoneCostOpened');
+  } else if (gameStarted && (locked || remainingTime < GAME_CONFIG.resources.coordinatorHintTimeCost)) {
+    phoneBtn.disabled = true;
+    $('phoneCostHint').textContent = t('scanNoTimeSub');
+  } else {
+    phoneBtn.disabled = false;
+    $('phoneCostHint').textContent = t('phoneCostHint', { cost: GAME_CONFIG.resources.coordinatorHintTimeCost });
+  }
+
+  document.querySelectorAll('#documentList .doc-tab').forEach((b, i) => {
+    const doc = cards[i];
+    const blockOptional = Boolean(doc && doc.isNewScan && !opened.has(i) && gameStarted && remainingTime < GAME_CONFIG.resources.openDocTimeCost);
+    b.disabled = blockOptional;
+    b.title = blockOptional ? t('scanNoTimeSub') : '';
+  });
 }
 
 // =========================================================
@@ -568,6 +699,7 @@ function renderCase(skipWalk = false) {
   opened = new Set();
   activeDocIdx = -1;
   isAnimatingAction = false;
+  isTransitioningCase = false;
   lastVerdictRight = false;
   lastFeedbackState = null;
   setDispatchStatus(null);
@@ -583,7 +715,7 @@ function renderCase(skipWalk = false) {
   $('trayReturn').classList.remove('active');
   $('documentViewer').classList.remove('has-doc');
 
-  const globalNum = dayIdx * 3 + caseIdx + 1;
+  const globalNum = globalCaseNumber();
   $('deskEyebrow').innerHTML = t('deskEyebrowHtml', { no: String(globalNum).padStart(2, '0') });
   $('queueLabel').textContent = t('queueLabel', { idx: caseIdx + 1, total: d.cases.length });
   $('personName').textContent = item.person.toUpperCase();
@@ -653,27 +785,33 @@ function createCardTabs(cards, readCards, selected, onSelect) {
     b.append(copy, img);
     b.classList.toggle('read', readCards.has(n));
     b.classList.toggle('active', selected === n);
-    if (onSelect) b.addEventListener('click', () => onSelect(n));
+    if (onSelect) {
+      const blockOptional = Boolean(doc.isNewScan && !readCards.has(n) && gameStarted && remainingTime < GAME_CONFIG.resources.openDocTimeCost);
+      b.disabled = blockOptional;
+      if (blockOptional) b.title = t('scanNoTimeSub');
+      b.addEventListener('click', () => onSelect(n));
+    }
     return b;
   });
 }
 
 function openDocument(n) {
-  if (isPaused) return;
+  if (isPaused || isAnimatingAction || isTransitioningCase) return;
   const cards = currentCards();
   const doc = cards[n];
   if (!doc) return;
 
   const isFirstOpen = !opened.has(n);
-  opened.add(n);
-  if (isFirstOpen && gameStarted) {
-    const out = consumeTime(GAME_CONFIG.resources.openDocTimeCost);
-    if (out) {
-      renderOpenedCardContent(doc, n);
-      updateActionButtons();
-      showDayEndScreen('timeOut');
+  if (isFirstOpen) {
+    if (doc.isNewScan && gameStarted && remainingTime < GAME_CONFIG.resources.openDocTimeCost) {
       return;
     }
+    opened.add(n);
+    if (gameStarted && remainingTime > 0) {
+      consumeTime(GAME_CONFIG.resources.openDocTimeCost);
+    }
+  } else if (gameStarted && GAME_CONFIG.resources.reopenDocTimeCost > 0) {
+    consumeTime(GAME_CONFIG.resources.reopenDocTimeCost);
   }
   renderOpenedCardContent(doc, n);
   updateActionButtons();
@@ -682,7 +820,7 @@ function openDocument(n) {
 function renderOpenedCardContent(doc, n) {
   activeDocIdx = n;
   const typeInfo = currentCardTypes()[doc.type];
-  document.querySelectorAll('.doc-tab').forEach((b, i) => {
+  document.querySelectorAll('#documentList .doc-tab').forEach((b, i) => {
     b.classList.toggle('active', i === n);
     b.classList.toggle('read', opened.has(i));
   });
@@ -722,14 +860,14 @@ function scanCurrentCase() {
   if (isPaused) return;
   const item = currentCase();
   const st = currentState();
-  if (!gameStarted || isAnimatingAction || st.scanned || st.completed) return;
-  if (opened.size < currentCards().length) return;
-  if (scanCredits <= 0 || remainingTime < GAME_CONFIG.resources.scanTimeCost) return;
+  if (!gameStarted || isInteractionLocked() || st.scanned) return;
+  if (!areMandatoryCardsRead()) return;
+  if (scanCredits < GAME_CONFIG.resources.scanCreditCost || remainingTime < GAME_CONFIG.resources.scanTimeCost) return;
 
   isAnimatingAction = true;
   updateActionButtons();
 
-  scanCredits -= 1;
+  scanCredits -= GAME_CONFIG.resources.scanCreditCost;
   consumeTime(GAME_CONFIG.resources.scanTimeCost);
   $('scanButton').classList.add('active');
   setDispatchStatus('dispatchScanning');
@@ -748,20 +886,16 @@ function scanCurrentCase() {
 
       const cards = currentCards();
       const newIdx = cards.length - 1;
-      activeDocIdx = newIdx;
-      opened.add(newIdx);
       renderCardTabs(cards);
-      renderOpenedCardContent(cards[newIdx], newIdx);
+      if (activeDocIdx >= 0 && cards[activeDocIdx]) {
+        renderOpenedCardContent(cards[activeDocIdx], activeDocIdx);
+      }
 
       $('scanButton').classList.remove('active');
       setDispatchStatus('dispatchScanned', { title: cards[newIdx].title });
       isAnimatingAction = false;
       updateHUD();
       updateActionButtons();
-
-      if (remainingTime <= 0) {
-        showDayEndScreen('timeOut');
-      }
     }, reducedMotion ? 40 : 420);
   });
 }
@@ -843,19 +977,28 @@ function finalizeToStation(verdict, item, st) {
   const targetStation = verdict === 'approve' ? $('trayArchive') : $('trayReturn');
   targetStation.classList.add('active');
 
+  const savedNote = typeof st.note === 'string' && st.note.trim().length > 0
+    ? st.note.replace(/^\s+|\s+$/g, '')
+    : '';
+
   const record = {
     id: item.id,
     dayNum: currentDay().dayNum,
     verdict,
     correct: verdict === item.finalCorrect,
-    points: st.pointsEarned
+    points: st.pointsEarned,
+    note: savedNote
   };
 
   if (verdict === 'approve') {
-    if (!archiveRecords.some(r => r.id === item.id)) archiveRecords.push(record);
+    const existingIdx = archiveRecords.findIndex(r => r.id === item.id);
+    if (existingIdx >= 0) archiveRecords[existingIdx] = record;
+    else archiveRecords.push(record);
     setDispatchStatus('dispatchArchived');
   } else {
-    if (!returnRecords.some(r => r.id === item.id)) returnRecords.push(record);
+    const existingIdx = returnRecords.findIndex(r => r.id === item.id);
+    if (existingIdx >= 0) returnRecords[existingIdx] = record;
+    else returnRecords.push(record);
     setDispatchStatus('dispatchReturned');
   }
 
@@ -895,7 +1038,7 @@ function renderFeedbackModal() {
 
   $('feedbackText').textContent = item.explanation;
   $('feedbackBasis').textContent = item.basis;
-  $('reviewAgainButton').classList.toggle('hidden', right || remainingTime <= 0);
+  $('reviewAgainButton').classList.toggle('hidden', right);
 
   const isLastOfDay = caseIdx >= currentDay().cases.length - 1;
   $('nextButton').textContent = (remainingTime <= 0 || isLastOfDay)
@@ -904,18 +1047,19 @@ function renderFeedbackModal() {
 }
 
 function submit(verdict) {
-  if (isPaused) return;
+  if (isPaused || !canSubmitDecision()) return;
   const item = currentCase();
   const st = currentState();
-  if (!gameStarted || isAnimatingAction || st.completed) return;
-  if (opened.size !== currentCards().length) return;
+  st.note = $('caseNoteInput').value;
 
   isAnimatingAction = true;
   updateActionButtons();
 
   if (!st.timeChargedForDecision) {
     st.timeChargedForDecision = true;
-    consumeTime(GAME_CONFIG.resources.decisionTimeCost);
+    if (remainingTime > 0) {
+      consumeTime(GAME_CONFIG.resources.decisionTimeCost);
+    }
   }
 
   const evalRes = evaluateVerdict(verdict, item, st);
@@ -963,25 +1107,40 @@ function advanceAfterFeedback() {
     finalizeToStation(fallbackVerdict, item, st);
   }
 
-  if (remainingTime <= 0) {
-    showDayEndScreen('timeOut');
+  const finishDay = reason => {
+    if (!reducedMotion) {
+      setPersonAnim(item.person, 'walkOut', null);
+    } else {
+      personState.phase = 'gone';
+      updateVisitorDocVisual(performance.now());
+    }
+    showDayEndScreen(reason);
+  };
+
+  if (caseIdx >= currentDay().cases.length - 1) {
+    finishDay('completed');
     return;
   }
 
-  if (caseIdx < currentDay().cases.length - 1) {
-    if (lastVerdictRight && !reducedMotion) {
-      setPersonAnim(item.person, 'walkOut', () => {
-        caseIdx++;
-        renderCase(false);
-      });
-    } else {
+  if (remainingTime <= 0) {
+    finishDay('timeOut');
+    return;
+  }
+
+  if (!reducedMotion) {
+    isTransitioningCase = true;
+    updateActionButtons();
+    setPersonAnim(item.person, 'walkOut', () => {
+      isTransitioningCase = false;
       caseIdx++;
       renderCase(false);
-    }
-    return;
+    });
+  } else {
+    personState.phase = 'gone';
+    updateVisitorDocVisual(performance.now());
+    caseIdx++;
+    renderCase(false);
   }
-
-  showDayEndScreen('completed');
 }
 
 // =========================================================
@@ -1068,21 +1227,46 @@ function openTrayModal(type) {
       const cPerson = loc ? loc.item.person : '';
       const cUnit = loc ? loc.item.unitBadge : '';
       const cBasis = loc ? loc.item.basis : '';
+      const cDate = loc ? loc.day.dateLabel : '';
 
       const card = document.createElement('div');
       card.className = 'tray-record';
       const top = document.createElement('div');
       top.className = 'tray-record-top';
-      top.innerHTML = `<strong>${t('trayRecordHead', { day: r.dayNum, title: cTitle, person: cPerson })}</strong><span>${r.points >= 0 ? '+' : ''}${r.points} ${t('pointsUnit')}</span>`;
-      const unit = document.createElement('p');
-      unit.textContent = t('trayRecordVerdict', {
-        unit: cUnit,
+      const head = document.createElement('strong');
+      head.textContent = t('trayRecordHead', { day: r.dayNum, title: cTitle, person: cPerson });
+      const pts = document.createElement('span');
+      pts.textContent = `${r.points >= 0 ? '+' : ''}${r.points} ${t('pointsUnit')}`;
+      top.append(head, pts);
+
+      const meta = document.createElement('div');
+      meta.className = 'tray-record-meta';
+      const empLine = document.createElement('span');
+      empLine.textContent = t('trayMetaEmployee', { person: cPerson, unit: cUnit });
+      const decLine = document.createElement('span');
+      decLine.textContent = t('trayMetaDecision', {
         verdict: verdictLabel(r.verdict),
-        match: r.correct ? t('trayMatchYes') : t('trayMatchNo')
+        match: r.correct ? t('trayMatchYes') : t('trayMatchNo'),
+        date: cDate
       });
+      meta.append(empLine, decLine);
+
       const basis = document.createElement('small');
       basis.textContent = cBasis;
-      card.append(top, unit, basis);
+      card.append(top, meta, basis);
+
+      const noteText = typeof r.note === 'string' && r.note.trim().length > 0 ? r.note : '';
+      if (noteText) {
+        const noteBox = document.createElement('div');
+        noteBox.className = 'tray-record-note';
+        const noteTitle = document.createElement('strong');
+        noteTitle.textContent = t('trayNoteHeading');
+        const noteBody = document.createElement('p');
+        noteBody.textContent = noteText;
+        noteBox.append(noteTitle, noteBody);
+        card.appendChild(noteBox);
+      }
+
       return card;
     }));
   }
@@ -1290,13 +1474,16 @@ $('phoneButton').addEventListener('click', () => {
   if (isPaused) return;
   const st = currentState();
   if (!st.hintUsed && gameStarted) {
+    if (isInteractionLocked() || remainingTime < GAME_CONFIG.resources.coordinatorHintTimeCost) {
+      updateActionButtons();
+      return;
+    }
     st.hintUsed = true;
-    $('phoneCostHint').textContent = t('phoneCostOpened');
-    const out = consumeTime(GAME_CONFIG.resources.coordinatorHintTimeCost);
+    consumeTime(GAME_CONFIG.resources.coordinatorHintTimeCost);
     $('deskHint').textContent = currentCase().hint;
     $('deskHintBox').classList.remove('hidden');
     drawClaraPortrait();
-    if (out) showDayEndScreen('timeOut');
+    updateActionButtons();
     return;
   }
   $('deskHint').textContent = currentCase().hint;

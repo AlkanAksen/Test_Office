@@ -18,7 +18,7 @@ const UI_TEXT = {
     mech1Title: '3 Kart Türü',
     mech1Desc: '2 veya 3 karttaki kanıtları karşılaştır, eksik bilgiyi fark et.',
     mech2Title: 'Kaynak Yönetimi',
-    mech2Desc: 'Her gün 100 mesai süresi ve 3 tarama kredisiyle dengeli karar ver.',
+    mech2Desc: 'Her gün 100 mesai süresi ve 2 tarama kredisiyle dengeli karar ver.',
     mech3Title: 'Ek Kanıt · Arşiv · İade',
     mech3Desc: "Eksik kanıtı tara; uygun dosyaları Arşiv'e, sorunluları İade Tepsisi'ne gönder.",
     mech4Title: 'Kanıt Temelli Puan',
@@ -111,7 +111,7 @@ const UI_TEXT = {
     returnSubHtml: 'İade edilenler: <b id="returnCount">{count}</b>',
     flyScanLabel: 'TARAMA',
     dispatchScanning: 'Ek kanıt taranıyor...',
-    dispatchScanned: 'Tarama tamamlandı: "{title}" masaya döndü.',
+    dispatchScanned: 'Tarama tamamlandı: "{title}" masaya geldi — okumak için kartı aç.',
     dispatchArchived: 'Dosya Arşiv klasörüne kaldırıldı.',
     dispatchReturned: 'Dosya düzeltme için İade Tepsisi’ne bırakıldı.',
     dispatchWrong: 'Karar hatalı — dosyayı tekrar inceleyebilir veya devam edebilirsin.',
@@ -174,8 +174,11 @@ const UI_TEXT = {
     trayArchiveTitle: 'Arşiv ({count})',
     trayReturnTitle: 'İade Tepsisi ({count})',
     trayEmpty: 'Henüz bu istasyonda dosya bulunmuyor.',
-    trayRecordHead: 'Gün {day} · {title} ({person})',
+    trayRecordHead: 'Gün {day} · {title}',
     trayRecordVerdict: '{unit} · Karar: {verdict} ({match})',
+    trayMetaEmployee: 'Çalışan: {person} · Birim: {unit}',
+    trayMetaDecision: 'Karar: {verdict} ({match}) · Tarih: {date}',
+    trayNoteHeading: 'İnceleme Notu',
     trayMatchYes: 'Uzmanla Uyumlu',
     trayMatchNo: 'Farklı Karar',
 
@@ -183,10 +186,10 @@ const UI_TEXT = {
     rulesEyebrow: 'VEZNE KURAL DEFTERİ',
     rulesTitle: 'Karar & Kaynak Rehberi',
     rulesItem1Html: "<b>Uygun (+10 / -15)</b> — Mevcut kartlar iddiayı eksiksiz destekliyorsa Arşiv'e yolla.",
-    rulesItem2Html: "<b>Ek Kanıt Tara (+5 / -3)</b> — Karar için kritik bilgi eksikse 1 kredi + 14 süre ile yeni kart iste.",
+    rulesItem2Html: "<b>Ek Kanıt Tara (+5 / -3)</b> — Kritik bilgi eksikse 1 kredi + 12 süre ile ek kart getir; yeni kartı ilk kez açmak 3 süre harcar.",
     rulesItem3Html: "<b>İade Et (+10 / -10)</b> — Kayıtlar iddiayla çelişiyor veya açık sorun gösteriyorsa İade Tepsisi'ne gönder.",
     rulesItem4Html: '<b>3 Kart Türü</b> — Toplantı Kaydı, Sorun Takip Listesi ve Test Kanıtı ve Sonuç Kaydı.',
-    rulesItem5Html: '<b>Kaynak Dengesi</b> — Her gün 100 mesai süresi ve 3 tarama kredisi yenilenir. Gereksiz tarama hem kredi hem -3 puan kaybettirir.',
+    rulesItem5Html: '<b>Kaynak Dengesi</b> — Her gün 100 mesai süresi ve 2 tarama kredisi yenilenir. İlk kart okuma 3 (tekrar okuma 0), koordinatör ipucu 6, karar 8 süre harcar.',
     rulesSmall: 'Bu damgalar oyunun öğrenme kararlarıdır; resmi TAMAR derecelendirme ölçeği değildir.',
     rulesCloseBtn: 'Masaya dön',
 
@@ -220,7 +223,7 @@ const UI_TEXT = {
     mech1Title: '3 Card Types',
     mech1Desc: 'Cross-check 2 or 3 cards and spot missing or conflicting evidence.',
     mech2Title: 'Resource Balance',
-    mech2Desc: 'Manage 100 work time units and 3 scan credits each day.',
+    mech2Desc: 'Manage 100 work time units and 2 scan credits each day.',
     mech3Title: 'Scan Evidence · Archive · Return',
     mech3Desc: 'Scan missing evidence; send valid cases to Archive and flawed cases to Return Tray.',
     mech4Title: 'Evidence Scoring',
@@ -313,7 +316,7 @@ const UI_TEXT = {
     returnSubHtml: 'Returned: <b id="returnCount">{count}</b>',
     flyScanLabel: 'SCANNING',
     dispatchScanning: 'Scanning for additional evidence...',
-    dispatchScanned: 'Scan complete: "{title}" returned to your desk.',
+    dispatchScanned: 'Scan complete: "{title}" arrived on your desk — open the card to inspect.',
     dispatchArchived: 'Case filed into Archive.',
     dispatchReturned: 'Case placed in Return Tray for corrective action.',
     dispatchWrong: 'Incorrect decision — you may review the case again or proceed.',
@@ -376,8 +379,11 @@ const UI_TEXT = {
     trayArchiveTitle: 'Archive ({count})',
     trayReturnTitle: 'Return Tray ({count})',
     trayEmpty: 'No cases in this station yet.',
-    trayRecordHead: 'Day {day} · {title} ({person})',
+    trayRecordHead: 'Day {day} · {title}',
     trayRecordVerdict: '{unit} · Verdict: {verdict} ({match})',
+    trayMetaEmployee: 'Employee: {person} · Unit: {unit}',
+    trayMetaDecision: 'Decision: {verdict} ({match}) · Date: {date}',
+    trayNoteHeading: 'Review Note',
     trayMatchYes: 'Aligned with Expert',
     trayMatchNo: 'Differs from Expert',
 
@@ -385,10 +391,10 @@ const UI_TEXT = {
     rulesEyebrow: 'BOOTH RULEBOOK',
     rulesTitle: 'Decision & Resource Guide',
     rulesItem1Html: '<b>Approve (+10 / -15)</b> — Send to Archive when cards fully substantiate the claim.',
-    rulesItem2Html: '<b>Scan Evidence (+5 / -3)</b> — Spend 1 credit + 14 time when key proof is missing from the desk.',
+    rulesItem2Html: '<b>Scan Evidence (+5 / -3)</b> — Spend 1 credit + 12 time when key proof is missing; opening the retrieved card costs 3 time.',
     rulesItem3Html: '<b>Return (+10 / -10)</b> — Send to Return Tray when records contradict the claim or show unresolved flaws.',
     rulesItem4Html: '<b>3 Card Types</b> — Review Meeting Record, Issue Tracking List, and Test Evidence &amp; Results.',
-    rulesItem5Html: '<b>Resource Balance</b> — 100 work time and 3 scan credits refresh each day. Unnecessary scans cost -3 Pts.',
+    rulesItem5Html: '<b>Resource Balance</b> — 100 work time and 2 scan credits refresh daily. First card read costs 3 (rereads 0), hints cost 6, and verdicts cost 8 time.',
     rulesSmall: 'These stamps are simulation decisions, not the official TAMAR rating scale.',
     rulesCloseBtn: 'Back to desk',
 
@@ -449,6 +455,30 @@ const CARD_TYPES_I18N = {
   }
 };
 
+/**
+ * Scenario Content Standard (K4 / K5 / K6 · TMMi v2.0 & TAMAR)
+ * -------------------------------------------------------------
+ * Every scenario added under DAYS_I18N.tr and DAYS_I18N.en must use the exact
+ * same stable `id` and follow this structure:
+ *   - id:           Stable unique ID across languages (e.g., 'd2-c4').
+ *   - person:       Visitor key matching CROP and assets/characters/<Name>/.
+ *   - role:         Employee role / title in uppercase.
+ *   - unitBadge:    Explicit K4/K5/K6 topic badge (e.g., 'K5 · 3.5 PEER REVIEWS').
+ *   - title:        Short case file heading.
+ *   - claim:        Evaluable claim made by the employee.
+ *   - dialogue:     Brief spoken line shown in the booth speech panel.
+ *   - hint:         Coordinator Clara hint guiding reasoning without giving away the verdict.
+ *   - documents:    2 or 3 initial cards ({ type: 'meeting'|'tracking'|'evidence', title, kind, body, foot }).
+ *   - needsScan:    Boolean; true ONLY when a critical decision factor is absent from initial cards.
+ *   - scanDocument: Single card returned by the Scanner when invoked.
+ *   - finalCorrect: 'approve' | 'return' — aligned with objective evidence and reference standard.
+ *   - explanation:  Educational rationale linking claim vs. evidence to the verdict.
+ *   - basis:        Verifiable source reference (TMMi v2.0 Goal/Practice/page using G/P labels,
+ *                   NEVER legacy R1.3 SG/SP labels; distinguish TAMAR R1.3 assessment rules from
+ *                   TMMi v2.0 process areas and course lecture material; never invent page numbers).
+ *
+ * Parity rule: Keep TR and EN scenario facts, verdicts, and references synchronized.
+ */
 const DAYS_I18N = {
   // Türkçe senaryo metinleri birebir orijinal haliyle korunmuştur
   tr: [
@@ -576,6 +606,50 @@ const DAYS_I18N = {
           finalCorrect: 'approve',
           explanation: 'Üç kart da bağımsız test organizasyonunu, net rol/sorumluluk tanımlarını ve bunun son iki sürümde fiilen uygulandığını tutarlı biçimde kanıtlıyor. Dosya ek tarama gerektirmeden onaylanmalıdır.',
           basis: 'TMMi v2.0, 3.1 Test Organization, G1/P1.1–P1.3 (s. 74–75), G2/P2.1–P2.3 (s. 74–77), G3/P3.1–P3.2 (s. 74, 77): test organizasyonu, uzman rollerinin atanması ve kariyer yolları.'
+        },
+        {
+          id: 'd1-c4',
+          person: 'Theo',
+          role: 'KIDEMLİ TEST ANALİSTİ',
+          unitBadge: 'K5 · 3.5 AKRAN İNCELEMESİ',
+          title: 'İade akışı test senaryosu incelemesi',
+          claim: '“API iade akışı test senaryolarının akran incelemesini hazırlık ve kontrol listesiyle tamamladık; tüm bulgular doğrulanarak kapatıldı.”',
+          dialogue: '“İnceleme tutanağı, bulgu takip tablosu ve çıkış doğrulama kaydını getirdim.”',
+          hint: 'Koordinatör Clara: “Ön hazırlık yapılmış mı, kontrol listesi kullanılmış mı ve bulunan maddeler revizyonla doğrulanmış mı? Üç kart tutarlıysa taramaya gerek yok.”',
+          documents: [
+            {
+              type: 'meeting',
+              title: 'Test senaryosu akran inceleme tutanağı',
+              kind: 'TOPLANTI TUTANAĞI · 19 KASIM',
+              body: 'Moderatör, yazar ve 2 inceleyici API sınır değerleri ve hata kodları kontrol listesiyle 90 dk bireysel ön hazırlık yaptı. 4 eksik negatif/idempotency test senaryosu tespit edilip kaydedildi.',
+              foot: 'Katılımcılar: Moderatör · Yazar · 2 Test İnceleyici'
+            },
+            {
+              type: 'tracking',
+              title: 'İnceleme bulgu ve doğrulama listesi',
+              kind: 'TAKİP LİSTESİ · 22 KASIM',
+              body: 'Bulgu #1–#4 (çift iade tokenı, zaman aşımı geri alımı, 0.01 sınır tutarı, kısmi iade kilidi) rev-48 test setine eklendi ve moderatör tarafından doğrulanarak kapatıldı.',
+              foot: 'Açık bulgu: 0 · Doğrulanmamış: 0'
+            },
+            {
+              type: 'evidence',
+              title: 'İnceleme çıkış kriteri & kapsama kaydı',
+              kind: 'TEST KANITI · 23 KASIM',
+              body: 'Çıkış kontrol listesi onaylandı: hazırlık eforu ve bulgu yoğunluğu metrikleri kaydedildi; yüksek riskli iade kurallarının %100’ü rev-48’deki doğrulanmış test senaryolarına bağlandı.',
+              foot: 'Doğrulama: Test Deposu · rev-48'
+            }
+          ],
+          needsScan: false,
+          scanDocument: {
+            type: 'evidence',
+            title: 'Test deposu rev-48 fark özeti',
+            kind: 'TARAMA KANITI · TEST KANITI',
+            body: 'Depo fark kaydı, mevcut kartlarda zaten listelenip doğrulanan aynı 4 negatif test senaryosunu tekrarlıyor; ek bir sorun bulunmuyor.',
+            foot: 'Not: Mevcut üç kart karar için tam kanıt sağlıyordu'
+          },
+          finalCorrect: 'approve',
+          explanation: 'Ön hazırlık, kontrol listesi kullanımı, bulguların kaydı ve düzeltmelerin rev-48 üzerinde doğrulanarak kapatılması üç kartta tutarlı biçimde kanıtlanıyor. Gereksiz tarama yapmadan onaylanmalıdır.',
+          basis: 'TMMi v2.0, 3.5 Peer Reviews, G1/P1.1 (s. 103–104): inceleme hazırlığı ve kriterleri; G2/P2.1–P2.3 (s. 104–106): incelemenin yürütülmesi, verilerin kaydı ve bulguların doğrulanarak kapatılması.'
         }
       ]
     },
@@ -703,6 +777,43 @@ const DAYS_I18N = {
           finalCorrect: 'return',
           explanation: 'Hazırlık süresi ve kontrol listesi olmadan 45 sayfanın 12 dakikada geçilmesi etkili bir akran incelemesi değildir; güvenlik test kanıtı da bu yüzden 4 kritik boşluğun gözden kaçtığını doğruluyor. Dosya iade edilmelidir.',
           basis: 'TMMi v2.0, 3.5 Peer Reviews, G1/P1.1 (s. 103–104): inceleme prosedürü ve hazırlık; G2/P2.1–P2.3 (s. 104–106): incelemenin yürütülmesi ve sorunların ele alınması. Güvenlik test kapsamı ayrıca 3.4, G2/P2.2 (s. 97–98) ile ilişkilidir.'
+        },
+        {
+          id: 'd2-c4',
+          person: 'Rosa',
+          role: 'SÜRÜM KALİTE LİDERİ',
+          unitBadge: 'K5 · 3.4 İŞLEVSEL OLMAYAN TEST',
+          title: 'Yük devretme ve kurtarma dosyası',
+          claim: '“Veritabanı kümemiz yük devretme (failover) ve felaket kurtarma hedeflerini sağladı; kesintisiz canlı geçişe hazır.”',
+          dialogue: '“Güvenilirlik çıkış kriterlerini ve hazırlık takip listesini getirdim. Onayınızı rica ediyorum.”',
+          hint: 'Koordinatör Clara: “Hedef RTO ve sıfır veri kaybı kriteri yazılmış, tatbikat yapıldı deniyor ama gerçek koşum ölçüm raporu dosyada yok. Tarayıcıdan koşum kanıtını çek!”',
+          documents: [
+            {
+              type: 'meeting',
+              title: 'Güvenilirlik & kurtarma kriterleri tutanağı',
+              kind: 'TOPLANTI TUTANAĞI · 14 KASIM',
+              body: 'Ödeme veritabanı kümesi için ölçülebilir işlevsel olmayan çıkış kriterleri belirlendi: yük devretme kurtarma süresi RTO <= 30 sn, onaylı işlem kaybı RPO = 0 ve otomatik alarm < 10 sn.',
+              foot: 'Katılımcılar: Altyapı Lideri · Sürüm Kalite Lideri'
+            },
+            {
+              type: 'tracking',
+              title: 'Yük devretme hazırlık takip listesi',
+              kind: 'TAKİP LİSTESİ · 24 KASIM',
+              body: 'Madde 1: Yedek replika test ortamında kuruldu (Kapalı). Madde 2: Ana düğüm kesme tatbikatı 24 Kasım’da çalıştırıldı (Ham süre ve işlem bütünlüğü raporu laboratuvar arşivinde, dosyaya eklenmedi).',
+              foot: 'Not: Gerçek kurtarma ölçüm raporu bekleniyor'
+            }
+          ],
+          needsScan: true,
+          scanDocument: {
+            type: 'evidence',
+            title: '24 Kasım yük devretme koşum raporu',
+            kind: 'TARAMA KANITI · TEST KANITI',
+            body: 'Ana düğüm kesintisi eski kilit zaman aşımını tetikledi: gerçek kurtarma süresi 142 sn sürdü (hedef <= 30 sn) ve replika terfisinden önce 3 onaylı ödeme kaydı kayboldu (RPO = 0 ihlali).',
+            foot: 'Araç: Kurtarma Test Logu #NF-219'
+          },
+          finalCorrect: 'return',
+          explanation: 'İlk iki kart yalnızca çıkış kriterlerini ve testin çalıştırıldığını gösteriyor; Tarayıcı ile koşum kanıtı getirildiğinde kurtarma süresinin 142 sn sürdüğü (hedef <= 30 sn) ve 3 işlemin kaybolduğu ortaya çıkıyor. Eksik kanıt taranmalı ve dosya iade edilmelidir.',
+          basis: 'TMMi v2.0, 3.4 Non-functional Testing, G2/P2.2–P2.3 (s. 97–98): işlevsel olmayan test yaklaşımı ve çıkış kriterleri; G5/P5.1 (s. 101): koşumda gerçekleşen sonuçların beklenen sonuçlarla karşılaştırılması.'
         }
       ]
     },
@@ -830,6 +941,50 @@ const DAYS_I18N = {
           finalCorrect: 'approve',
           explanation: 'İyileştirme planının onaylanabilmesi için zayıf TAMAR bulgularına bağlanması yanında öncelik, kaynak/bütçe ve ölçülebilir pilot doğrulama kriterinin kanıtlanması gerekir. Tarayıcıdan bu kanıt sağlandığı için onay doğru karardır.',
           basis: 'TAMAR R1.3, 3.5.2.3–3.5.2.7 (s. 16): rapor kapsamı, nesnel kanıtı, dereceyi veya bulguları içerir. İyileştirme planında öncelik, kaynak ve ölçülebilir pilot ölçütü için ayrıca SENG 440 From Test Process Assessment to Continuous Improvement, s. 19–21, 24 kullanılır; bu koşullar TAMAR zorunluluğu değildir.'
+        },
+        {
+          id: 'd3-c4',
+          person: 'Otto',
+          role: 'KALİTE GÜVENCE MÜDÜRÜ',
+          unitBadge: 'K6 · TAMAR SEVİYE ÖNKOŞULU',
+          title: 'Seviye 3 önkoşul doğrulama dosyası',
+          claim: '“Seviye 3’teki beş süreç alanının tamamı L ve F derecesine ulaştı; kurumumuz artık resmi TMMi Seviye 3 sertifikasını alabilir.”',
+          dialogue: '“Takip özeti, Seviye 2–3 tam derece tablosu ve baş değerlendirici notunu sunuyorum.”',
+          hint: 'Koordinatör Clara: “TAMAR’a göre Seviye 3 alabilmek için yalnızca Seviye 3 alanlarının L/F olması yeter mi, yoksa Seviye 2 süreç alanlarının tamamının da sağlanmış olması şart mı?”',
+          documents: [
+            {
+              type: 'meeting',
+              title: 'Takip değerlendirmesi yönetim özeti',
+              kind: 'TOPLANTI TUTANAĞI · 25 KASIM',
+              body: '3.3 iyileştirmesinin ardından beş Seviye 3 süreç alanının tamamı (3.1–3.5) L veya F derecesine yükseldi. Yönetim, resmi TMMi Seviye 3 kararının ilanını talep ediyor.',
+              foot: 'Talep: Seviye 3 Nihai Onayı'
+            },
+            {
+              type: 'tracking',
+              title: 'TAMAR Seviye 2 ve Seviye 3 derece tablosu',
+              kind: 'TAKİP LİSTESİ · 25 KASIM',
+              body: 'Seviye 3 (3.1–3.5): tüm hedefler L veya F. Seviye 2 (2.1–2.4, 2.6): L veya F; ancak 2.5 Test Environment Hedef 2: PARTIALLY ACHIEVED (P) — 2 örneklem projede ortam hazırlık doğrulaması eksik.',
+              foot: 'Kritik bulgu: Seviye 2 (2.5) alanında Partially Achieved (P) hedef mevcut'
+            },
+            {
+              type: 'evidence',
+              title: 'Baş değerlendirici seviye eşiği denetim notu',
+              kind: 'TEST KANITI · 26 KASIM',
+              body: 'TAMAR kuralına göre TMMi olgunluk seviyeleri birikimlidir: kapsamdaki herhangi bir Seviye 2 hedefi N veya P iken Seviye 3 olgunluk kararı verilemez.',
+              foot: 'Denetçi: Baş Değerlendirici Notu'
+            }
+          ],
+          needsScan: false,
+          scanDocument: {
+            type: 'evidence',
+            title: 'TAMAR Ek 2 birikimli seviye kuralı özeti',
+            kind: 'TARAMA KANITI · TEST KANITI',
+            body: 'Ek 2 derece birleştirme kuralı, Seviye 3 verilebilmesi için alt olgunluk seviyesinin (Seviye 2) tamamen L/F olarak sağlanmasını şart koşar; bu durum zaten tablodan açıktı.',
+            foot: 'Not: Mevcut üç kart iade kararı için zaten yeterliydi'
+          },
+          finalCorrect: 'return',
+          explanation: 'TMMi ve TAMAR’da olgunluk seviyeleri birikimlidir: Seviye 3 verilebilmesi için yalnızca Seviye 3 alanlarının değil, alt seviyedeki (Seviye 2) tüm süreç alanlarının da en az L veya F olması gerekir. 2.5 Test Environment alanında P derecesi varken Seviye 3 onaylanamaz; dosya iade edilmelidir.',
+          basis: 'TAMAR R1.3, 3.4.2.3–3.4.2.4 (s. 14), 3.4.3.4–3.4.3.5 (s. 15), Ek 2 (s. 28–29): Seviye 3 kararı için kapsamdaki Seviye 3 alanlarının yanı sıra alt olgunluk seviyesindeki (Seviye 2) tüm süreç alanlarının da en az L veya F olması zorunludur.'
         }
       ]
     }
@@ -960,6 +1115,50 @@ const DAYS_I18N = {
           finalCorrect: 'approve',
           explanation: 'All three cards consistently establish an independent test organization, clear role definitions, and actual execution across recent releases. Approve directly without an extra scan.',
           basis: 'TMMi v2.0, 3.1 Test Organization, G1/P1.1–P1.3 (pp. 74–75), G2/P2.1–P2.3 (pp. 74–77), G3/P3.1–P3.2 (pp. 74, 77): test organization, specialist roles and career paths.'
+        },
+        {
+          id: 'd1-c4',
+          person: 'Theo',
+          role: 'SENIOR TEST ANALYST',
+          unitBadge: 'K5 · 3.5 PEER REVIEWS',
+          title: 'Refund flow test case review',
+          claim: '“We completed the API refund test case peer review with preparation and a checklist; all logged defects are verified closed.”',
+          dialogue: '“I brought the review minutes, defect tracking log, and exit verification record.”',
+          hint: 'Coordinator Clara: “Was advance preparation done with a checklist, and were all logged findings verified against a revision? If all three cards align, no scan is needed.”',
+          documents: [
+            {
+              type: 'meeting',
+              title: 'Test case peer review minutes',
+              kind: 'MEETING MINUTES · 19 NOV',
+              body: 'Moderator, author, and 2 reviewers spent 90 min in individual preparation using the API boundary & error-code checklist. 4 missing negative/idempotency test cases were logged.',
+              foot: 'Attendees: Moderator · Author · 2 Test Reviewers'
+            },
+            {
+              type: 'tracking',
+              title: 'Review finding & verification list',
+              kind: 'TRACKING LIST · 22 NOV',
+              body: 'Findings #1–#4 (duplicate refund token, timeout rollback, 0.01 boundary amount, partial refund lock) were added in test suite rev-48 and verified closed by the moderator.',
+              foot: 'Open findings: 0 · Unverified: 0'
+            },
+            {
+              type: 'evidence',
+              title: 'Review exit criteria & coverage record',
+              kind: 'TEST EVIDENCE · 23 NOV',
+              body: 'Exit checklist passed: preparation effort and defect density metrics recorded; 100% of high-risk refund rules trace to verified test cases in rev-48.',
+              foot: 'Verified: Test Repository · rev-48'
+            }
+          ],
+          needsScan: false,
+          scanDocument: {
+            type: 'evidence',
+            title: 'Test repository rev-48 diff summary',
+            kind: 'SCAN EVIDENCE · TEST EVIDENCE',
+            body: 'Repository diff repeats the same 4 verified negative test cases already documented in the submitted cards; no additional issues found.',
+            foot: 'Note: Three submitted cards already provided full proof'
+          },
+          finalCorrect: 'approve',
+          explanation: 'Advance preparation, checklist usage, defect logging, and verified closure in rev-48 are consistently substantiated across all three cards. Approve directly without scanning.',
+          basis: 'TMMi v2.0, 3.5 Peer Reviews, G1/P1.1 (pp. 103–104): review preparation and criteria; G2/P2.1–P2.3 (pp. 104–106): conducting reviews, recording data, and verifying issue closure.'
         }
       ]
     },
@@ -1087,6 +1286,43 @@ const DAYS_I18N = {
           finalCorrect: 'return',
           explanation: 'Skimming 45 pages in 12 minutes without preparation or a checklist is not an effective peer review, and the test evidence proves 4 critical security gaps escaped. Return the dossier directly.',
           basis: 'TMMi v2.0, 3.5 Peer Reviews, G1/P1.1 (pp. 103–104): review procedures and preparation; G2/P2.1–P2.3 (pp. 104–106): conduct reviews and address issues. Security test coverage also relates to 3.4, G2/P2.2 (pp. 97–98).'
+        },
+        {
+          id: 'd2-c4',
+          person: 'Rosa',
+          role: 'RELEASE QUALITY LEAD',
+          unitBadge: 'K5 · 3.4 NON-FUNCTIONAL TESTING',
+          title: 'Failover & recovery test file',
+          claim: '“Our database cluster met all failover and recovery targets and is ready for seamless production switchover.”',
+          dialogue: '“I brought the reliability exit criteria record and readiness tracking list. Requesting sign-off.”',
+          hint: 'Coordinator Clara: “Target RTO and zero-data-loss criteria are defined and a drill is marked run, but the actual execution measurements are missing. Scan for the test execution log!”',
+          documents: [
+            {
+              type: 'meeting',
+              title: 'Reliability & recovery criteria minutes',
+              kind: 'MEETING MINUTES · 14 NOV',
+              body: 'Measurable non-functional exit criteria defined for the payment DB cluster: switchover recovery time RTO <= 30 s, zero committed transaction loss (RPO = 0), and automated alert < 10 s.',
+              foot: 'Attendees: Infrastructure Lead · Release Quality Lead'
+            },
+            {
+              type: 'tracking',
+              title: 'Failover readiness tracking list',
+              kind: 'TRACKING LIST · 24 NOV',
+              body: 'Item 1: Standby replica configured in staging (Closed). Item 2: Primary node-drop failover drill run on 24 Nov (raw timing & transaction integrity report stored in lab archive, not attached).',
+              foot: 'Note: Actual recovery measurement report pending'
+            }
+          ],
+          needsScan: true,
+          scanDocument: {
+            type: 'evidence',
+            title: '24 Nov failover execution report',
+            kind: 'SCAN EVIDENCE · TEST EVIDENCE',
+            body: 'Primary node drop triggered stale lock timeout: actual failover recovery took 142 s (target <= 30 s) and 3 committed payment confirmations were lost before replica promotion (RPO = 0 violated).',
+            foot: 'Tool: Failover Execution Log #NF-219'
+          },
+          finalCorrect: 'return',
+          explanation: 'The initial cards only state exit criteria and that a test ran; retrieving the execution log via Scanner reveals switchover took 142 s (target <= 30 s) and lost 3 transactions. Scan the missing evidence and return the dossier.',
+          basis: 'TMMi v2.0, 3.4 Non-functional Testing, G2/P2.2–P2.3 (pp. 97–98): non-functional approach and exit criteria; G5/P5.1 (p. 101): compare actual execution results with expected results.'
         }
       ]
     },
@@ -1214,6 +1450,50 @@ const DAYS_I18N = {
           finalCorrect: 'approve',
           explanation: 'An improvement recommendation must link to assessment findings and be backed by prioritization, resources/budget, and measurable pilot success criteria. Scanner confirms all three, so approval is right.',
           basis: 'TAMAR R1.3, 3.5.2.3–3.5.2.7 (p. 16): report scope, objective evidence, rating or findings. Priorities, resources and measurable pilot criteria in the improvement plan come additionally from SENG 440 From Test Process Assessment to Continuous Improvement, pp. 19–21, 24; these are not TAMAR requirements.'
+        },
+        {
+          id: 'd3-c4',
+          person: 'Otto',
+          role: 'QUALITY ASSURANCE MANAGER',
+          unitBadge: 'K6 · TAMAR LEVEL PREREQUISITE',
+          title: 'Level 3 prerequisite review file',
+          claim: '“All five Level 3 process areas have now reached L or F ratings; our organization qualifies for official TMMi Maturity Level 3 certification.”',
+          dialogue: '“Submitting the follow-up summary, full Level 2–3 rating table, and lead assessor memo.”',
+          hint: 'Coordinator Clara: “Under TAMAR, is achieving L/F across Level 3 areas alone sufficient for Maturity Level 3, or must every Level 2 process area also be satisfied?”',
+          documents: [
+            {
+              type: 'meeting',
+              title: 'Follow-up assessment executive summary',
+              kind: 'MEETING MINUTES · 25 NOV',
+              body: 'Following remediation of 3.3, all five Level 3 process areas (3.1–3.5) are now rated L or F. Management requests official declaration of TMMi Maturity Level 3.',
+              foot: 'Request: Final Level 3 Sign-off'
+            },
+            {
+              type: 'tracking',
+              title: 'TAMAR Level 2 and Level 3 rating table',
+              kind: 'TRACKING LIST · 25 NOV',
+              body: 'Level 3 (3.1–3.5): all goals L or F. Level 2 (2.1–2.4, 2.6): L or F; however 2.5 Test Environment Goal 2: PARTIALLY ACHIEVED (P) due to missing environment readiness verification in 2 sampled projects.',
+              foot: 'Critical finding: Level 2 (2.5) contains a Partially Achieved (P) goal'
+            },
+            {
+              type: 'evidence',
+              title: 'Lead assessor level threshold audit memo',
+              kind: 'TEST EVIDENCE · 26 NOV',
+              body: 'Under TAMAR rules, TMMi maturity levels are cumulative: Maturity Level 3 cannot be granted while any Level 2 goal in scope remains rated N or P.',
+              foot: 'Auditor: Lead Assessor Note'
+            }
+          ],
+          needsScan: false,
+          scanDocument: {
+            type: 'evidence',
+            title: 'TAMAR Annex 2 cumulative level rule extract',
+            kind: 'SCAN EVIDENCE · TEST EVIDENCE',
+            body: 'Annex 2 aggregation rules require lower maturity levels (Level 2) to be fully achieved (L or F) before Maturity Level 3 can be awarded; the rating table already confirmed this.',
+            foot: 'Note: Three submitted cards were already sufficient to return'
+          },
+          finalCorrect: 'return',
+          explanation: 'Maturity levels under TMMi and TAMAR are cumulative: awarding Maturity Level 3 requires every Level 2 process area as well as all Level 3 areas to be rated at least L or F. With a P rating in 2.5 Test Environment, Level 3 cannot be granted; return the file.',
+          basis: 'TAMAR R1.3, 3.4.2.3–3.4.2.4 (p. 14), 3.4.3.4–3.4.3.5 (p. 15), Annex 2 (pp. 28–29): Maturity Level 3 attainment requires all lower-level (Level 2) as well as Level 3 process areas in scope to be rated at least L or F.'
         }
       ]
     }
@@ -1267,17 +1547,17 @@ Object.assign(UI_TEXT.tr, {
   guideWelcome: ['Test Office’e hoş geldin', 'Test süreçlerini değerlendirirken çalışanların iddialarını belgelerle karşılaştır. Sorunları bul ve kanıta göre karar ver. Bu alıştırmada mesai ve kredi harcamazsın.'],
   guideDay: ['Üç iş günü', 'Her gün farklı bir konuyu ele alırsın. Bugünkü konumu buradan takip et.'],
   guideRoute: ['Dosya rotası', 'Tamamladığın her dosya seni ilerletir. Rotayı açarak günlerin konularını ve dosyaların durumunu görebilirsin.'],
-  guideTime: ['Kalan mesai', 'Çubuk kalan çalışma süreni gösterir. Bir kartı ilk kez açmak 3, karar vermek 10 birim harcar. Diğer dosyalara da zaman ayır.'],
+  guideTime: ['Kalan mesai', 'Çubuk kalan çalışma süreni gösterir. Bir kartı ilk kez açmak 3, tekrar okumak 0, karar vermek 8 birim harcar. Günün dört dosyasına da zaman ayır.'],
   guideScore: ['Toplam puan', 'Doğru kararlar puan kazandırır, yanlış kararlar puan düşürebilir. Toplamın günler arasında korunur.'],
-  guideCredits: ['Tarama kredileri', 'Günde üç kredin var. Her ek kanıt talebi bir kredi harcar. Önce elindeki belgelerin yeterli olup olmadığına bak.'],
+  guideCredits: ['Tarama kredileri', 'Günde iki kredin var. Her ek kanıt talebi bir kredi harcar. Önce elindeki belgelerin yeterli olup olmadığına bak.'],
   guidePerson: ['Gelen kişi', 'Her çalışan bir test süreciyle ilgili dosya getirir. Söylediklerini dinle ve hangi iddiayı doğrulaman gerektiğini belirle.'],
   guideCards: ['Bilgi kartları', 'Her dosyada iki ya da üç belge bulunur. İnceleme Toplantı Kaydı, Sorun Takip Listesi ve Test Kanıtı ve Sonuç Kaydı birbirini tamamlayabilir veya birbiriyle çelişebilir.'],
   guideDoc: ['Bir belge aç', 'İşaretli örnek karta tıkla. Bir bulgunun çözülmüş görünmesi, düzeltmenin doğrulandığı anlamına gelir mi?'],
   guideRead: ['Belge açıldı', 'Kaydı oku. Doğrulama sonucunu diğer kartlarda ara. Oyunda başka bir kart seçerek belgeyi değiştirebilirsin. İleri ile örneği kapat.'],
   guideNote: ['İnceleme notu', 'İnceleme notunu aç. Bulgularını ve kararının gerekçesini burada tutabilirsin.'],
   guideWrite: ['Not açıldı', 'İstersen kısa bir deneme notu yaz. Oyunda notun geri bildirimde görünür. İleri ile bu örneği kapatabilirsin. Deneme notu kaydedilmez.'],
-  guidePhone: ['Koordinatörü ara', 'Clara dosyaya özel bir ipucu verir. İlk arama 4 birim mesai harcar. Aynı dosyada ipucuna tekrar bakmak ücretsizdir.'],
-  guideScanner: ['Ek kanıt tara', 'Tüm kartları okuduktan sonra hâlâ eksik bilgi varsa tarama yap. Yeni kart 14 birim mesai ve bir krediye mal olur. Gereksiz tarama puan düşürür.'],
+  guidePhone: ['Koordinatörü ara', 'Clara dosyaya özel bir ipucu verir. İlk arama 6 birim mesai harcar. Aynı dosyada ipucuna tekrar bakmak ücretsizdir.'],
+  guideScanner: ['Ek kanıt tara', 'Tüm kartları okuduktan sonra hâlâ eksik bilgi varsa tarama yap. Tarama 12 birim mesai ve 1 kredi harcar; gelen kartı diğer belgeler gibi açıp okuyabilirsin.'],
   guideScan: ['Deneme taraması', 'Düzeltmenin işe yarayıp yaramadığını öğrenmek için Ek Kanıt Tara’ya tıkla. Bu tarama ücretsizdir.'],
   guideBusy: ['Taranıyor…', 'Örnek test sonucu getiriliyor.'],
   guideResult: ['Ek kanıt geldi', 'Tekrar testi, “çözüldü” kaydıyla çelişiyor. Karar verirken bu farkı dikkate al. İleri ile örneği kapat.'],
@@ -1302,17 +1582,17 @@ Object.assign(UI_TEXT.en, {
   guideWelcome: ['Welcome to Test Office', 'Evaluate software testing processes. Compare claims with documents, spot problems and decide what the evidence supports. Practice costs no time or credits.'],
   guideDay: ['Three working days', 'Each day introduces a different topic. Check your current day here.'],
   guideRoute: ['File Route', 'Every completed case moves you forward. Open the route to see each day’s topic and the status of its cases.'],
-  guideTime: ['Remaining work time', 'The bar shows how much time remains. Opening a new card costs 3 units and a decision costs 10. Leave time for the other cases.'],
+  guideTime: ['Remaining work time', 'The bar shows how much time remains. Opening a new card costs 3 units, rereading is free, and a decision costs 8. Pace yourself across all four daily cases.'],
   guideScore: ['Total score', 'Correct decisions earn points. Mistakes can cost you points. Your total carries over across all three days.'],
-  guideCredits: ['Scan credits', 'You have three credits per day. Each request for more evidence costs one. Check whether you already have enough evidence first.'],
+  guideCredits: ['Scan credits', 'You have two credits per day. Each request for more evidence costs one. Check whether you already have enough evidence first.'],
   guidePerson: ['Incoming cases', 'Each visitor brings a case about a software testing process. Listen to their account and identify the claim you need to verify.'],
   guideCards: ['Document cards', 'Cases start with two or three documents. Compare the Review Meeting Record, Issue Tracking List and Test Evidence & Results. They may fill gaps or contradict each other.'],
   guideDoc: ['Open a document', 'Click the highlighted sample card. If someone reports a fix, how can you tell whether it worked?'],
   guideRead: ['Document opened', 'Read the record and look for verification in other cards. Selecting another card replaces the open document. Choose Next to close this example.'],
   guideNote: ['Review Note', 'Open the Review Note to keep track of findings and the reasons for your decision.'],
   guideWrite: ['Note opened', 'Try typing a short note if you like. In the game your note appears in feedback. Next closes this example and discards your practice note.'],
-  guidePhone: ['Call Coordinator', 'Clara gives a case-specific hint. The first call costs 4 time units. Reading the hint again for the same case is free.'],
-  guideScanner: ['Scanner', 'After reading every card, scan if evidence is missing. A new card costs 14 time units and one credit. Unnecessary scans cost points.'],
+  guidePhone: ['Call Coordinator', 'Clara gives a case-specific hint. The first call costs 6 time units. Reading the hint again for the same case is free.'],
+  guideScanner: ['Scanner', 'After reading every card, scan if evidence is missing. Scanning costs 12 time units and 1 credit; open and read the retrieved card like any other document.'],
   guideScan: ['Practice scan', 'Click the scanner to find out whether the fix worked. This practice scan is free.'],
   guideBusy: ['Scanning…', 'Retrieving the sample test result.'],
   guideResult: ['Evidence received', 'The retest contradicts the reported fix. Consider that discrepancy when deciding. Choose Next to close the sample.'],
