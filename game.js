@@ -348,7 +348,7 @@ function resetReturnConfirmation() {
 }
 
 function openPauseMenu() {
-  if (!gameStarted || isPaused) return;
+  if (!gameStarted || isPaused || isAnimatingAction) return;
   isPaused = true;
   pausedAt = performance.now();
   resetReturnConfirmation();
@@ -612,9 +612,13 @@ function renderCase(skipWalk = false) {
 }
 
 function renderCardTabs(cards) {
-  const types = currentCardTypes();
   $('cardCountHint').textContent = t('cardCountHintDynamic', { count: cards.length });
-  $('documentList').replaceChildren(...cards.map((doc, n) => {
+  $('documentList').replaceChildren(...createCardTabs(cards, opened, activeDocIdx, openDocument));
+}
+
+function createCardTabs(cards, readCards, selected, onSelect) {
+  const types = currentCardTypes();
+  return cards.map((doc, n) => {
     const typeInfo = types[doc.type];
     const b = document.createElement('button');
     b.type = 'button';
@@ -647,11 +651,11 @@ function renderCardTabs(cards) {
     img.alt = '';
 
     b.append(copy, img);
-    b.classList.toggle('read', opened.has(n));
-    b.classList.toggle('active', activeDocIdx === n);
-    b.addEventListener('click', () => openDocument(n));
+    b.classList.toggle('read', readCards.has(n));
+    b.classList.toggle('active', selected === n);
+    if (onSelect) b.addEventListener('click', () => onSelect(n));
     return b;
-  }));
+  });
 }
 
 function openDocument(n) {
@@ -683,7 +687,10 @@ function renderOpenedCardContent(doc, n) {
     b.classList.toggle('read', opened.has(i));
   });
 
-  const view = $('documentViewer');
+  displayDocument($('documentViewer'), doc, typeInfo);
+}
+
+function displayDocument(view, doc, typeInfo = currentCardTypes()[doc.type]) {
   view.classList.add('has-doc');
   view.replaceChildren();
 
@@ -1224,6 +1231,7 @@ function beginSimulation() {
   isPaused = false;
   updateStartScreenButtons();
   renderCase(false);
+  officeGuide.firstGame();
 }
 
 $('beginGameButton').addEventListener('click', () => {
@@ -1298,11 +1306,14 @@ $('phoneButton').addEventListener('click', () => {
 
 $('noteButton').addEventListener('click', () => {
   if (isPaused) return;
-  const drawer = $('noteDrawer');
-  const open = drawer.classList.toggle('hidden') === false;
-  $('noteButton').setAttribute('aria-expanded', String(open));
-  if (open) $('caseNoteInput').focus();
+  toggleNote($('noteDrawer'), $('noteButton'), $('caseNoteInput'));
 });
+
+function toggleNote(drawer, button, input) {
+  const open = drawer.classList.toggle('hidden') === false;
+  button.setAttribute('aria-expanded', String(open));
+  if (open) input.focus({preventScroll: true});
+}
 
 $('caseNoteInput').addEventListener('input', e => {
   currentState().note = e.target.value;

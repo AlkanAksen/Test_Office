@@ -1522,3 +1522,613 @@ MP4 or link şimdi bu videoyu çekicez anlatım akışını nasıl olacağı iç
 - **Kullanıcı promptu (aynen):** tamam bu değişiklikleri pushla şimdi
 - **Tarih / araç/model:** 2026-12-20 (Europe/Istanbul); Codex (GPT-6), PowerShell, Git ve apply_patch.
 - **AI Özeti:** Şirket adını kaldıran oyun commitinin yeni depodaki `main` dalında olduğu doğrulandı. Bu yeni prompt kaydı da commit edilip `AlkanAksen/Test_Office` deposuna gönderildi.
+
+- **Kullanıcı promptu (aynen):** [https://github.com/AlkanAksen/Test_Office](https://github.com/AlkanAksen/Test_Office) repoyu pulla seri
+- **Tarih / araç/model:** 2026-12-23 (Europe/Istanbul), Codex (GPT-6), Git
+- **AI Özeti:** Boş çalışma dizininde origin bağlandı ve main dalı çekildi.
+
+- **Kullanıcı promptu (aynen):**
+
+# Implement a Complete Interactive Guided Walkthrough Tutorial
+
+I want to add a complete interactive onboarding tutorial to the existing game.
+
+The tutorial should resemble guided walkthrough systems commonly found in modern games.
+
+When a player starts a new game for the first time, the game should automatically introduce a step-by-step tutorial explaining how to play and what every important interface element does.
+
+This must be an interactive, visual tutorial rather than a static instruction page.
+
+The desired interaction pattern is:
+
+1. The entire game screen becomes darkened.
+2. The UI element currently being explained remains visible and highlighted.
+3. A small explanatory dialogue box appears near that element.
+4. The player reads the explanation and clicks Next.
+5. The spotlight moves to the next element.
+6. At selected steps, the player must perform a simple action to demonstrate that they understand the mechanic.
+7. The tutorial continues until all important elements have been explained.
+
+The tutorial must match the existing pixel-art and bureaucratic office aesthetic.
+
+---
+
+# 1. Tutorial Overlay and Spotlight System
+
+Create a reusable tutorial overlay component.
+
+### Visual behavior
+
+When a tutorial step begins:
+
+- Add a semi-transparent dark overlay over the entire game interface.
+- Highlight the UI element currently being explained.
+- Keep the highlighted element clearly visible above the overlay.
+- Display a small explanatory dialogue box near the highlighted element.
+- Provide navigation controls inside the dialogue box.
+
+The spotlight must use a proper cutout/highlight effect so that the selected element remains visible while the rest of the screen is darkened.
+
+Do not simply add a bright border while leaving the rest of the screen unchanged.
+
+### Visual styling
+
+- Dark translucent overlay.
+- Subtle pixel-art border or glow around the highlighted element.
+- Compact dialogue box.
+- Readable typography.
+- Small and unobtrusive navigation buttons.
+- Consistent visual style with the existing game.
+- Appropriate use of existing assets where suitable.
+
+### Tutorial dialogue box
+
+Each step should include:
+
+- Step title.
+- Short explanation.
+- Progress indicator (for example, 3 / 15).
+- Previous button.
+- Next button.
+- Skip Tutorial option.
+
+For interactive steps, the Next button should only become available after the required action has been completed.
+
+Example:
+
+**Remaining Work Time**
+
+"This bar shows how much working time you have left today. Some actions consume time, so manage your time carefully."
+
+Buttons:
+- Previous
+- Next
+- Skip Tutorial
+
+---
+
+# 2. Tutorial Walkthrough Sequence
+
+Create a complete walkthrough covering the important gameplay elements.
+
+Inspect the actual interface and use the existing UI elements as spotlight targets. Do not invent UI elements that do not exist.
+
+Follow this suggested sequence:
+
+## Step 1 – Welcome
+
+Introduce the game.
+
+Explain that the player evaluates software testing processes by examining documents, comparing evidence, identifying problems, and making decisions.
+
+Keep the introduction short.
+
+## Step 2 – Day and Progression
+
+Highlight the current day and File Route/progression area.
+
+Explain:
+- The game progresses through multiple days.
+- Different days introduce different educational topics.
+- Completed cases contribute to overall progression.
+
+## Step 3 – Remaining Work Time
+
+Highlight the time display and remaining-time progress bar.
+
+Explain:
+- The bar represents the remaining working time.
+- Different actions consume time.
+- The player must manage time carefully.
+
+## Step 4 – Total Score
+
+Highlight the total score.
+
+Explain:
+- Correct decisions award points.
+- Incorrect decisions can deduct points.
+- The total score is tracked throughout the game.
+
+## Step 5 – Scan Credits
+
+Highlight the scan-credit counter.
+
+Explain:
+- Scan credits are limited.
+- Requesting additional evidence consumes one credit.
+- Players should consider whether additional evidence is necessary.
+
+## Step 6 – Incoming Cases / NPC
+
+Highlight the incoming person or case area.
+
+Explain that each case represents an educational situation related to software testing processes.
+
+## Step 7 – Available Documents
+
+Highlight the document cards.
+
+Introduce the three possible document types:
+
+1. İnceleme Toplantı Kaydı (Review Meeting Record).
+2. Sorun Takip Listesi (Issue Tracking List).
+3. Test Kanıtı ve Sonuç Kaydı (Test Evidence & Results).
+
+Explain that:
+- Not every case contains all three documents.
+- Some cases contain two documents, while others contain three.
+- The player must compare the available information.
+- Documents can complement or contradict one another.
+
+## Step 8 – INTERACTIVE: Open and Inspect a Document
+
+This step must require an actual player interaction.
+
+Highlight one available document card.
+
+Display an explanation such as:
+
+"Click this document to inspect its contents. Important information may be distributed across different documents, so examine the available evidence carefully."
+
+Expected interaction:
+
+1. Player clicks the highlighted document.
+2. The document opens using the existing document inspection mechanism.
+3. The tutorial recognizes that the document has been opened.
+4. The tutorial highlights relevant parts of the document if appropriate.
+5. The tutorial explains how to close or return from the document.
+6. The player continues to the next step.
+
+Requirements:
+
+- Use a safe demonstration document or an existing tutorial case.
+- Do not consume working time.
+- Do not consume scan credits.
+- Do not award or deduct points.
+- Do not advance or complete an actual case.
+- Do not trigger any irreversible gameplay action.
+
+If the document viewer already has an open/close interaction, reuse it.
+
+## Step 9 – INTERACTIVE: Review Note
+
+Highlight the Review Note feature.
+
+Explain that the player can use the note to keep track of important observations and findings while evaluating a case.
+
+Expected interaction:
+
+1. Ask the player to open the Review Note.
+2. Detect when the note has been opened.
+3. Briefly explain its purpose.
+4. If the note supports text entry, allow the player to enter a short optional demonstration note.
+5. Explain how to close the note.
+6. Let the player continue.
+
+The demonstration must not modify real scenario data or create permanent notes unless the player explicitly chooses to do so.
+
+Do not force the player to write anything if the existing note system does not support text entry.
+
+## Step 10 – Call the Coordinator
+
+Highlight the Call the Coordinator feature.
+
+Explain its existing functionality.
+
+Use the actual implementation to determine what happens when the coordinator is contacted.
+
+Do not invent new coordinator functionality or trigger a real gameplay consequence during the tutorial.
+
+## Step 11 – Scanner
+
+Highlight the Scanner.
+
+Explain:
+- It is used to request additional evidence.
+- Scanning consumes working time and one scan credit.
+- Additional evidence is returned for further examination.
+- The player should use it strategically.
+
+## Step 12 – INTERACTIVE: Scanner Demonstration
+
+This must be a safe interactive demonstration.
+
+Ask the player to interact with the Scanner.
+
+Example explanation:
+
+"Sometimes the available documents do not provide enough evidence to make a reliable decision. You can request additional evidence using the Scanner."
+
+Expected interaction:
+
+1. Highlight the Scanner.
+2. Ask the player to activate the demonstration.
+3. Show a simulated scanning animation.
+4. Display a sample additional evidence result.
+5. Explain that the additional information can help the player evaluate the case.
+6. Allow the player to close the demonstration and continue.
+
+IMPORTANT:
+
+This must be a dedicated tutorial demonstration.
+
+It must NOT:
+- Consume actual scan credits.
+- Consume actual working time.
+- Modify the current case.
+- Change the player's score.
+- Trigger a real case decision.
+- Affect day progression.
+
+Use temporary tutorial state or a dedicated demonstration mode.
+
+The sample evidence should be related to software testing, such as an additional test result, review finding, or assessment record.
+
+## Step 13 – Archive
+
+Highlight the Archive.
+
+Explain that approved cases are transferred here.
+
+Explain that it represents completed approval decisions.
+
+## Step 14 – Return Tray
+
+Highlight the Return Tray.
+
+Explain that returned cases are transferred here.
+
+## Step 15 – Decision Controls
+
+Highlight the actual decision controls.
+
+Explain the available decisions and their consequences.
+
+Make it clear that:
+- Decisions must be based on evidence.
+- Correct decisions award points.
+- Incorrect decisions can deduct points.
+- Requesting additional evidence may be appropriate when information is insufficient.
+
+Do not execute a real decision during this step.
+
+## Step 16 – Day Completion and Progression
+
+Highlight the relevant progression or day completion area.
+
+Explain:
+- How completed cases contribute to progression.
+- How resources affect the player's performance.
+- How the total score is maintained.
+
+## Final Step – Ready to Play
+
+Display a final message:
+
+"You're ready to begin! Examine the documents carefully, manage your resources, and make evidence-based decisions."
+
+Provide a button:
+
+**Start Playing**
+
+When clicked:
+- Close the tutorial overlay.
+- Restore normal gameplay interaction.
+- Start or resume the actual gameplay.
+- Ensure the tutorial does not accidentally modify gameplay state.
+
+---
+
+# 3. Interactive Step Handling
+
+The tutorial must support both informational and interactive steps.
+
+### Informational steps
+
+The player can use Next and Previous to navigate.
+
+### Interactive steps
+
+The player must complete the requested demonstration before continuing.
+
+For example:
+- Open a document.
+- Open the Review Note.
+- Activate the Scanner demonstration.
+
+The tutorial should clearly communicate what the player needs to do.
+
+When the required action is completed:
+- Show subtle visual confirmation.
+- Update the tutorial state.
+- Enable the Next button.
+
+Do not force unnecessary interactions on every tutorial step.
+
+Use only the three interactive demonstrations described above unless another interaction is genuinely necessary.
+
+### Safe demonstration mode
+
+Create an isolated tutorial demonstration mechanism.
+
+The tutorial must not accidentally affect actual gameplay.
+
+During demonstrations:
+
+- Freeze the actual gameplay timer.
+- Do not consume actual resources.
+- Do not modify the score.
+- Do not advance case progression.
+- Do not trigger permanent decisions.
+- Do not modify scenario completion state.
+
+Temporary demonstration state must be cleaned up when the tutorial finishes, is skipped, or is exited.
+
+---
+
+# 4. Spotlight Positioning and Navigation
+
+The spotlight must move dynamically between UI elements.
+
+Requirements:
+
+- Determine target positions using actual DOM elements.
+- Do not hardcode screen coordinates.
+- Recalculate positions when the viewport changes.
+- Ensure highlighted elements remain visible.
+- Scroll relevant containers when necessary.
+- Position the explanation box intelligently above, below, or beside the target.
+- Prevent the explanation box from unnecessarily covering the highlighted element.
+- Handle hidden or unavailable elements gracefully.
+
+The spotlight must work across different screen resolutions.
+
+The overlay should not block the specific interaction required by an interactive tutorial step.
+
+All unrelated gameplay interactions must remain blocked while the tutorial is active.
+
+---
+
+# 5. Tutorial Navigation
+
+Implement:
+
+- Previous: Go to the previous step.
+- Next: Go to the next step.
+- Skip Tutorial: Immediately exit the tutorial.
+- Start Playing: Complete the tutorial and enter normal gameplay.
+
+The Skip Tutorial option must always be accessible.
+
+Skipping must:
+- Immediately close the overlay.
+- Remove all spotlight effects.
+- Remove tutorial-specific event listeners.
+- Restore normal gameplay.
+- Clean up temporary demonstration state.
+
+The player must never become trapped inside the tutorial.
+
+---
+
+# 6. Automatic Activation and Persistence
+
+The tutorial should automatically appear when the player starts a new game for the first time.
+
+Requirements:
+
+- First-time new game starts the tutorial automatically.
+- Continuing an existing game does not automatically restart it.
+- Completing the tutorial saves its completion state.
+- Skipping the tutorial also saves the decision not to show it automatically again.
+- Refreshing the page must not unexpectedly restart a completed tutorial.
+- Use the project's existing persistence mechanism where possible.
+
+Do not reset existing gameplay progress when starting or replaying the tutorial.
+
+---
+
+# 7. Add Replay Guide Option to the In-Game Menu
+
+This is an important requirement.
+
+Add a new option to the existing in-game menu:
+
+**Guide'ı Tekrar Oyna / Replay Guide**
+
+This option must be available even after the player has completed or skipped the tutorial.
+
+### Behavior
+
+When the player selects Replay Guide:
+
+1. Pause the current gameplay.
+2. Open the tutorial from the beginning.
+3. Preserve the current game state.
+4. Do not reset the current case.
+5. Do not reset the score.
+6. Do not reset remaining working time.
+7. Do not reset scan credits.
+8. Do not change day progression.
+
+The tutorial should run in a safe replay mode.
+
+All interactive demonstrations must use temporary tutorial data rather than real gameplay data.
+
+When the player finishes or skips the replayed tutorial:
+
+- Close the tutorial.
+- Restore the exact previous gameplay state.
+- Resume the game timer.
+- Restore normal gameplay interaction.
+
+### Main Menu
+
+Also provide an option to replay the guide from the main menu if appropriate.
+
+The player should be able to access the tutorial at any time without starting a new game.
+
+---
+
+# 8. Turkish and English Localization
+
+The game supports Turkish and English.
+
+The complete tutorial must support both languages.
+
+Requirements:
+
+- Translate every tutorial title.
+- Translate every tutorial description.
+- Translate all navigation buttons.
+- Translate interactive instructions.
+- Translate demonstration messages.
+- Translate completion messages.
+- Translate progress indicators where necessary.
+
+Use the existing centralized localization system.
+
+Do not hardcode tutorial text directly inside UI components.
+
+Switching languages during the tutorial must update the current step immediately without resetting tutorial progress.
+
+Preserve existing Turkish content and use consistent software testing terminology in English.
+
+---
+
+# 9. Technical Implementation
+
+Before implementation:
+
+1. Inspect the existing game UI.
+2. Identify the actual DOM elements that should be highlighted.
+3. Inspect the main menu and in-game menu.
+4. Inspect the game initialization and new-game flow.
+5. Inspect the timer and resource management logic.
+6. Inspect document inspection behavior.
+7. Inspect Review Note functionality.
+8. Inspect Scanner functionality.
+9. Inspect localization architecture.
+10. Inspect persistence mechanisms.
+
+Implementation requirements:
+
+- Build a reusable tutorial component.
+- Store tutorial steps in a structured configuration.
+- Use stable element IDs or selectors for spotlight targets.
+- Keep tutorial state separate from gameplay state.
+- Reuse existing document, note, and scanner interactions where possible.
+- Create safe demonstration interactions for tutorial-only actions.
+- Avoid unnecessary dependencies.
+- Avoid unrelated refactoring.
+- Clean up event listeners and temporary UI when the tutorial closes.
+
+Do not duplicate existing game mechanics unnecessarily.
+
+---
+
+# 10. Testing and Verification
+
+Run the actual game in the browser and test the entire tutorial from beginning to end.
+
+### Tutorial flow
+- [ ] Tutorial starts automatically on the first new game.
+- [ ] All important UI elements are highlighted correctly.
+- [ ] Background is darkened.
+- [ ] Highlighted elements remain visible.
+- [ ] Explanation boxes are positioned correctly.
+- [ ] Previous and Next work.
+- [ ] Skip Tutorial works.
+- [ ] Start Playing works.
+
+### Interactive demonstrations
+- [ ] Document inspection demonstration works.
+- [ ] Review Note demonstration works.
+- [ ] Scanner demonstration works.
+- [ ] Next becomes available after required actions.
+- [ ] Actual gameplay data is not modified.
+- [ ] No real resources are consumed.
+- [ ] No points are awarded or deducted.
+- [ ] No real case decisions are triggered.
+
+### Replay Guide
+- [ ] Replay Guide appears in the in-game menu.
+- [ ] Replay Guide starts from the first tutorial step.
+- [ ] Current gameplay state is preserved.
+- [ ] Current score remains unchanged.
+- [ ] Remaining time remains unchanged.
+- [ ] Scan credits remain unchanged.
+- [ ] Current case remains unchanged.
+- [ ] Skipping or completing the replay restores gameplay correctly.
+
+### Persistence
+- [ ] Completed tutorials do not automatically restart.
+- [ ] Skipped tutorials do not automatically restart.
+- [ ] Continuing a game does not restart the tutorial.
+- [ ] Replay Guide remains accessible.
+
+### Localization
+- [ ] Turkish tutorial is complete.
+- [ ] English tutorial is complete.
+- [ ] All interactive instructions are translated.
+- [ ] Language switching works during the tutorial.
+
+### Visual quality
+- [ ] Spotlight works at different resolutions.
+- [ ] No explanatory box covers important UI elements.
+- [ ] No broken spotlight appears for hidden elements.
+- [ ] No overlay remains after closing the tutorial.
+- [ ] Visual style matches the existing game.
+
+Do not consider the task complete merely because the code compiles. Test every tutorial step and all three interactive demonstrations in the actual browser.
+
+---
+
+# 11. Final Design Priority
+
+The tutorial must feel like a natural part of the game.
+
+Use the familiar guided walkthrough experience:
+
+**Darkened screen → Highlighted element → Explanatory dialogue → Player interaction where appropriate → Next element.**
+
+The tutorial should teach the player how to use the interface through both explanations and practical demonstrations.
+
+The three required interactive demonstrations are:
+
+1. Open and inspect a document.
+2. Open and explore the Review Note.
+3. Use the Scanner in a safe simulated demonstration.
+
+The player must always be able to skip the tutorial.
+
+The player must also be able to replay it at any time using the Replay Guide option in the in-game menu.
+
+Preserving the actual gameplay state during tutorial replay is essential.
+- **Tarih / araç/model:** 2026-12-23 (Europe/Istanbul), Codex (GPT-6), Playwright, Chrome
+- **AI Özeti:** İki dilde 18 adımlı rehber, üç geçici alıştırma, ilk oyun tercihi ve iki menüden tekrar oynatma eklendi. Chrome’da akış, dil değişimi, atlama ve oyun durumunun korunması doğrulandı.
+
+- **Kullanıcı promptu (aynen):** tamam son değişiklikleri pushla
+- **Tarih / araç/model:** 2026-12-23 (Europe/Istanbul), Codex (GPT-6), Git
+- **AI Özeti:** İnteraktif rehber değişiklikleri ve prompt kayıtları kontrol edilerek main dalında commit edildi ve GitHub deposuna gönderildi.

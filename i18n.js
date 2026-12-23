@@ -1259,3 +1259,74 @@ function getCardTypes(lang = getLang()) {
 function getDays(lang = getLang()) {
   return DAYS_I18N[lang] || DAYS_I18N.tr;
 }
+
+// Guide entries pair a heading with the instruction shown beside the desk.
+Object.assign(UI_TEXT.tr, {
+  guideReplay: "Guide'ı Tekrar Oyna", guideSkip: 'Rehberi atla', guideBack: 'Geri',
+  guideNext: 'İleri', guidePlay: 'Oyuna Başla', guideMenu: 'Menüye dön',
+  guideWelcome: ['Test Office’e hoş geldin', 'Test süreçlerini değerlendirirken çalışanların iddialarını belgelerle karşılaştır. Sorunları bul ve kanıta göre karar ver. Bu alıştırmada mesai ve kredi harcamazsın.'],
+  guideDay: ['Üç iş günü', 'Her gün farklı bir konuyu ele alırsın. Bugünkü konumu buradan takip et.'],
+  guideRoute: ['Dosya rotası', 'Tamamladığın her dosya seni ilerletir. Rotayı açarak günlerin konularını ve dosyaların durumunu görebilirsin.'],
+  guideTime: ['Kalan mesai', 'Çubuk kalan çalışma süreni gösterir. Bir kartı ilk kez açmak 3, karar vermek 10 birim harcar. Diğer dosyalara da zaman ayır.'],
+  guideScore: ['Toplam puan', 'Doğru kararlar puan kazandırır, yanlış kararlar puan düşürebilir. Toplamın günler arasında korunur.'],
+  guideCredits: ['Tarama kredileri', 'Günde üç kredin var. Her ek kanıt talebi bir kredi harcar. Önce elindeki belgelerin yeterli olup olmadığına bak.'],
+  guidePerson: ['Gelen kişi', 'Her çalışan bir test süreciyle ilgili dosya getirir. Söylediklerini dinle ve hangi iddiayı doğrulaman gerektiğini belirle.'],
+  guideCards: ['Bilgi kartları', 'Her dosyada iki ya da üç belge bulunur. İnceleme Toplantı Kaydı, Sorun Takip Listesi ve Test Kanıtı ve Sonuç Kaydı birbirini tamamlayabilir veya birbiriyle çelişebilir.'],
+  guideDoc: ['Bir belge aç', 'İşaretli örnek karta tıkla. Bir bulgunun çözülmüş görünmesi, düzeltmenin doğrulandığı anlamına gelir mi?'],
+  guideRead: ['Belge açıldı', 'Kaydı oku. Doğrulama sonucunu diğer kartlarda ara. Oyunda başka bir kart seçerek belgeyi değiştirebilirsin. İleri ile örneği kapat.'],
+  guideNote: ['İnceleme notu', 'İnceleme notunu aç. Bulgularını ve kararının gerekçesini burada tutabilirsin.'],
+  guideWrite: ['Not açıldı', 'İstersen kısa bir deneme notu yaz. Oyunda notun geri bildirimde görünür. İleri ile bu örneği kapatabilirsin. Deneme notu kaydedilmez.'],
+  guidePhone: ['Koordinatörü ara', 'Clara dosyaya özel bir ipucu verir. İlk arama 4 birim mesai harcar. Aynı dosyada ipucuna tekrar bakmak ücretsizdir.'],
+  guideScanner: ['Ek kanıt tara', 'Tüm kartları okuduktan sonra hâlâ eksik bilgi varsa tarama yap. Yeni kart 14 birim mesai ve bir krediye mal olur. Gereksiz tarama puan düşürür.'],
+  guideScan: ['Deneme taraması', 'Düzeltmenin işe yarayıp yaramadığını öğrenmek için Ek Kanıt Tara’ya tıkla. Bu tarama ücretsizdir.'],
+  guideBusy: ['Taranıyor…', 'Örnek test sonucu getiriliyor.'],
+  guideResult: ['Ek kanıt geldi', 'Tekrar testi, “çözüldü” kaydıyla çelişiyor. Karar verirken bu farkı dikkate al. İleri ile örneği kapat.'],
+  guideArchive: ['Arşiv', 'Uygun damgasıyla onaylanan dosyalar buraya aktarılır. Önceki onayları buradan inceleyebilirsin.'],
+  guideReturn: ['İade tepsisi', 'İade edilen dosyalar bu tepside toplanır. Geri gönderilen kayıtları burada inceleyebilirsin.'],
+  guideDecision: ['Karar damgaları', 'Tüm kartları oku. Kanıt iddiayı destekliyorsa Uygun, desteklemiyorsa İade Et damgasını seç. Bilgi eksikse önce tara. Doğru karar puan kazandırır, yanlış karar puan kaybettirebilir.'],
+  guideProgress: ['Gün sonu', 'Her tamamlanan dosya çubuğu doldurur. Mesai biterse gün erken sona erer. Kredilerini dikkatli kullan. Puanın sonraki güne taşınır.'],
+  guideReady: ['Başlamaya hazırsın!', 'Belgeleri dikkatle incele, kaynaklarını yönet ve kararlarını kanıtlara dayandır.'],
+  guideClaim: '“Giriş ekranındaki parola uyarısı artık çalışıyor.”',
+  guideDialogue: '“Düzeltme kaydını getirdim. Bulguyu kapatabilir miyiz?”',
+  guideRole: 'TEST UZMANI',
+  guideSample: [
+    {type:'meeting', title:'Giriş ekranı incelemesi', kind:'ÖRNEK · 01', body:'Ekip, hatalı parola uyarısının görünmediğini bildirdi. Geliştirici düzeltmeyi tamamladığını söyledi.', foot:'İnceleme ekibi'},
+    {type:'tracking', title:'Bulgu 17', kind:'ÖRNEK · 02', body:'Çözüldü. Tekrar testi bekleniyor.', foot:'Takip ekibi'},
+    {type:'evidence', title:'Tekrar testi · 17', kind:'ÖRNEK · 03', body:'Başarısız. Yanlış parola girildiğinde uyarı hâlâ görünmüyor.', foot:'Test ekibi'}
+  ]
+});
+
+Object.assign(UI_TEXT.en, {
+  guideReplay: 'Replay Guide', guideSkip: 'Skip Tutorial', guideBack: 'Previous',
+  guideNext: 'Next', guidePlay: 'Start Playing', guideMenu: 'Back to menu',
+  guideWelcome: ['Welcome to Test Office', 'Evaluate software testing processes. Compare claims with documents, spot problems and decide what the evidence supports. Practice costs no time or credits.'],
+  guideDay: ['Three working days', 'Each day introduces a different topic. Check your current day here.'],
+  guideRoute: ['File Route', 'Every completed case moves you forward. Open the route to see each day’s topic and the status of its cases.'],
+  guideTime: ['Remaining work time', 'The bar shows how much time remains. Opening a new card costs 3 units and a decision costs 10. Leave time for the other cases.'],
+  guideScore: ['Total score', 'Correct decisions earn points. Mistakes can cost you points. Your total carries over across all three days.'],
+  guideCredits: ['Scan credits', 'You have three credits per day. Each request for more evidence costs one. Check whether you already have enough evidence first.'],
+  guidePerson: ['Incoming cases', 'Each visitor brings a case about a software testing process. Listen to their account and identify the claim you need to verify.'],
+  guideCards: ['Document cards', 'Cases start with two or three documents. Compare the Review Meeting Record, Issue Tracking List and Test Evidence & Results. They may fill gaps or contradict each other.'],
+  guideDoc: ['Open a document', 'Click the highlighted sample card. If someone reports a fix, how can you tell whether it worked?'],
+  guideRead: ['Document opened', 'Read the record and look for verification in other cards. Selecting another card replaces the open document. Choose Next to close this example.'],
+  guideNote: ['Review Note', 'Open the Review Note to keep track of findings and the reasons for your decision.'],
+  guideWrite: ['Note opened', 'Try typing a short note if you like. In the game your note appears in feedback. Next closes this example and discards your practice note.'],
+  guidePhone: ['Call Coordinator', 'Clara gives a case-specific hint. The first call costs 4 time units. Reading the hint again for the same case is free.'],
+  guideScanner: ['Scanner', 'After reading every card, scan if evidence is missing. A new card costs 14 time units and one credit. Unnecessary scans cost points.'],
+  guideScan: ['Practice scan', 'Click the scanner to find out whether the fix worked. This practice scan is free.'],
+  guideBusy: ['Scanning…', 'Retrieving the sample test result.'],
+  guideResult: ['Evidence received', 'The retest contradicts the reported fix. Consider that discrepancy when deciding. Choose Next to close the sample.'],
+  guideArchive: ['Archive', 'Approved cases go here. Open the archive to review earlier approvals.'],
+  guideReturn: ['Return tray', 'Returned cases go here. Open the tray to review files sent back.'],
+  guideDecision: ['Decision stamps', 'Read every card. Approve if the evidence supports the claim or return it if it fails the criteria. Scan first if evidence is missing. Correct decisions earn points and mistakes can cost points.'],
+  guideProgress: ['End of day', 'Each completed case fills this bar. Running out of time ends the day early. Spend credits carefully. Your score carries over to the next day.'],
+  guideReady: ["You're ready to begin!", 'Examine the documents carefully, manage your resources, and make evidence-based decisions.'],
+  guideClaim: '“The password warning on the login screen works now.”',
+  guideDialogue: '“I brought the fix record. Can we close the issue?”',
+  guideRole: 'TESTER',
+  guideSample: [
+    {type:'meeting', title:'Login review', kind:'SAMPLE · 01', body:'The team reported a missing warning for incorrect passwords. The developer said the fix was complete.', foot:'Review team'},
+    {type:'tracking', title:'Issue 17', kind:'SAMPLE · 02', body:'Resolved. Retest pending.', foot:'Tracking team'},
+    {type:'evidence', title:'Retest · 17', kind:'SAMPLE · 03', body:'Failed. Entering an incorrect password still produces no warning.', foot:'Test team'}
+  ]
+});
